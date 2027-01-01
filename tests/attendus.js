@@ -310,7 +310,7 @@ export const ATTENDUS = [
     },
     etapes: [[], [], [], ['08:00'], [], [], [], [], [], [], ['2:00:00'], [], [], ['30:00']], facultatifs: [],
     courses: ['Beurre doux 245 g', 'Crème liquide entière 150 ml', 'Œufs pour 3 blancs 6', 'Café, pour le préparer fort 150 ml + 3 c. à soupe', 'Farine de blé T45 ou T55 35 g', 'Sucre 65 g', 'Sucre glace 275 g', 'Chocolat noir 250 g', 'Poudre d\'amandes 125 g'],
-    textes: [/Four : 200 °C/, /1 cadre de 20 × 20 cm/, /trois rectangles égaux/, /deux bandes de 10 × 20 cm/, /moitié de la crème au beurre/, /3 jours, couvert\. Le sortir 30 min avant/],
+    textes: [/Four : 200 °C/, /1 cadre de 20 × 20 cm/, /trois rectangles égaux/, /couverte de papier cuisson, jusqu'aux bords/, /deux bandes de 10 × 20 cm/, /moitié de la crème au beurre/, /3 jours, couvert\. Le sortir 30 min avant/],
     sources: ['https://joconde.net/gateau-opera/', 'https://www.ptitchef.com/recettes/dessert/opera-recette-expliquee-pas-a-pas-fid-1571549'],
   },
   {

@@ -39,7 +39,7 @@ export default {
     },
     {
       titre: 'Joconde : cuire', phase: 'cuisson', ingredients: [], durees: [{ minutes: [8, 10] }], temperature: { valeur: 200, lieu: 'Four' },
-      texte: 'Étaler la pâte en couche régulière sur une plaque couverte de papier cuisson, puis enfourner.',
+      texte: 'Étaler la pâte en couche régulière sur une plaque couverte de papier cuisson, jusqu\'aux bords : le biscuit peut rétrécir un peu en cuisant. Enfourner.',
       signe: 'le biscuit est tout juste doré et reste souple.',
     },
     {
