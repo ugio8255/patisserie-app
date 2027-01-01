@@ -50,13 +50,34 @@ const relever = (largeur) => {
   return defauts
 }
 
+/** Mode pâtisserie, petit téléphone : tous les minuteurs d'une étape visibles sans défiler. */
+export async function verifierMinuteurs(navigateur, adresse, recettes) {
+  const contexte = await navigateur.newContext({ ...MOBILE, viewport: { width: 360, height: 640 } })
+  const page = await contexte.newPage()
+  page.setDefaultTimeout(10000)
+  await page.goto(adresse)
+  const marges = []
+  for (const r of recettes) {
+    await page.evaluate((id) => { location.hash = `#/patisserie/${id}` }, r.id)
+    for (let n = 1; n <= r.etapes.length; n++) {
+      await page.getByText(`Étape ${n} sur ${r.etapes.length} `).waitFor()
+      const m = await page.evaluate(() => [...document.querySelectorAll('.minuteur')].map((x) => document.querySelector('.commandes').getBoundingClientRect().top - x.getBoundingClientRect().bottom))
+      if (m.length) marges.push([Math.round(Math.min(...m)), `${r.id}, étape ${n}`])
+      if (n < r.etapes.length) await page.getByRole('button', { name: 'Suivant' }).click()
+    }
+  }
+  await contexte.close()
+  return marges.sort((a, b) => a[0] - b[0])
+}
+
 /** Tous les écrans et toutes les fiches, dans un mode de couleur et une largeur. */
 export async function verifierAspect(navigateur, adresse, ids, colorScheme, width) {
   const contexte = await navigateur.newContext({ ...MOBILE, viewport: { width, height: 800 }, colorScheme })
   const page = await contexte.newPage()
   page.setDefaultTimeout(10000)
   await ETAT(page, adresse)
-  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), colorScheme === 'light' ? 'rgb(247, 245, 239)' : 'rgb(24, 25, 22)')
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(247, 227, 234)', 'aspect forcé, quel que soit le thème du téléphone')
+  assert.deepEqual(await page.locator('header').evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e.firstChild).color, Math.round(e.getBoundingClientRect().width)]), ['rgb(201, 79, 109)', 'rgb(255, 255, 255)', width], 'bandeau')
   const defauts = []
   for (const r of ['recettes', 'restes', 'courses', 'aide', 'moules', 'patisserie/genoise', ...ids.map((id) => `recette/${id}`)]) {
     await page.evaluate((h) => { location.hash = `#/${h}` }, r)
@@ -68,6 +89,6 @@ export async function verifierAspect(navigateur, adresse, ids, colorScheme, widt
   assert.deepEqual(defauts, [])
   assert.equal(await page.locator('meta[name=theme-color]').getAttribute('content'), '#c94f6d')
   const m = await (await page.request.get(`${adresse}manifest.webmanifest`)).json()
-  assert.deepEqual([m.theme_color, m.background_color], ['#c94f6d', '#f7f5ef'])
+  assert.deepEqual([m.theme_color, m.background_color], ['#c94f6d', '#f7e3ea'])
   await contexte.close()
 }

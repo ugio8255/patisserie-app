@@ -6,7 +6,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f5ef",
+  "background_color": "#f7e3ea",
   "theme_color": "#c94f6d",
   "categories": ["food", "lifestyle"],
   "icons": [

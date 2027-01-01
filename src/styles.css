@@ -1,17 +1,11 @@
-/* --accent : aplats, traits et icônes. --lien : même framboise, ajustée pour rester lisible en petit texte.
-   Sur un aplat --accent, le texte blanc est gras et d'au moins 19 px (contraste 4,4 : 1). */
+/* --accent : aplats, traits et icônes. --lien : même framboise, assombrie pour rester lisible en petit texte.
+   Sur un aplat --accent, le texte blanc est gras et d'au moins 19 px (contraste 4,4 : 1).
+   Aspect forcé : « only light » empêche le téléphone d'appliquer son thème sombre. */
 :root {
-  color-scheme: light dark;
-  --fond: #f7f5ef; --carte: #ffffff; --encre: #33382a; --doux: #62675a; --trait: #e6e2d6; --bord: #8a8c7a;
-  --accent: #c94f6d; --lien: #b03d5a; --accent-pale: #fbecef; --sur-accent: #ffffff;
-  --attention: #805000; --attention-fond: #fcf2dc; --danger-fond: #fbe7e3;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #181916; --carte: #22241f; --encre: #eeede6; --doux: #b4b6a8; --trait: #3a3d34; --bord: #85887a;
-    --lien: #f29bb1; --accent-pale: #43282f;
-    --attention: #f0c67c; --attention-fond: #3a2f17; --danger-fond: #47231e;
-  }
+  color-scheme: only light;
+  --fond: #f7e3ea; --carte: #fdf2f5; --encre: #4a2432; --doux: #7a4a5a; --trait: #eccbd6; --bord: #a07080;
+  --accent: #c94f6d; --lien: #a03050; --accent-pale: #f5d3de; --sur-accent: #ffffff;
+  --attention: #7a4a00; --attention-fond: #fcebcb; --danger-fond: #f9d3cc;
 }
 * { box-sizing: border-box; }
 body {
@@ -19,13 +13,13 @@ body {
   font: 1.0625rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-text-size-adjust: 100%; overflow-wrap: break-word;
 }
-header, main { max-width: 640px; margin-inline: auto; }
+main { max-width: 640px; margin-inline: auto; }
 h1, h2, h3, p, dl, dd, ol, ul, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-header { padding: calc(env(safe-area-inset-top) + 28px) 20px 4px; }
+header { padding: calc(env(safe-area-inset-top) + 40px) max(20px, calc((100% - 600px) / 2)) 32px; background: var(--accent); color: var(--sur-accent); border-radius: 0 0 24px 24px; }
 h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; }
 h2 { font-size: 1.375rem; letter-spacing: -.01em; line-height: 1.3; }
 h3 { font-size: 1.125rem; }
-main { padding: 16px 16px calc(env(safe-area-inset-bottom) + 100px); display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+main { padding: 20px 16px calc(env(safe-area-inset-bottom) + 100px); display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
 section { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 20px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .a-venir { background: none; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .a-venir h2 { font-size: 1.0625rem; font-weight: 600; }
@@ -107,8 +101,15 @@ progress { appearance: none; width: 100%; height: 10px; border: 0; border-radius
 progress::-webkit-progress-bar { background: var(--trait); }
 progress::-webkit-progress-value { background: var(--accent); border-radius: 5px; }
 progress::-moz-progress-bar { background: var(--accent); border-radius: 5px; }
-.mode-patisserie h1 { font-size: 1.375rem; }
-.mode-patisserie main { padding-bottom: calc(env(safe-area-inset-bottom) + 100px); }
+/* Pas à pas : bandeau et espaces réduits, pour que les minuteurs d'une étape restent visibles sur un petit téléphone. */
+.mode-patisserie header { padding-top: calc(env(safe-area-inset-top) + 12px); padding-bottom: 12px; border-radius: 0 0 16px 16px; }
+.mode-patisserie h1 { font-size: 1.25rem; }
+.mode-patisserie main { padding-top: 8px; gap: 10px; padding-bottom: calc(env(safe-area-inset-bottom) + 100px); }
+.mode-patisserie main > .bouton { min-height: 44px; padding-block: 6px; font-size: 1.0625rem; }
+.mode-patisserie section { padding: 16px; gap: 12px; }
+.mode-patisserie .etape > h2 { line-height: 1.2; }
+.mode-patisserie .minuteur { padding: 8px 14px; }
+.mode-patisserie .minuteur .bouton { min-height: 46px; padding-block: 6px; }
 .etape { font-size: 1.125rem; }
 .etape h2 { font-size: 1.5rem; }
 .grand { font-size: 1.5rem; line-height: 1.4; }

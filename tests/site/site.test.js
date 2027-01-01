@@ -27,7 +27,7 @@ test('site publié : quatre écrans, douze catégories, recettes attendues', () 
 test('site publié : restes, lait + œufs, puis un seul produit (chocolat, crème, pommes, citron, blancs, confiture, ricotta, pépites, cerises, fruits rouges, fraises, noix)', () => verifierRestes(page, site, LAIT_ET_OEUFS, SEULS))
 test('site publié : manifest, icônes, service worker, installable', () => verifierPwa(page, site))
 for (const [mode, nom] of [['light', 'clair'], ['dark', 'sombre']]) {
-  test(`site publié : aspect, mode ${nom}`, () => verifierAspect(navigateur, site, RECETTES.map((r) => r.id), mode, 390))
+  test(`site publié : aspect, téléphone en thème ${nom}`, () => verifierAspect(navigateur, site, RECETTES.map((r) => r.id), mode, 390))
 }
 test('site publié : rechargement et écrans hors ligne', async () => {
   await contexte.setOffline(true)
