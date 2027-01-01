@@ -30,6 +30,12 @@ import saintHonore from './saint-honore.js'
 import cannoli from './cannoli.js'
 import cookies from './cookies.js'
 import gateauBasque from './gateau-basque.js'
+import tarteTatin from './tarte-tatin.js'
+import clafoutisCerises from './clafoutis-cerises.js'
+import pastiera from './pastiera.js'
+import sablesBretons from './sables-bretons.js'
+import fraisier from './fraisier.js'
+import bavaroisFruitsRouges from './bavarois-fruits-rouges.js'
 
 export const RECETTES = [
   cremePatissiere,
@@ -62,4 +68,10 @@ export const RECETTES = [
   cannoli,
   cookies,
   gateauBasque,
+  tarteTatin,
+  clafoutisCerises,
+  pastiera,
+  sablesBretons,
+  fraisier,
+  bavaroisFruitsRouges,
 ]

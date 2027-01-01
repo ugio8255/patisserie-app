@@ -20,7 +20,8 @@ const sommeEtapes = (etapes, phase) => [0, -1].map((i) => etapes.filter((s) => s
 const incluses = (r) => [r.inclut ?? []].flat()
 /**
  * Reprend les ingrédients et des étapes d'autres recettes : « inclut: { recette, etapes } », ou une liste.
- * etapes : les n premières, ou [début, fin] ; apres : place après n étapes de la recette ; sans : ingrédients non repris ; part : 0.5 pour une demi-quantité.
+ * etapes : les n premières, ou [début, fin] ; apres : place après n étapes de la recette ; sans : ingrédients non repris ; part : 0.5 pour une demi-quantité ;
+ * facultatif : base dont on peut se passer, tous ses ingrédients deviennent facultatifs.
  */
 const inclure = (r, recettes) => incluses(r).reduceRight((suite, i) => ajouterBase(suite, i, recettes), r)
 /** Part d'un ingrédient repris, avec les arrondis habituels ; l'arrondi des œufs est signalé. */
@@ -38,14 +39,15 @@ function reduire(i, part) {
 function ajouterBase(r, inclus, recettes) {
   const base = recettes.find((x) => x.id === inclus.recette)
   if (!base) return r
-  const { etapes, apres = 0, sans = [], part = 1 } = inclus
+  const { etapes, apres = 0, sans = [], part = 1, facultatif = false } = inclus
   const reprises = base.etapes.slice(...(Array.isArray(etapes) ? etapes : [0, etapes]))
+  const nom = facultatif ? `${base.nom} (facultatif)` : base.nom
   const nouvel = (id) => `${base.id}-${id}`
   return {
     ...r,
-    ingredients: [...base.ingredients.filter((i) => !sans.includes(i.id)).map((i) => ({ ...reduire(i, part), id: nouvel(i.id), groupe: base.nom })), ...liste(r.ingredients)],
+    ingredients: [...base.ingredients.filter((i) => !sans.includes(i.id)).map((i) => ({ ...reduire(i, part), id: nouvel(i.id), groupe: nom, ...(facultatif && { facultatif, baseFacultative: true }) })), ...liste(r.ingredients)],
     etapes: [...liste(r.etapes).slice(0, apres), ...reprises.map((s) => ({
-      ...s, titre: `${base.nom} : ${s.titre[0].toLowerCase()}${s.titre.slice(1)}`,
+      ...s, titre: `${nom} : ${s.titre[0].toLowerCase()}${s.titre.slice(1)}`,
       texte: s.texte.replace(/\{([\w-]+)\}/g, (_, id) => `{${nouvel(id)}}`),
       ingredients: liste(s.ingredients).map((x) => (typeof x === 'string' ? nouvel(x) : { ...x, id: nouvel(x.id) })),
     })), ...liste(r.etapes).slice(apres)],

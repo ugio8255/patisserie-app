@@ -22,7 +22,7 @@ test('site publié : version attendue', async () => {
   assert.ok((await page.locator('.version').textContent()).includes(`Version ${version}`))
 })
 test('site publié : quatre écrans, douze catégories, recettes attendues', () => verifierMenu(page, site, CATEGORIES, ATTENDUS))
-test('site publié : restes, lait + œufs, puis un seul produit (chocolat, crème, pommes, citron, blancs, confiture, ricotta, pépites)', () => verifierRestes(page, site, LAIT_ET_OEUFS, SEULS))
+test('site publié : restes, lait + œufs, puis un seul produit (chocolat, crème, pommes, citron, blancs, confiture, ricotta, pépites, cerises, fruits rouges)', () => verifierRestes(page, site, LAIT_ET_OEUFS, SEULS))
 test('site publié : manifest, icônes, service worker, installable', () => verifierPwa(page, site))
 test('site publié : rechargement et écrans hors ligne', async () => {
   await contexte.setOffline(true)

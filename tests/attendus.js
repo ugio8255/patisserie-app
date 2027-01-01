@@ -361,6 +361,79 @@ export const ATTENDUS = [
     textes: [/un demi-sachet pèse environ 5 g/, /Four : 180 °C/, /1 cm libre au bord/, /3 jours, couvert\. Meilleur le lendemain/],
     sources: ['https://recettesgrandmere.com/gateau-basque-a-la-creme-la-recette-traditionnelle-de-grand-mere-au-co/', 'https://bellerecette.com/gateau-basque-creme-cerises-noires/'],
   },
+  {
+    id: 'tarte-tatin', nom: 'Tarte Tatin', categorie: 'Tartes', tailles: [6, 3, 12], temps: '2 h 30 à 2 h 40',
+    quantites: {
+      'Farine T45 ou T55': ['250 g', '125 g', '500 g'], 'Beurre doux': ['125 g', '63 g', '250 g'], Sucre: ['100 g', '50 g', '200 g'], 'Œuf entier': ['1', '1', '2'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Eau froide': ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'],
+      Pommes: ['6', '3', '12'], 'Sucre (caramel)': ['150 g', '75 g', '300 g'], Beurre: ['100 g', '50 g', '200 g'], 'Jus de citron': ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'], Cannelle: ['1 pincée', '1 pincée', '2 pincées'],
+    },
+    etapes: [['02:00'], [], ['1:00:00'], [], [], ['10:00'], [], ['25:00'], ['05:00'], []], facultatifs: ['Eau froide', 'Jus de citron', 'Cannelle'],
+    courses: ['Citrons facultatif 1', 'Pommes 6', 'Beurre doux 225 g', 'Œufs 1', 'Cannelle facultatif 1 pincée', 'Farine de blé T45 ou T55 250 g', 'Sel 1 pincée', 'Sucre 250 g'],
+    textes: [/environ 1 kg pour 6 pommes/, /Four : 180 °C/, /côté bombé vers le fond/, /2 jours\. Réchauffer 10 min à 150 °C/, /Voir la recette : Pâte sablée/],
+    sources: ['https://www.laminutegourmandeparis.com/post/tarte-tatin-recette-traditionnelle', 'https://mamanrecettes.com/delice-tarte-tatin-pommes-regal-inegale/'],
+  },
+  {
+    id: 'clafoutis-cerises', nom: 'Clafoutis aux cerises', categorie: 'Fruits', tailles: [6, 3, 12], temps: '55 min à 1 h + tiédissement',
+    quantites: {
+      Cerises: ['500 g', '250 g', '1 kg'], 'Œufs entiers': ['4', '2', '8'], Sucre: ['100 g', '50 g', '200 g'], Farine: ['100 g', '50 g', '200 g'], 'Lait entier': ['300 ml', '150 ml', '600 ml'], Beurre: ['20 g', '10 g', '40 g'],
+      'Sucre vanillé': ['1 sachet', '½ sachet', '1 ¾ sachet'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Sucre glace': ['un peu', 'un peu', 'un peu'], 'Beurre (moule)': ['un peu', 'un peu', 'un peu'], 'Sucre (moule)': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], [], [], [], ['35:00'], []], facultatifs: ['Sucre vanillé', 'Sucre glace'], ou: /ou extrait de vanille, 1 c\. à café/,
+    courses: ['Cerises 500 g', 'Beurre doux 20 g + un peu', 'Lait entier 300 ml', 'Œufs 4', 'Farine de blé T45 ou T55 100 g', 'Sel 1 pincée', 'Sucre 100 g + un peu', 'Sucre glace facultatif un peu', 'Sucre vanillé facultatif 1 sachet'],
+    textes: [/Four : 180 °C/, /moule de 24 à 26 cm, 6 parts/, /prévenir les convives/, /2 jours, couvert/],
+    sources: ['https://cuisinemagique.com/clafoutis-aux-cerises/', 'https://barzoi.app/recettes/clafoutis/'],
+  },
+  {
+    id: 'pastiera', nom: 'Pastiera napolitaine', categorie: 'Pâtisserie italienne', tailles: [8, 4, 16], temps: '7 h 40 à 7 h 55 + refroidissement',
+    quantites: {
+      Farine: ['300 g', '150 g', '600 g'], Beurre: ['150 g', '75 g', '300 g'], Sucre: ['120 g', '60 g', '240 g'], 'Œufs entiers': ['2', '1', '4'], Citron: ['1', '½', '2'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'],
+      'Blé cuit en bocal (grano cotto)': ['250 g', '125 g', '500 g'], 'Lait entier': ['200 ml', '100 ml', '400 ml'], 'Beurre (blé)': ['30 g', '15 g', '60 g'], Orange: ['1', '½', '2'],
+      Ricotta: ['350 g', '175 g', '700 g'], 'Sucre (garniture)': ['250 g', '125 g', '500 g'], 'Œufs entiers (garniture)': ['3', '2', '6'], 'Jaune d\'œuf': ['1', '1', '2'], 'Eau de fleur d\'oranger': ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'],
+      'Gousse de vanille': ['1 gousse', '½ gousse', '2 gousses'], 'Orange ou cédrat confits': ['80 g', '40 g', '160 g'], Cannelle: ['1 pincée', '1 pincée', '2 pincées'], 'Sucre glace': ['un peu', 'un peu', 'un peu'], 'Beurre (moule)': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [['4:00:00'], [], [], ['1:00:00'], ['10:00'], [], [], [], [], [], ['1:00:00'], [], ['30:00']], facultatifs: ['Cannelle'], ou: /ou extrait de vanille, 1 c\. à café/,
+    courses: ['Citrons 1', 'Oranges 1', 'Beurre doux 180 g + un peu', 'Lait entier 200 ml', 'Œufs pour 1 jaune 6', 'Ricotta 350 g', 'Blé cuit en bocal (grano cotto) 250 g', 'Cannelle facultatif 1 pincée', 'Farine de blé T45 ou T55 300 g', 'Sel 1 pincée', 'Sucre 370 g', 'Sucre glace un peu', 'Eau de fleur d\'oranger 1 c. à soupe', 'Vanille (gousse ou extrait) 1 gousse', 'Écorces d\'orange confites 80 g'],
+    textes: [/Four : 170 °C/, /Repos 5 h 30/, /toute une nuit/, /de 200 à 300 g de sucre ; 250 g sont retenus ici/, /3 jours, couverte\. La sortir 30 min avant/, /8 à 10 parts/],
+    sources: ['https://www.finedininglovers.com/explore/recipes/pastiera-napoletana', 'https://www.galbani.ch/fr/recettes/desserts/pastiera-napoletana-a-la-ricotta-gateau-de-paques'],
+  },
+  {
+    id: 'sables-bretons', nom: 'Sablés bretons', categorie: 'Biscuits et petits fours', tailles: [18, 9, 36], temps: '2 h 15 à 2 h 33 + refroidissement',
+    quantites: {
+      'Farine T45 ou T55': ['250 g', '125 g', '500 g'], 'Beurre demi-sel': ['150 g', '75 g', '300 g'], Sucre: ['100 g', '50 g', '200 g'], 'Jaunes d\'œufs': ['3', '2', '6'], 'Levure chimique': ['6 g', '3 g', '11 g'],
+      'Jaune d\'œuf': ['1', '1', '2'], Lait: ['1 c. à café', '½ c. à café', '2 c. à café'],
+    },
+    etapes: [['30:00'], ['02:00'], [], ['01:00'], ['1:00:00'], [], ['15:00'], []], facultatifs: ['Jaune d\'œuf', 'Lait'],
+    courses: ['Beurre demi-sel 150 g', 'Lait entier facultatif 1 c. à café', 'Œufs pour 4 jaunes 4', 'Farine de blé T45 ou T55 250 g', 'Sucre 100 g', 'Levure chimique 6 g'],
+    textes: [/Four : 170 °C/, /8 à 10 mm/, /ne pas ajouter de sel/, /de 100 à 120 g de sucre ; 100 g sont retenus ici/, /1 semaine en boîte hermétique/],
+    sources: ['https://www.bs2013.fr/comment-reussir-des-sables-bretons-maison.php', 'https://www.leveluptoulouse.fr/carnet-fourneaux/sables-bretons-au-beurre-des-biscuits-friables-a-garder-en-boite/'],
+  },
+  {
+    id: 'fraisier', nom: 'Fraisier', categorie: 'Gâteaux', tailles: [8, 4, 16], temps: '7 h 10 à 7 h 15 + refroidissement',
+    quantites: {
+      'Œufs entiers': ['4', '2', '8'], Sucre: ['120 g', '60 g', '240 g'], 'Farine T45 ou T55': ['120 g', '60 g', '240 g'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'],
+      Beurre: ['50 g', '25 g', '100 g'], 'Beurre (moule)': ['un peu', 'un peu', 'un peu'], Farine: ['un peu', 'un peu', 'un peu'],
+      Eau: ['100 ml', '50 ml', '200 ml'], 'Sucre (sirop)': ['50 g', '25 g', '100 g'], Kirsch: ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'],
+      'Lait entier': ['500 ml', '250 ml', '1 l'], 'Jaunes d\'œufs': ['4', '2', '8'], 'Sucre (crème)': ['100 g', '50 g', '200 g'], Maïzena: ['40 g', '20 g', '80 g'], 'Gousse de vanille': ['1 gousse', '½ gousse', '2 gousses'],
+      'Beurre (mousseline)': ['150 g', '75 g', '300 g'], Fraises: ['500 g', '250 g', '1 kg'], 'Pâte d\'amande ou sucre glace': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], ['08:00'], [], [], ['25:00', '20:00'], ['1:00:00'], ['10:00'], ['01:00'], [], ['01:00'], [], [], [], [], [], [], [], ['4:00:00'], []], facultatifs: ['Beurre', 'Kirsch', 'Pâte d\'amande ou sucre glace'], ou: /ou extrait de vanille, 1 c\. à café/,
+    courses: ['Fraises 500 g', 'Beurre doux 200 g + un peu', 'Lait entier 500 ml', 'Œufs pour 4 jaunes 8', 'Farine de blé T45 ou T55 120 g + un peu', 'Maïzena (fécule de maïs) 40 g', 'Sel 1 pincée', 'Sucre 270 g', 'Pâte d\'amande facultatif un peu', 'Vanille (gousse ou extrait) 1 gousse', 'Kirsch facultatif 1 c. à soupe'],
+    textes: [/un cercle de 20 cm, 8 parts/, /face coupée contre le cercle/, /même température ambiante : sinon la mousseline tranche/, /24 h au plus/, /Voir la recette : Génoise nature/],
+    sources: ['https://www.delicieux.fr/recettes/fraisier-maison-recette/', 'https://chovdelices.com/recette-le-fraisier/'],
+  },
+  {
+    id: 'bavarois-fruits-rouges', nom: 'Bavarois aux fruits rouges', categorie: 'Crèmes et mousses', tailles: [8, 4, 16], temps: '6 h 45 à 6 h 50 + refroidissement',
+    quantites: {
+      'Œufs entiers': ['4', '2', '8'], Sucre: ['120 g', '60 g', '240 g'], 'Farine T45 ou T55': ['120 g', '60 g', '240 g'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'],
+      Beurre: ['50 g', '25 g', '100 g'], 'Beurre (moule)': ['un peu', 'un peu', 'un peu'], Farine: ['un peu', 'un peu', 'un peu'],
+      'Coulis de fruits rouges': ['400 g', '200 g', '800 g'], 'Sucre (coulis)': ['80 g', '40 g', '160 g'], 'Gélatine en feuilles de 2 g': ['4 feuilles', '2 feuilles', '8 feuilles'], 'Crème liquide entière': ['400 ml', '200 ml', '800 ml'], 'Fruits rouges frais': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], ['08:00'], [], [], ['25:00', '20:00'], ['1:00:00'], ['10:00'], [], [], ['15:00'], [], [], [], ['4:00:00'], []],
+    facultatifs: ['Œufs entiers', 'Sucre', 'Farine T45 ou T55', 'Sel fin', 'Beurre', 'Farine', 'Fruits rouges frais'],
+    courses: ['Fruits rouges, frais ou surgelés 400 g + un peu', 'Beurre doux facultatif 50 g + un peu', 'Crème liquide entière 400 ml', 'Œufs facultatif 4', 'Farine de blé T45 ou T55 facultatif 120 g + un peu', 'Sel facultatif 1 pincée', 'Sucre 200 g', 'Gélatine 4 feuilles'],
+    textes: [/soit 8 g/, /un cercle de 20 cm, 8 parts/, /compter environ 2 h de moins/, /48 h au plus/, /Voir la recette : Génoise nature/],
+    sources: ['https://vanille-noisette.blogspot.com/2020/03/bavarois-aux-fruits-rouges.html', 'https://www.lesfoodies.com/mimi1983/recette/bavarois-aux-fruits-rouges-4'],
+  },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
 export const LAIT_ET_OEUFS = [
@@ -369,9 +442,12 @@ export const LAIT_ET_OEUFS = [
   ['Pâte à choux', ['Beurre']],
   ['Pâte sablée', ['Beurre']],
   ['Crème pâtissière à la vanille', ['Maïzena (fécule de maïs)', 'Vanille']],
+  ['Clafoutis aux cerises', ['Cerises', 'Beurre']],
   ['Madeleines', ['Beurre', 'Levure chimique']],
+  ['Sablés bretons', ['Beurre demi-sel', 'Levure chimique']],
   ['Fondant au chocolat', ['Chocolat noir', 'Beurre']],
   ['Quatre-quarts', ['Beurre', 'Levure chimique']],
+  ['Tarte Tatin', ['Beurre', 'Pommes']],
   ['Gâteau basque à la crème', ['Beurre', 'Levure chimique', 'Vanille']],
   ['Brioche aux pralines roses', ['Levure boulangère', 'Beurre', 'Pralines roses']],
   ['Crostata à la confiture', ['Beurre', 'Citrons', 'Confiture d\'abricots']],
@@ -381,15 +457,17 @@ export const LAIT_ET_OEUFS = [
   ['Tarte aux pommes', ['Beurre', 'Pommes', 'Citrons']],
   ['Mousse au citron', ['Citrons', 'Beurre', 'Gélatine']],
   ['Panna cotta à la vanille', ['Crème liquide entière', 'Gélatine', 'Vanille']],
-] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli et cookies : quatre manquants ou plus, au-delà de la limite affichée
+] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli, cookies, pastiera, fraisier et bavarois (sans compter sa génoise facultative) : quatre manquants ou plus, au-delà de la limite affichée
 /** Un seul produit coché : [identifiant, nom affiché, recettes]. */
 export const SEULS = [
   ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']], ['Bûche de Noël au chocolat', ['Œufs entiers', 'Beurre', 'Sucre glace']]]],
-  ['ricotta', 'Ricotta', []], // les cannoli demandent encore six ingrédients
+  ['cerises', 'Cerises', [['Clafoutis aux cerises', ['Œufs entiers', 'Lait', 'Beurre']]]],
+  ['fruits-rouges', 'Fruits rouges', [['Bavarois aux fruits rouges', ['Gélatine', 'Crème liquide entière']]]],
+  ['ricotta', 'Ricotta', []], // cannoli et pastiera demandent encore plus de trois ingrédients
   ['pepites-chocolat', 'Pépites de chocolat noir', []], // cookies : quatre manquants
-  ['creme-liquide', 'Crème liquide entière', [['Crème chantilly', ['Sucre glace']], ['Panna cotta à la vanille', ['Lait', 'Gélatine', 'Vanille']]]],
-  ['pommes', 'Pommes', [['Crumble aux pommes', ['Beurre']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Citrons']]]],
+  ['creme-liquide', 'Crème liquide entière', [['Crème chantilly', ['Sucre glace']], ['Bavarois aux fruits rouges', ['Fruits rouges', 'Gélatine']], ['Panna cotta à la vanille', ['Lait', 'Gélatine', 'Vanille']]]],
+  ['pommes', 'Pommes', [['Crumble aux pommes', ['Beurre']], ['Tarte Tatin', ['Beurre', 'Œufs entiers']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Citrons']]]],
   ['blancs', 'Blancs d\'œufs', [['Financiers', ['Poudre d\'amandes', 'Sucre glace', 'Beurre']], ['Île flottante', ['Lait', 'Jaunes d\'œufs', 'Vanille']]]],
   ['confiture-abricot', 'Confiture d\'abricots', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Citrons']]]],
-  ['citrons', 'Citrons', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Confiture d\'abricots']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Pommes']], ['Mousse au citron', ['Œufs entiers', 'Beurre', 'Gélatine']]]],
+  ['citrons', 'Citrons', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Confiture d\'abricots']], ['Tarte Tatin', ['Beurre', 'Œufs entiers', 'Pommes']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Pommes']], ['Mousse au citron', ['Œufs entiers', 'Beurre', 'Gélatine']]]],
 ]

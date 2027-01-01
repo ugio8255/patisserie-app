@@ -28,6 +28,7 @@ export const PRODUITS = {
   'creme-liquide': { ...LAIT, nom: 'Crème liquide entière' },
   'creme-epaisse': { ...LAIT, nom: 'Crème épaisse' },
   beurre: { ...LAIT, nom: 'Beurre', achat: 'Beurre doux', synonymes: ['beurre doux'] },
+  'beurre-demi-sel': { ...LAIT, nom: 'Beurre demi-sel' },
   saindoux: { nom: 'Saindoux', rayon: 'cremerie' },
   'pate-feuilletee': { nom: 'Pâte feuilletée pur beurre', rayon: 'cremerie', allergenes: ['gluten', 'lait'], achat: 'Pâte feuilletée pur beurre (disque de 230 g)' },
   yaourt: { ...LAIT, nom: 'Yaourt nature' },
@@ -48,6 +49,7 @@ export const PRODUITS = {
   cassonade: { nom: 'Cassonade', rayon: 'epicerie', achat: 'Cassonade (sucre roux)', synonymes: ['sucre roux'] },
   cafe: { nom: 'Café', rayon: 'epicerie', achat: 'Café, pour le préparer fort' },
   'cafe-soluble': { nom: 'Café soluble', rayon: 'epicerie', regle: 'arome' },
+  'ble-cuit': { nom: 'Blé cuit en bocal', rayon: 'epicerie', achat: 'Blé cuit en bocal (grano cotto)', allergenes: ['gluten'], synonymes: ['blé cuit', 'grano cotto'] },
   miel: { nom: 'Miel', rayon: 'epicerie' },
   fecule: { nom: 'Maïzena (fécule de maïs)', rayon: 'epicerie', synonymes: ['maïzena', 'fécule de maïs'] },
   cannelle: { nom: 'Cannelle', rayon: 'epicerie', regle: 'arome' },
@@ -59,6 +61,8 @@ export const PRODUITS = {
   'praline-noisette': { nom: 'Pâte de praliné noisette', rayon: 'aides', allergenes: ['fruits-a-coque'], allergenesPossibles: ['lait', 'soja'], synonymes: ['praliné', 'pâte de praliné'] },
   gelatine: { nom: 'Gélatine', rayon: 'aides', regle: 'gelatine' },
   vanille: { nom: 'Vanille', rayon: 'aides', regle: 'arome', achat: 'Vanille (gousse ou extrait)', synonymes: ['gousse de vanille', 'extrait de vanille'] },
+  'sucre-vanille': { nom: 'Sucre vanillé', rayon: 'aides', regle: 'arome' },
+  'pate-amande': { nom: 'Pâte d\'amande', rayon: 'aides', allergenes: ['fruits-a-coque'] },
   'fleur-oranger': { nom: 'Eau de fleur d\'oranger', rayon: 'aides', regle: 'arome', synonymes: ['fleur d\'oranger'] },
   'amande-amere': { nom: 'Arôme d\'amande amère', rayon: 'aides', regle: 'arome' },
 
@@ -79,10 +83,12 @@ export const PRODUITS = {
   bananes: { ...FRUIT, nom: 'Bananes' },
   fraises: { ...FRUIT, nom: 'Fraises' },
   framboises: { ...FRUIT, nom: 'Framboises' },
+  'fruits-rouges': { ...FRUIT, nom: 'Fruits rouges', achat: 'Fruits rouges, frais ou surgelés', synonymes: ['coulis de fruits rouges'] },
   cerises: { ...FRUIT, nom: 'Cerises' },
   abricots: { ...FRUIT, nom: 'Abricots' },
 
   rhum: { nom: 'Rhum', rayon: 'boissons', regle: 'arome' },
+  kirsch: { nom: 'Kirsch', rayon: 'boissons', regle: 'arome' },
   marsala: { nom: 'Marsala', rayon: 'boissons', allergenes: ['sulfites'] },
   feve: { nom: 'Fève', rayon: 'divers' },
 }

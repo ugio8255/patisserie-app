@@ -47,7 +47,7 @@ Chaque recette a aussi ses valeurs attendues dans `tests/attendus.js`, recopiée
 | `etiquettes` | textes libres, lus par la recherche |
 | `portions` | portions de référence |
 | `rendement` | si la référence n'est pas en portions simples : `{ nom, pluriel, pas, max, texte }` (g de crème, fonds de tarte) |
-| `inclut` | `{ recette, etapes, apres, sans, part }`, ou une liste (`etapes` : les n premières ou `[début, fin]` ; `apres` : les placer après n étapes propres ; `sans` : ingrédients non repris ; `part` : 0.5 pour une demi-quantité) : reprend les ingrédients et les premières étapes d'une autre recette, pour sa quantité de référence |
+| `inclut` | `{ recette, etapes, apres, sans, part, facultatif }`, ou une liste (`etapes` : les n premières ou `[début, fin]` ; `apres` : les placer après n étapes propres ; `sans` : ingrédients non repris ; `part` : 0.5 pour une demi-quantité ; `facultatif: true` : base dont on peut se passer) : reprend les ingrédients et les premières étapes d'une autre recette, pour sa quantité de référence |
 | `temps` | `{ preparation, cuisson, repos }` en minutes ou `[min, max]`, gestes sans minuteur compris, jamais plus courts que les durées des étapes ; `plus` : `['refroidissement']`, ce que la recette ne chiffre pas ; `total` si la source en donne un autre que la somme |
 | `difficulte` | `facile`, `moyenne`, `difficile` |
 | `ustensiles` | liste de textes |

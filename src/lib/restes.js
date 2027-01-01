@@ -10,8 +10,9 @@ export const MANQUANTS_MAX = 3
 function besoins(r) {
   const p = new Map()
   for (const i of r.ingredients) {
-    const b = p.get(i.produit) ?? { id: i.produit, necessaire: false, facultatif: false, moule: false, masse: 0 }
+    const b = p.get(i.produit) ?? { id: i.produit, necessaire: false, facultatif: false, moule: false, masse: 0, compte: false }
     p.set(i.produit, b)
+    b.compte ||= !i.baseFacultative // des œufs pour un fond facultatif ne suffisent pas à proposer un bavarois
     if (i.facultatif) { b.facultatif = true; continue } // ni manquant, ni compté dans la quantité nécessaire
     if (i.pourMoule) { b.moule = true; continue }
     b.necessaire = true
@@ -67,7 +68,7 @@ export function chercherRestes(menu, { coches = [], libres = [] }) {
     const signales = (role) => noms(tous.filter((b) => b[role] && !b.necessaire && !present(b.id) && !auPlacard(b)))
     return {
       r,
-      utilises: tous.filter((b) => present(b.id)).length,
+      utilises: tous.filter((b) => b.compte && present(b.id)).length,
       manquants: noms(necessaires.filter((b) => !present(b.id) && !auPlacard(b) && !couvert(b))),
       facultatifs: signales('facultatif'),
       moule: signales('moule'),
