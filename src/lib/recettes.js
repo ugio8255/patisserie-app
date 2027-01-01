@@ -3,7 +3,7 @@ import { CATEGORIES } from '../donnees/categories.js'
 import { PRODUITS } from '../donnees/produits.js'
 import { ALLERGENES, DIFFICULTES, RAYONS, UNITES } from '../donnees/referentiels.js'
 import { METHODES, defautsMoule } from './moules.js'
-import { REGLES } from './recalcul.js'
+import { REGLES, recalculer } from './recalcul.js'
 import { normaliser } from './texte.js'
 
 const texte = (x) => typeof x === 'string' && x.trim() !== ''
@@ -20,18 +20,30 @@ const sommeEtapes = (etapes, phase) => [0, -1].map((i) => etapes.filter((s) => s
 const incluses = (r) => [r.inclut ?? []].flat()
 /**
  * Reprend les ingrédients et des étapes d'autres recettes : « inclut: { recette, etapes } », ou une liste.
- * etapes : les n premières, ou [début, fin] ; apres : place après n étapes de la recette ; sans : ingrédients non repris.
+ * etapes : les n premières, ou [début, fin] ; apres : place après n étapes de la recette ; sans : ingrédients non repris ; part : 0.5 pour une demi-quantité.
  */
 const inclure = (r, recettes) => incluses(r).reduceRight((suite, i) => ajouterBase(suite, i, recettes), r)
+/** Part d'un ingrédient repris, avec les arrondis habituels ; l'arrondi des œufs est signalé. */
+function reduire(i, part) {
+  if (part === 1 || i.quantite == null) return i
+  const regle = i.regle ?? PRODUITS[i.produit].regle
+  const valeur = (x) => { const { min, max } = recalculer({ ...x, regle }, part).quantite; return min === max ? min : [min, max] }
+  const exact = [i.quantite].flat().map((q) => q * part)
+  const signaler = regle === 'oeuf' && !exact.every(Number.isInteger)
+  return {
+    ...i, quantite: valeur(i), ...(i.ou && { ou: { ...i.ou, quantite: valeur({ ...i, ...i.ou }) } }),
+    ...(signaler && { regle: { note: `arrondi à l'œuf entier, calcul exact : ${exact.join(' à ').replaceAll('.', ',')}` } }),
+  }
+}
 function ajouterBase(r, inclus, recettes) {
   const base = recettes.find((x) => x.id === inclus.recette)
   if (!base) return r
-  const { etapes, apres = 0, sans = [] } = inclus
+  const { etapes, apres = 0, sans = [], part = 1 } = inclus
   const reprises = base.etapes.slice(...(Array.isArray(etapes) ? etapes : [0, etapes]))
   const nouvel = (id) => `${base.id}-${id}`
   return {
     ...r,
-    ingredients: [...base.ingredients.filter((i) => !sans.includes(i.id)).map((i) => ({ ...i, id: nouvel(i.id), groupe: base.nom })), ...liste(r.ingredients)],
+    ingredients: [...base.ingredients.filter((i) => !sans.includes(i.id)).map((i) => ({ ...reduire(i, part), id: nouvel(i.id), groupe: base.nom })), ...liste(r.ingredients)],
     etapes: [...liste(r.etapes).slice(0, apres), ...reprises.map((s) => ({
       ...s, titre: `${base.nom} : ${s.titre[0].toLowerCase()}${s.titre.slice(1)}`,
       texte: s.texte.replace(/\{([\w-]+)\}/g, (_, id) => `{${nouvel(id)}}`),

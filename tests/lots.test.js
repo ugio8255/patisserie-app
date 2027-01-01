@@ -46,8 +46,8 @@ for (const a of ATTENDUS.slice(0, LOT)) {
 
 const noms = (f) => filtrer(MENU, f).map((r) => r.nom)
 test('lot complet : recherche et filtres', { skip: LOT < ATTENDUS.length }, () => {
-  assert.deepEqual(noms({ recherche: 'mascarpone' }), ['Crème chantilly'])
-  assert.deepEqual(noms({ recherche: 'maizena' }), ['Crème pâtissière à la vanille', 'Flan pâtissier à la vanille', 'Choux à la crème', 'Éclair au chocolat', 'Torta della nonna', 'Galette des rois à la frangipane', 'Paris-Brest', 'Mille-feuille'])
+  assert.deepEqual(noms({ recherche: 'mascarpone' }), ['Crème chantilly', 'Religieuse au café'])
+  assert.deepEqual(noms({ recherche: 'maizena' }), ['Crème pâtissière à la vanille', 'Flan pâtissier à la vanille', 'Choux à la crème', 'Éclair au chocolat', 'Torta della nonna', 'Galette des rois à la frangipane', 'Paris-Brest', 'Mille-feuille', 'Religieuse au café', 'Saint-honoré'])
   assert.deepEqual(noms({ regimes: ['sansGluten'] }), ['Crème pâtissière à la vanille', 'Crème chantilly', 'Île flottante', 'Panna cotta à la vanille', 'Mousse au citron'])
   assert.ok(MENU.every((r) => !regimes(r).sansLactose))
   assert.ok(!noms({ temps: 720 }).includes('Flan pâtissier à la vanille')) // une nuit : durée inconnue
@@ -94,6 +94,12 @@ test('aucune recette annoncée complète à tort : toutes les combinaisons de se
     'mille-feuille': ['lait', 'jaunes', 'fecule', 'vanille', 'pate-feuilletee', 'sucre-glace', 'blancs', 'citrons'],
     'buche-de-noel': ['oeufs', 'beurre', 'sucre-glace', 'chocolat-noir'], financiers: ['poudre-amandes', 'sucre-glace', 'blancs', 'beurre'],
     'brioche-pralines': ['levure-boulangere', 'lait', 'oeufs', 'beurre', 'pralines-roses', 'jaunes'], 'crostata-confiture': ['beurre', 'oeufs', 'jaunes', 'citrons', 'confiture-abricot'],
+    'religieuse-cafe': ['beurre', 'oeufs', 'creme-liquide', 'sucre-glace', 'lait', 'jaunes', 'fecule', 'cafe-soluble', 'cafe'],
+    opera: ['poudre-amandes', 'sucre-glace', 'oeufs', 'beurre', 'blancs', 'cafe', 'chocolat-noir', 'creme-liquide'],
+    'saint-honore': ['beurre', 'oeufs', 'pate-feuilletee', 'lait', 'jaunes', 'fecule', 'vanille', 'gelatine', 'blancs'],
+    cannoli: ['saindoux', 'oeufs', 'marsala', 'blancs', 'huile-friture', 'ricotta', 'sucre-glace', 'pepites-chocolat'],
+    cookies: ['beurre', 'cassonade', 'oeufs', 'jaunes', 'levure-chimique', 'pepites-chocolat'],
+    'gateau-basque': ['beurre', 'oeufs', 'jaunes', 'levure-chimique', 'lait', 'vanille'],
   }
   assert.deepEqual(Object.keys(complets), MENU.map((r) => r.id))
   const tous = Object.keys(PRODUITS)
@@ -116,21 +122,21 @@ test('aucune recette annoncée complète à tort : toutes les combinaisons de se
   }
 })
 
-test('contenu : vingt-quatre recettes, ni glace ni sorbet, pâtisserie française remplie', { skip: LOT < ATTENDUS.length }, () => {
-  assert.equal(MENU.length, 24)
-  assert.deepEqual(noms({ categorie: 'patisserie-francaise' }), ['Paris-Brest', 'Mille-feuille'])
-  assert.ok(!MENU.some((r) => /glace|sorbet/i.test(r.nom) || r.categories.includes('glaces-sorbets')))
+test('contenu : trente recettes, ni glace, ni sorbet, ni tarte meringuée, pâtisserie française remplie', { skip: LOT < ATTENDUS.length }, () => {
+  assert.equal(MENU.length, 30)
+  assert.deepEqual(noms({ categorie: 'patisserie-francaise' }), ['Paris-Brest', 'Mille-feuille', 'Saint-honoré'])
+  assert.ok(!MENU.some((r) => /glace|sorbet|meringu/i.test(r.nom) || r.categories.includes('glaces-sorbets')))
 })
 
 test('lot complet : courses communes, une ligne par ingrédient', { skip: LOT < ATTENDUS.length }, () => {
   const articles = composerListe(MENU.map((r) => ({ r, f: 1 }))).flatMap((x) => x.articles)
   assert.equal(new Set(articles.map((x) => x.nom)).size, articles.length)
   const q = (nom) => propre(articles.find((x) => x.nom === nom).quantite)
-  assert.equal(q('Lait entier'), '4,78 l + 2 c. à soupe')
-  assert.equal(q('Œufs'), '94') // 18, 24 et 23 pour les trois premiers lots, puis 9 + 4 + 5 + 4 + 5 + 2
-  assert.equal(q('Sucre'), '2,76 kg')
-  assert.equal(q('Farine de blé T45 ou T55'), '3,29 kg + un peu')
-  assert.equal(q('Maïzena (fécule de maïs)'), '350 g')
+  assert.equal(q('Lait entier'), '6,13 l + 2 c. à soupe')
+  assert.equal(q('Œufs'), '130') // 18, 24, 23 et 29 pour les quatre premiers lots, puis 9 + 6 + 7 + 2 + 2 + 10
+  assert.equal(q('Sucre'), '3,65 kg')
+  assert.equal(q('Farine de blé T45 ou T55'), '4,5 kg + un peu')
+  assert.equal(q('Maïzena (fécule de maïs)'), '420 g')
   assert.equal(q('Citrons'), '8 + selon le goût') // ½ + 3 + 2 + 1 + 1, arrondi au citron entier
   assert.equal(q('Pommes'), '11')
   assert.ok(!articles.some((x) => /^eau/i.test(x.nom)))

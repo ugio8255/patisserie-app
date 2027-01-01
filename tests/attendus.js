@@ -286,6 +286,81 @@ export const ATTENDUS = [
     textes: [/abricot, cerise ou fruits rouges/, /Four : 180 °C/, /1 cm libre au bord/, /4 jours, couverte/],
     sources: ['https://www.turecetatradicional.com/fr/recettes/crostata-a-la-confiture/', 'https://cazolita.com/fr/recipe/it-crostata-mermelada/'],
   },
+  {
+    id: 'religieuse-cafe', nom: 'Religieuse au café', categorie: 'Choux et éclairs', tailles: [6, 3, 12], temps: '3 h 10 à 3 h 15 + refroidissement',
+    quantites: {
+      Eau: ['250 ml', '125 ml', '500 ml'], 'Beurre doux': ['100 g', '50 g', '200 g'], 'Farine T55': ['150 g', '75 g', '300 g'],
+      'Œufs entiers': ['4 à 5', '2 à 3', '8 à 10'], 'Sel fin': ['5 g', '2,5 g', '8,7 g'], Sucre: ['10 g', '5 g', '20 g'],
+      'Crème liquide entière': ['200 ml', '100 ml', '400 ml'], 'Sucre glace': ['20 g', '10 g', '40 g'], Vanille: ['selon le goût', 'selon le goût', 'selon le goût'], Mascarpone: ['25 g', '13 g', '50 g'],
+      'Lait entier': ['500 ml', '250 ml', '1 l'], 'Jaunes d\'œufs': ['4', '2', '8'], 'Sucre (crème)': ['100 g', '50 g', '200 g'], Maïzena: ['40 g', '20 g', '80 g'],
+      'Café soluble': ['2 c. à soupe', '1 c. à soupe', '3 ½ c. à soupe'], 'Sucre glace (glaçage)': ['200 g', '100 g', '400 g'], 'Café fort': ['3 à 4 c. à soupe', '1 ½ à 2 c. à soupe', '6 à 8 c. à soupe'],
+    },
+    etapes: [[], [], ['01:00'], [], [], ['25:00', '20:00'], [], ['01:00'], [], ['01:00'], [], [], [], [], ['15:00'], [], [], [], ['1:00:00']], facultatifs: ['Sucre', 'Vanille', 'Mascarpone'], ou: /ou extrait de café, 2 c\. à café/,
+    courses: ['Beurre doux 100 g', 'Crème liquide entière 200 ml', 'Lait entier 500 ml', 'Mascarpone facultatif 25 g', 'Œufs pour 4 jaunes 9', 'Café soluble 2 c. à soupe', 'Café, pour le préparer fort 4 c. à soupe', 'Farine de blé T45 ou T55 150 g', 'Maïzena (fécule de maïs) 40 g', 'Sel 5 g', 'Sucre 110 g', 'Sucre glace 220 g', 'Vanille (gousse ou extrait) facultatif selon le goût'],
+    textes: [/gros choux de 6 cm que de petits de 4 cm/, /Four : 180 °C/, /48 h au plus/, /Le jour même/, /Voir la recette : Pâte à choux/, /Voir la recette : Crème chantilly/],
+    sources: ['https://www.grainedegateau.com/recette-des-religieuses-au-cafe', 'https://meilleurduchef.com/fr/recette/religieuse-cafe.html'],
+  },
+  {
+    id: 'opera', nom: 'Opéra', categorie: 'Chocolat', tailles: [8, 4, 16], temps: '4 h 08 à 4 h 10 + refroidissement',
+    quantites: {
+      'Poudre d\'amandes': ['125 g', '63 g', '250 g'], 'Sucre glace': ['125 g', '63 g', '250 g'], 'Œufs entiers': ['3', '2', '6'], Farine: ['35 g', '18 g', '70 g'], Beurre: ['25 g', '13 g', '50 g'],
+      'Blancs d\'œufs': ['3', '2', '6'], Sucre: ['15 g', '7,5 g', '30 g'], 'Café fort': ['150 ml', '75 ml', '300 ml'], 'Sucre (sirop)': ['50 g', '25 g', '100 g'],
+      'Beurre (crème)': ['200 g', '100 g', '400 g'], 'Sucre glace (crème)': ['150 g', '75 g', '300 g'], 'Café fort (crème)': ['3 c. à soupe', '1 ½ c. à soupe', '6 c. à soupe'],
+      'Chocolat noir': ['150 g', '75 g', '300 g'], 'Crème liquide entière': ['150 ml', '75 ml', '300 ml'], 'Chocolat noir (glaçage)': ['100 g', '50 g', '200 g'], 'Beurre (glaçage)': ['20 g', '10 g', '40 g'],
+    },
+    etapes: [[], [], [], ['08:00'], [], [], [], [], [], [], ['2:00:00'], [], [], ['30:00']], facultatifs: [],
+    courses: ['Beurre doux 245 g', 'Crème liquide entière 150 ml', 'Œufs pour 3 blancs 6', 'Café, pour le préparer fort 150 ml + 3 c. à soupe', 'Farine de blé T45 ou T55 35 g', 'Sucre 65 g', 'Sucre glace 275 g', 'Chocolat noir 250 g', 'Poudre d\'amandes 125 g'],
+    textes: [/Four : 200 °C/, /1 cadre de 20 × 20 cm/, /trois rectangles égaux/, /moitié de la crème au beurre/, /3 jours, couvert\. Le sortir 30 min avant/],
+    sources: ['https://joconde.net/gateau-opera/', 'https://www.ptitchef.com/recettes/dessert/opera-recette-expliquee-pas-a-pas-fid-1571549'],
+  },
+  {
+    id: 'saint-honore', nom: 'Saint-honoré', categorie: 'Pâtisserie française', tailles: [8, 16, 24], temps: '3 h 25 à 3 h 30 + refroidissement',
+    quantites: {
+      Eau: ['125 ml', '250 ml', '375 ml'], 'Beurre doux': ['50 g', '100 g', '150 g'], 'Farine T55': ['75 g', '150 g', '225 g'], 'Œufs entiers': ['2 à 3', '4 à 6', '6 à 9'], 'Sel fin': ['2,5 g', '4,3 g', '6,2 g'], Sucre: ['5 g', '10 g', '15 g'],
+      'Rouleau de pâte feuilletée pur beurre': ['1', '2', '3'], 'Lait entier': ['350 ml', '700 ml', '1,05 l'], 'Jaunes d\'œufs': ['3 à 4', '6 à 8', '9 à 12'], 'Sucre (crème)': ['45 g', '90 g', '135 g'], Maïzena: ['30 g', '60 g', '90 g'],
+      'Gousse de vanille': ['1 gousse', '2 gousses', '2 ½ gousses'], 'Gélatine en feuilles de 2 g': ['2 feuilles', '4 feuilles', '6 feuilles'], 'Blancs d\'œufs': ['2', '4', '6'], 'Sucre (meringue)': ['100 g', '200 g', '300 g'],
+      'Eau (meringue)': ['30 ml', '60 ml', '90 ml'], 'Sucre (caramel)': ['160 g', '320 g', '480 g'], 'Eau (caramel)': ['40 ml', '80 ml', '120 ml'],
+    },
+    etapes: [[], [], ['01:00'], [], [], [], ['30:00', '25:00'], [], ['10:00'], ['01:00'], [], ['01:00'], [], [], [], [], [], [], [], ['1:00:00']], facultatifs: ['Sucre'], ou: /ou extrait de vanille, 1 c\. à café/,
+    courses: ['Beurre doux 50 g', 'Lait entier 350 ml', 'Œufs pour 2 blancs et 4 jaunes 7', 'Pâte feuilletée pur beurre (disque de 230 g) 1', 'Farine de blé T45 ou T55 75 g', 'Maïzena (fécule de maïs) 30 g', 'Sel 2,5 g', 'Sucre 310 g', 'Gélatine 2 feuilles', 'Vanille (gousse ou extrait) 1 gousse'],
+    textes: [/Points de vigilance\s+Œuf cru : le sirop à 118 °C cuit la meringue italienne/, /Sirop : 118 °C/, /disque de 22 cm/, /12 à 14 petits choux de 3 cm/, /calcul exact : 2 à 2,5/, /24 h au plus/],
+    sources: ['https://www.delicieux.fr/recettes/saint-honore/', 'https://www.gateauxfaciles.fr/gateau-saint-honore/'],
+  },
+  {
+    id: 'cannoli', nom: 'Cannoli siciliens', categorie: 'Pâtisserie italienne', tailles: [12, 6, 24], temps: '6 h 30 à 7 h 30',
+    quantites: {
+      Farine: ['250 g', '125 g', '500 g'], Sucre: ['25 g', '13 g', '50 g'], Saindoux: ['25 g', '13 g', '50 g'], 'Œuf entier': ['1', '1', '2'], Marsala: ['60 ml', '30 ml', '120 ml'], 'Cacao en poudre non sucré': ['5 g', '2,5 g', '10 g'],
+      'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Blanc d\'œuf': ['1', '1', '2'], 'Huile de friture': ['1 l', '1 l', '1 l'], 'Ricotta de brebis': ['500 g', '250 g', '1 kg'], 'Sucre glace': ['150 g', '75 g', '300 g'],
+      'Pépites de chocolat noir': ['80 g', '40 g', '160 g'], Pistaches: ['40 g', '20 g', '80 g'], 'Écorces d\'orange confites': ['30 g', '15 g', '60 g'], 'Sucre glace (finition)': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [['4:00:00'], [], [], ['1:00:00'], [], ['01:00'], [], []], facultatifs: ['Cacao en poudre non sucré', 'Pistaches', 'Écorces d\'orange confites'], ou: /ou beurre mou, 25 g[^]*ou vin blanc sec, 60 ml/,
+    courses: ['Œufs pour 1 blanc 2', 'Ricotta 500 g', 'Saindoux 25 g', 'Farine de blé T45 ou T55 250 g', 'Huile de friture 1 l', 'Sel 1 pincée', 'Sucre 25 g', 'Sucre glace 150 g + un peu', 'Cacao en poudre non sucré facultatif 5 g', 'Pépites de chocolat noir 80 g', 'Écorces d\'orange confites facultatif 30 g', 'Pistaches facultatif 40 g', 'Marsala 60 ml'],
+    textes: [/Repos 5 h à 6 h/, /Huile : 175 à 180 °C/, /toute une nuit/, /de 150 à 200 g de sucre ; 150 g sont retenus ici/, /48 h au plus/, /Coques vides : 3 jours/],
+    sources: ['https://tabelia.app/fr/recettes/cannoli-siciliani/', 'https://www.eataly.com/recipes/cannoli-siciliani.html'],
+  },
+  {
+    id: 'cookies', nom: 'Cookies aux pépites de chocolat', categorie: 'Biscuits et petits fours', tailles: [20, 10, 40], temps: '1 h 05 à 1 h 07',
+    quantites: {
+      Farine: ['250 g', '125 g', '500 g'], 'Beurre doux': ['125 g', '63 g', '250 g'], 'Sucre roux': ['120 g', '60 g', '240 g'], 'Sucre blanc': ['60 g', '30 g', '120 g'], 'Œuf entier': ['1', '1', '2'], 'Jaune d\'œuf': ['1', '1', '2'],
+      'Levure chimique': ['1 c. à café', '½ c. à café', '2 c. à café'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Extrait de vanille': ['1 c. à café', '½ c. à café', '1 ¾ c. à café'], 'Pépites de chocolat noir': ['150 g', '75 g', '300 g'],
+    },
+    etapes: [['02:00'], [], [], [], ['30:00'], [], ['10:00'], ['05:00']], facultatifs: ['Extrait de vanille'],
+    courses: ['Beurre doux 125 g', 'Œufs pour 1 jaune 2', 'Cassonade (sucre roux) 120 g', 'Farine de blé T45 ou T55 250 g', 'Sel 1 pincée', 'Sucre 60 g', 'Pépites de chocolat noir 150 g', 'Levure chimique 1 c. à café', 'Vanille (gousse ou extrait) facultatif 1 c. à café'],
+    textes: [/Four : 180 °C/, /boules de 40 à 50 g/, /180 g de sucre et 150 g de pépites sont retenus ici/, /5 jours en boîte hermétique/, /pâte crue en boules/],
+    sources: ['https://recettea.fr/cookies-recette/', 'https://chezlepatissier.fr/cookies-moelleux/'],
+  },
+  {
+    id: 'gateau-basque', nom: 'Gâteau basque à la crème', categorie: 'Gâteaux', tailles: [8, 4, 16], temps: '2 h à 2 h 05 + refroidissement',
+    quantites: {
+      Farine: ['400 g', '200 g', '800 g'], Beurre: ['200 g', '100 g', '400 g'], Sucre: ['200 g', '100 g', '400 g'], 'Œufs entiers': ['2', '1', '4'], 'Jaunes d\'œufs': ['4', '2', '8'], 'Levure chimique': ['½ sachet', '¼ sachet', '1 sachet'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'],
+      'Lait entier': ['500 ml', '250 ml', '1 l'], 'Jaunes d\'œufs (crème)': ['2', '1', '4'], 'Œuf entier': ['1', '1', '2'], 'Sucre (crème)': ['120 g', '60 g', '240 g'], 'Farine (crème)': ['50 g', '25 g', '100 g'],
+      'Gousse de vanille': ['1 gousse', '½ gousse', '2 gousses'], 'Rhum ambré': ['2 c. à soupe', '1 c. à soupe', '3 ½ c. à soupe'], 'Jaune d\'œuf': ['1', '1', '2'], 'Beurre (moule)': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], [], [], [], [], [], ['30:00'], [], [], [], ['35:00'], []], facultatifs: ['Rhum ambré'],
+    courses: ['Beurre doux 200 g + un peu', 'Lait entier 500 ml', 'Œufs pour 7 jaunes 10', 'Farine de blé T45 ou T55 450 g', 'Sel 1 pincée', 'Sucre 320 g', 'Levure chimique ½ sachet', 'Vanille (gousse ou extrait) 1 gousse', 'Rhum facultatif 2 c. à soupe'],
+    textes: [/un demi-sachet pèse environ 5 g/, /Four : 180 °C/, /1 cm libre au bord/, /3 jours, couvert\. Meilleur le lendemain/],
+    sources: ['https://recettesgrandmere.com/gateau-basque-a-la-creme-la-recette-traditionnelle-de-grand-mere-au-co/', 'https://bellerecette.com/gateau-basque-creme-cerises-noires/'],
+  },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
 export const LAIT_ET_OEUFS = [
@@ -297,6 +372,7 @@ export const LAIT_ET_OEUFS = [
   ['Madeleines', ['Beurre', 'Levure chimique']],
   ['Fondant au chocolat', ['Chocolat noir', 'Beurre']],
   ['Quatre-quarts', ['Beurre', 'Levure chimique']],
+  ['Gâteau basque à la crème', ['Beurre', 'Levure chimique', 'Vanille']],
   ['Brioche aux pralines roses', ['Levure boulangère', 'Beurre', 'Pralines roses']],
   ['Crostata à la confiture', ['Beurre', 'Citrons', 'Confiture d\'abricots']],
   ['Bûche de Noël au chocolat', ['Beurre', 'Sucre glace', 'Chocolat noir']],
@@ -305,10 +381,12 @@ export const LAIT_ET_OEUFS = [
   ['Tarte aux pommes', ['Beurre', 'Pommes', 'Citrons']],
   ['Mousse au citron', ['Citrons', 'Beurre', 'Gélatine']],
   ['Panna cotta à la vanille', ['Crème liquide entière', 'Gélatine', 'Vanille']],
-] // choux à la crème, éclair, torta, galette, Paris-Brest et mille-feuille : quatre manquants ou plus, au-delà de la limite affichée
+] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli et cookies : quatre manquants ou plus, au-delà de la limite affichée
 /** Un seul produit coché : [identifiant, nom affiché, recettes]. */
 export const SEULS = [
   ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']], ['Bûche de Noël au chocolat', ['Œufs entiers', 'Beurre', 'Sucre glace']]]],
+  ['ricotta', 'Ricotta', []], // les cannoli demandent encore six ingrédients
+  ['pepites-chocolat', 'Pépites de chocolat noir', []], // cookies : quatre manquants
   ['creme-liquide', 'Crème liquide entière', [['Crème chantilly', ['Sucre glace']], ['Panna cotta à la vanille', ['Lait', 'Gélatine', 'Vanille']]]],
   ['pommes', 'Pommes', [['Crumble aux pommes', ['Beurre']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Citrons']]]],
   ['blancs', 'Blancs d\'œufs', [['Financiers', ['Poudre d\'amandes', 'Sucre glace', 'Beurre']], ['Île flottante', ['Lait', 'Jaunes d\'œufs', 'Vanille']]]],

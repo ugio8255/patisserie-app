@@ -17,7 +17,7 @@ test('version à publier : les recettes attendues, aucune donnée de test, versi
   assert.match(await page.locator('.version').textContent(), new RegExp(`Version ${JSON.parse(readFileSync('package.json')).version}`))
 })
 
-test('restes du frigo : lait + œufs, puis un seul produit (chocolat, crème, pommes, citron, blancs, confiture) avec les vraies recettes', () => verifierRestes(page, site.url, LAIT_ET_OEUFS, SEULS))
+test('restes du frigo : lait + œufs, puis un seul produit (chocolat, crème, pommes, citron, blancs, confiture, ricotta, pépites) avec les vraies recettes', () => verifierRestes(page, site.url, LAIT_ET_OEUFS, SEULS))
 
 test('PWA : installable, puis utilisable serveur éteint', async () => {
   await verifierPwa(page, site.url)

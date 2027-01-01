@@ -24,6 +24,12 @@ import bucheDeNoel from './buche-de-noel.js'
 import financiers from './financiers.js'
 import briochePralines from './brioche-pralines.js'
 import crostataConfiture from './crostata-confiture.js'
+import religieuseCafe from './religieuse-cafe.js'
+import opera from './opera.js'
+import saintHonore from './saint-honore.js'
+import cannoli from './cannoli.js'
+import cookies from './cookies.js'
+import gateauBasque from './gateau-basque.js'
 
 export const RECETTES = [
   cremePatissiere,
@@ -50,4 +56,10 @@ export const RECETTES = [
   financiers,
   briochePralines,
   crostataConfiture,
+  religieuseCafe,
+  opera,
+  saintHonore,
+  cannoli,
+  cookies,
+  gateauBasque,
 ]

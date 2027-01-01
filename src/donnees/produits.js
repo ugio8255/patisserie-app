@@ -28,6 +28,7 @@ export const PRODUITS = {
   'creme-liquide': { ...LAIT, nom: 'Crème liquide entière' },
   'creme-epaisse': { ...LAIT, nom: 'Crème épaisse' },
   beurre: { ...LAIT, nom: 'Beurre', achat: 'Beurre doux', synonymes: ['beurre doux'] },
+  saindoux: { nom: 'Saindoux', rayon: 'cremerie' },
   'pate-feuilletee': { nom: 'Pâte feuilletée pur beurre', rayon: 'cremerie', allergenes: ['gluten', 'lait'], achat: 'Pâte feuilletée pur beurre (disque de 230 g)' },
   yaourt: { ...LAIT, nom: 'Yaourt nature' },
   'fromage-frais': { ...LAIT, nom: 'Fromage frais' },
@@ -38,17 +39,21 @@ export const PRODUITS = {
   jaunes: { ...OEUF, nom: 'Jaunes d\'œufs', oeuf: 'jaune', synonymes: ['jaunes'] },
 
   'chocolat-noir': { ...CHOCOLAT, nom: 'Chocolat noir' },
+  'pepites-chocolat': { ...CHOCOLAT, nom: 'Pépites de chocolat noir' },
   'chocolat-lait': { ...CHOCOLAT, nom: 'Chocolat au lait', allergenes: ['lait'], allergenesPossibles: ['soja', 'fruits-a-coque'] },
   'chocolat-blanc': { ...CHOCOLAT, nom: 'Chocolat blanc', allergenes: ['lait'], allergenesPossibles: ['soja', 'fruits-a-coque'] },
   cacao: { nom: 'Cacao en poudre non sucré', rayon: 'chocolat', synonymes: ['cacao'] },
 
   'sucre-glace': { nom: 'Sucre glace', rayon: 'epicerie' },
-  cassonade: { nom: 'Cassonade', rayon: 'epicerie' },
+  cassonade: { nom: 'Cassonade', rayon: 'epicerie', achat: 'Cassonade (sucre roux)', synonymes: ['sucre roux'] },
+  cafe: { nom: 'Café', rayon: 'epicerie', achat: 'Café, pour le préparer fort' },
+  'cafe-soluble': { nom: 'Café soluble', rayon: 'epicerie', regle: 'arome' },
   miel: { nom: 'Miel', rayon: 'epicerie' },
   fecule: { nom: 'Maïzena (fécule de maïs)', rayon: 'epicerie', synonymes: ['maïzena', 'fécule de maïs'] },
   cannelle: { nom: 'Cannelle', rayon: 'epicerie', regle: 'arome' },
   'confiture-abricot': { nom: 'Confiture d\'abricots', rayon: 'epicerie', synonymes: ['confiture', 'confiture de cerises', 'confiture de fruits rouges'] },
   'huile-neutre': { nom: 'Huile neutre', rayon: 'epicerie' },
+  'huile-friture': { nom: 'Huile de friture', rayon: 'epicerie', regle: 'fixe' }, // un bain sert à plusieurs fournées
   'levure-chimique': { nom: 'Levure chimique', rayon: 'aides', regle: 'levure', allergenesPossibles: ['gluten'] },
   'levure-boulangere': { nom: 'Levure boulangère', rayon: 'aides', regle: 'levure', achat: 'Levure boulangère fraîche', synonymes: ['levure de boulanger', 'levure fraîche'] },
   'praline-noisette': { nom: 'Pâte de praliné noisette', rayon: 'aides', allergenes: ['fruits-a-coque'], allergenesPossibles: ['lait', 'soja'], synonymes: ['praliné', 'pâte de praliné'] },
@@ -61,6 +66,8 @@ export const PRODUITS = {
   amandes: { ...COQUE, nom: 'Amandes' },
   'amandes-effilees': { ...COQUE, nom: 'Amandes effilées' },
   'pralines-roses': { ...COQUE, nom: 'Pralines roses' },
+  pistaches: { ...COQUE, nom: 'Pistaches' },
+  'orange-confite': { nom: 'Écorces d\'orange confites', rayon: 'fruits-secs', allergenesPossibles: ['sulfites'], synonymes: ['orange confite'] },
   noisettes: { ...COQUE, nom: 'Noisettes' },
   noix: { ...COQUE, nom: 'Noix' },
   pignons: { nom: 'Pignons de pin', rayon: 'fruits-secs' }, // hors de la liste réglementaire des fruits à coque
@@ -76,5 +83,6 @@ export const PRODUITS = {
   abricots: { ...FRUIT, nom: 'Abricots' },
 
   rhum: { nom: 'Rhum', rayon: 'boissons', regle: 'arome' },
+  marsala: { nom: 'Marsala', rayon: 'boissons', allergenes: ['sulfites'] },
   feve: { nom: 'Fève', rayon: 'divers' },
 }
