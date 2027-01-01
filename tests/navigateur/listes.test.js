@@ -20,8 +20,9 @@ test('restes du frigo : lait + œufs, un, aucun, saisie, tout décocher, ouvertu
   assert.ok(await coche('Œufs entiers').isChecked())
   assert.deepEqual(await resultats(), [
     'Essai Lactée Vous avez tout Œufs entiers à séparer Facultatif, non coché : Framboises 4 h 25 · Moyenne',
-    'Essai Alpha Il vous manque : Beurre, Levure chimique 1 h à 1 h 05 · Facile'])
-  assert.deepEqual(await page.locator('.contenu h2').allTextContents(), ['Faisable tout de suite', 'Il manque 2 ingrédients'])
+    'Essai Alpha Il vous manque : Beurre, Levure chimique 1 h à 1 h 05 · Facile',
+    'Essai Tarte Il vous manque : Poudre d\'amandes, Sucre, Pommes Œufs entiers à séparer 1 h 10 · Facile'])
+  assert.deepEqual(await page.locator('.contenu h2').allTextContents(), ['Faisable tout de suite', 'Il manque 2 ingrédients', 'Il manque 3 ingrédients'])
   await page.getByLabel('Saisir un ingrédient').fill('chocolat')
   await bouton('Ajouter').click()
   await page.getByText('est trop vague. Cocher plutôt : Chocolat noir.').waitFor()
@@ -46,14 +47,14 @@ test('courses : addition, cases, texte, rechargement', async () => {
   await page.getByLabel('Ajouter une recette').selectOption('Essai Gélifiée')
   await page.getByLabel('Ajouter une recette').selectOption('Essai Alpha')
   const lait = page.locator('.case', { hasText: /^Lait/ })
-  assert.equal(net(await lait.innerText()), 'Lait 800 ml')
+  assert.equal(net(await lait.innerText()), 'Lait entier 800 ml')
   assert.equal(await page.locator('.case', { hasText: 'Eau' }).count(), 0)
   await lait.getByRole('checkbox').check()
   await page.reload()
   assert.ok(await lait.getByRole('checkbox').isChecked())
   await bouton('Copier la liste').click()
   await page.getByText('Liste copiée.').waitFor()
-  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /\[x\] Lait : 800\sml/)
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /\[x\] Lait entier : 800\sml/)
   const [texte] = await Promise.all([page.waitForEvent('download'), bouton('Enregistrer en texte').click()])
   assert.match(readFileSync(await texte.path(), 'utf8'), /^Liste de courses\n/)
   await bouton('Augmenter : Portions : Essai Lactée').click()
@@ -90,7 +91,7 @@ test('sauvegardes dans l\'Aide : favoris, liste et moules, sur un autre appareil
   await onglet('Recettes')
   assert.equal(await bouton('Favori : Essai Alpha').getAttribute('aria-pressed'), 'true')
   await onglet('Liste de courses')
-  assert.equal(net(await page.locator('.case', { hasText: 'Farine' }).innerText()), 'Farine de blé 400 g')
+  assert.equal(net(await page.locator('.case', { hasText: 'Farine' }).innerText()), 'Farine de blé T45 ou T55 400 g')
 })
 
 test('aucun débordement horizontal, du petit téléphone à la tablette', async () => {

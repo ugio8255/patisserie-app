@@ -14,6 +14,7 @@ function fmtNombre(n, unite) {
 
 /** Masse et volume : passe à l'unité supérieure à partir de 1000 g ou ml. */
 function lisible({ min, max, unite }) {
+  if (unite === 'l' && max < 1) return { min: min * 1000, max: max * 1000, unite: 'ml' }
   const grande = { g: 'kg', ml: 'l' }[unite]
   return grande && min >= 1000 ? { min: min / 1000, max: max / 1000, unite: grande } : { min, max, unite }
 }

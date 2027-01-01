@@ -17,7 +17,7 @@ export function composerListe(selection) {
       const p = PRODUITS[ing.produit]
       if (p.achat === false) continue
       const cle = p.oeuf ? 'oeufs' : ing.produit
-      const a = articles.get(cle) ?? { cle, nom: p.oeuf ? 'Œufs' : p.nom, rayon: p.rayon, facultatif: true, totaux: {}, mesures: new Set(), blanc: 0, jaune: 0 }
+      const a = articles.get(cle) ?? { cle, nom: p.oeuf ? 'Œufs' : p.achat ?? p.nom, rayon: p.rayon, facultatif: true, totaux: {}, mesures: new Set(), blanc: 0, jaune: 0 }
       articles.set(cle, a)
       a.facultatif &&= !!ing.facultatif
       const { quantite: q } = recalculer(ing, f)

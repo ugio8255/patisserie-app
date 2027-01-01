@@ -14,7 +14,7 @@ const DIMS = {
 }
 /** « Ø 24 cm, hauteur 5 cm, environ 2 262 ml, fond amovible » */
 export const resumerMoule = (m) => [DIMS[m.forme](m), m.hauteur && `hauteur ${fmtN(m.hauteur)} cm`,
-  `${m.volume ? 'volume mesuré' : 'environ'} ${fmtN(Math.round(volumeDe(m)))} ml`, m.fondAmovible ? 'fond amovible' : 'fond fixe'].filter(Boolean).join(', ')
+  volumeDe(m) && `${m.volume ? 'volume mesuré' : 'environ'} ${fmtN(Math.round(volumeDe(m)))} ml`, m.fondAmovible != null && (m.fondAmovible ? 'fond amovible' : 'fond fixe')].filter(Boolean).join(', ')
 export const decrireMoule = (m) => `${m.nom} : ${resumerMoule(m)}`
 
 const VIDE = { nom: '', forme: 'rond', fondAmovible: false }

@@ -35,7 +35,7 @@ function pasDe(x, unite, type) {
   const fin = CONSEILS[type] && base < 100 ? 0.5 : 1 // doses sensibles : un gramme entier effacerait la réduction
   return (base < 10 ? 0.1 : fin) / u.facteur
 }
-const arrondir = (x, pas) => net(Math.round(net(x / pas)) * pas)
+const arrondir = (x, pas, sens = Math.round) => net(sens(net(x / pas)) * pas)
 
 /** Quantité totale d'un ingrédient pour le coefficient f. */
 export function recalculer(ing, f) {
@@ -52,9 +52,10 @@ export function recalculer(ing, f) {
   const exact = ref.map((q) => q * f)
   const reduit = part != null && f > 1
   const brut = reduit ? ref.map((q) => q * (1 + (f - 1) * part)) : exact
-  const valeurs = brut.map((x) => { const pas = pasDe(x, unite, type); return Math.max(pas, arrondir(x, pas)) })
+  const valeurs = brut.map((x) => { const pas = pasDe(x, unite, type); return Math.max(pas, arrondir(x, pas, reduit && !UNITES[unite].pas ? Math.floor : Math.round)) }) // vers le bas : l'arrondi n'efface pas la réduction
 
-  if (reduit) notes.push(`hausse réduite par prudence, calcul proportionnel : ${lire(exact)}`)
+  const proportionnel = exact.map((x) => arrondir(x, pasDe(x, unite, type)))
+  if (reduit && valeurs.some((v, i) => v !== proportionnel[i])) notes.push(`hausse réduite par prudence, calcul proportionnel : ${lire(exact)}`)
   else if (UNITES[unite].pas && valeurs.some((v, i) => Math.abs(v - brut[i]) > 0.005)) {
     notes.push(`arrondi, calcul exact : ${[...new Set(brut.map(fmtN))].join(' à ')}`)
     if (type === 'oeuf' && valeurs.some((v, i) => Math.abs(v / brut[i] - 1) > ECART_OEUF)) notes.push('écart sensible : préférer un nombre de portions qui tombe plus juste')
@@ -94,6 +95,9 @@ export function texteEtape(r, n, f) {
   const liste = ingredientsEtape(r, n, f)
   return r.etapes[n].texte.replace(/\{([\w-]+)\}/g, (_, id) => fmtQuantite(liste.find((x) => x.ing.id === id).calcul.quantite))
 }
+
+/** Autre choix d'un ingrédient (« ou » 1 c. à café d'extrait), recalculé avec la même règle. */
+export const alternative = (ing, f) => ing.ou && `ou ${ing.ou.nom}, ${fmtQuantite(recalculer({ ...ing, ...ing.ou }, f).quantite)}`
 
 /** Un minuteur par durée annoncée, réglé sur le bas de la fourchette pour vérifier à temps. */
 export const minuteursEtape = (s) => (s.durees ?? []).map((d) => ({ nom: d.nom, minutes: bornes(d.minutes)[0] }))

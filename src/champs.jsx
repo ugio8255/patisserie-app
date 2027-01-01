@@ -1,9 +1,9 @@
-export function Portions({ valeur, onChange, min, max, label = 'Portions' }) {
+export function Portions({ valeur, onChange, pas = 1, min = pas, max, unite, label = 'Portions' }) {
   return (
     <div className="portions" role="group" aria-label={label}>
-      <button type="button" onClick={() => onChange(valeur - 1)} disabled={valeur <= min} aria-label={`Diminuer : ${label}`}>−</button>
-      <output>{valeur}</output>
-      <button type="button" onClick={() => onChange(valeur + 1)} disabled={valeur >= max} aria-label={`Augmenter : ${label}`}>+</button>
+      <button type="button" onClick={() => onChange(Math.max(min, valeur - pas))} disabled={valeur <= min} aria-label={`Diminuer : ${label}`}>−</button>
+      <output>{valeur}{unite && ` ${unite}`}</output>
+      <button type="button" onClick={() => onChange(Math.min(max, valeur + pas))} disabled={valeur >= max} aria-label={`Augmenter : ${label}`}>+</button>
     </div>
   )
 }

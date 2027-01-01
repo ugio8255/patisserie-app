@@ -67,6 +67,10 @@ export default function Aide({ etat, maj }) {
         <p className="aide">Quand une hausse est réduite, le calcul proportionnel est aussi affiché. Ces pourcentages sont des choix de prudence de l'application, pas des mesures. Une recette peut donner sa propre règle.</p>
       </section>
       <section>
+        <h2>Temps affichés</h2>
+        <p>« Durées annoncées » est la somme des durées écrites dans les étapes. Les gestes et les refroidissements sans durée donnée par la recette s'ajoutent. Une recette avec une attente sans nombre, comme une nuit au froid, n'apparaît dans aucun filtre de temps.</p>
+      </section>
+      <section>
         <h2>Changement de moule</h2>
         <p>Chaque recette indique sa méthode, selon le type de préparation.</p>
         <dl>
@@ -83,7 +87,7 @@ export default function Aide({ etat, maj }) {
           <li>Supposés présents : sel, eau, sucre et farine de blé, jusqu'à {PLACARD_MAX} g de chacun des deux derniers.</li>
           <li>Jamais supposés : lait, œufs, beurre, crème, chocolat, fruits frais, et tout le reste.</li>
           <li>Des œufs entiers comptent aussi pour les blancs et les jaunes, avec la mention « à séparer ». L'inverse n'est pas vrai.</li>
-          <li>Seules les recettes qui utilisent au moins un ingrédient coché apparaissent, jusqu'à deux ingrédients manquants.</li>
+          <li>Seules les recettes qui utilisent au moins un ingrédient coché apparaissent, jusqu'à trois ingrédients manquants.</li>
           <li>Les quantités disponibles ne sont pas vérifiées.</li>
         </ul>
       </section>

@@ -13,9 +13,39 @@ const connu = (l, id) => l.some((x) => x.id === id)
 const liste = (x) => (Array.isArray(x) ? x : [])
 const allergenesConnus = (a) => Array.isArray(a) && a.every((id) => connu(ALLERGENES, id))
 
-/** Complète chaque ingrédient avec les valeurs de son produit, sans toucher à l'original. */
-export const completer = (r) => ({
+/**
+ * Temps déduits des étapes : somme des durées annoncées, par phase. Une durée « incluse » est un repère
+ * dans une autre durée. attentes : attentes sans nombre dans la source (« une nuit au réfrigérateur »).
+ */
+export function tempsEtapes(etapes) {
+  const somme = (phase, i) => etapes.filter((s) => s.phase === phase).flatMap((s) => liste(s.durees)).filter((d) => !d.inclus)
+    .reduce((t, d) => t + [d.minutes].flat().at(i), 0)
+  const temps = Object.fromEntries(['preparation', 'cuisson', 'repos'].map((p) => {
+    const [a, b] = [somme(p, 0), somme(p, -1)]
+    return [p, a === b ? a : [a, b]]
+  }))
+  return { ...temps, calcule: true, attentes: etapes.map((s) => s.attente).filter(Boolean) }
+}
+
+/** Ajoute en tête les ingrédients et les premières étapes d'une autre recette : « inclut: { recette, etapes } ». */
+function inclure(r, recettes) {
+  const base = r.inclut && recettes.find((x) => x.id === r.inclut.recette)
+  if (!base) return r
+  const nouvel = (id) => `${base.id}-${id}`
+  return {
+    ...r,
+    ingredients: [...base.ingredients.map((i) => ({ ...i, id: nouvel(i.id), groupe: base.nom })), ...liste(r.ingredients)],
+    etapes: [...base.etapes.slice(0, r.inclut.etapes).map((s) => ({
+      ...s, titre: `${base.nom} : ${s.titre[0].toLowerCase()}${s.titre.slice(1)}`,
+      texte: s.texte.replace(/\{([\w-]+)\}/g, (_, id) => `{${nouvel(id)}}`),
+      ingredients: liste(s.ingredients).map((x) => (typeof x === 'string' ? nouvel(x) : { ...x, id: nouvel(x.id) })),
+    })), ...liste(r.etapes)],
+  }
+}
+
+const garnir = (r) => ({
   ...r,
+  temps: r.temps ?? tempsEtapes(liste(r.etapes)),
   ingredients: liste(r.ingredients).map((i) => {
     const { nom, rayon, allergenes = [], allergenesPossibles = [], regle, sansLactose } = PRODUITS[i.produit] ?? {}
     const complet = { nom, rayon, allergenes, allergenesPossibles, regle, sansLactose, ...i }
@@ -23,13 +53,15 @@ export const completer = (r) => ({
     return complet
   }),
 })
+/** Recette prête à l'emploi : recette incluse, valeurs des produits, temps. L'original n'est pas touché. */
+export const completer = (r, recettes = []) => garnir(inclure(r, recettes))
 
 export const sourceValable = (s) => texte(s?.titre) && /^https:\/\/\S+$/.test(s.url ?? '')
 const DUREE_ECRITE = /\d\s*(min\b|minutes?\b|h\b|heures?\b|s\b|secondes?\b|jours?\b)/i
 
 /** Liste des défauts d'une recette, vide si elle est complète et cohérente. */
-export function defauts(brute, categories = CATEGORIES) {
-  const r = completer(brute)
+export function defauts(brute, categories = CATEGORIES, recettes = []) {
+  const r = completer(brute, recettes)
   const e = []
   const exiger = (ok, message) => { if (!ok) e.push(message) }
   exiger(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.id ?? ''), 'identifiant invalide')
@@ -37,6 +69,8 @@ export function defauts(brute, categories = CATEGORIES) {
   exiger(liste(r.categories).length > 0 && r.categories.every((c) => connu(categories, c)), 'catégorie absente ou inconnue')
   exiger(positif(r.portions), 'portions de référence absentes')
   exiger(['preparation', 'cuisson', 'repos'].every((k) => r.temps?.[k] === 0 || plage(r.temps?.[k])), 'temps incomplets')
+  exiger(!r.inclut || recettes.some((x) => x.id === r.inclut.recette && x.statut === 'validee'), 'recette incluse introuvable')
+  exiger(!r.rendement || (texte(r.rendement.nom) && texte(r.rendement.texte) && positif(r.rendement.pas) && positif(r.rendement.max)), 'rendement incomplet')
   exiger(r.temps?.total == null || plage(r.temps.total), 'temps total invalide')
   exiger(connu(DIFFICULTES, r.difficulte), 'difficulté inconnue')
   exiger(liste(r.sources).length > 0 && r.sources.every(sourceValable), 'source liée absente ou incomplète')
@@ -50,6 +84,7 @@ export function defauts(brute, categories = CATEGORIES) {
     exiger(i.quantite === null ? texte(i.mesure) : Object.hasOwn(UNITES, i.unite ?? ''), `${nom} : unité ou mesure absente`)
     exiger(connu(RAYONS, i.rayon), `${nom} : rayon inconnu`)
     exiger(allergenesConnus(i.allergenes) && allergenesConnus(i.allergenesPossibles), `${nom} : allergènes inconnus`)
+    exiger(!i.ou || (texte(i.ou.nom) && plage(i.ou.quantite) && Object.hasOwn(UNITES, i.ou.unite)), `${nom} : autre choix incomplet`)
     const g = typeof i.regle === 'string' ? { type: i.regle } : i.regle ?? {}
     exiger(g.type == null || REGLES.includes(g.type), `${nom} : règle de recalcul inconnue`)
     exiger(g.part == null || (g.part >= 0 && g.part <= 1), `${nom} : part invalide`)
@@ -67,7 +102,7 @@ export function defauts(brute, categories = CATEGORIES) {
     exiger(s.durees == null || (liste(s.durees).length > 0 && s.durees.every((d) => plage(d.minutes))), `${nom} : durée invalide`)
     exiger(liste(s.durees).length < 2 || s.durees.every((d) => texte(d.nom)), `${nom} : nommer chaque durée`)
     exiger(['preparation', 'cuisson', 'repos'].includes(s.phase), `${nom} : phase inconnue`)
-    exiger(!s.temperature || (Number.isFinite(s.temperature.valeur) && texte(s.temperature.lieu)), `${nom} : température invalide`)
+    exiger(!s.temperature || ([s.temperature.valeur].flat().every(Number.isFinite) && texte(s.temperature.lieu)), `${nom} : température invalide`)
   })
   const entrees = etapes.flatMap((s) => liste(s.ingredients)).map((x) => (typeof x === 'string' ? { id: x } : x))
   for (const i of r.ingredients) {
@@ -78,7 +113,7 @@ export function defauts(brute, categories = CATEGORIES) {
   }
 
   if (r.moule) {
-    for (const d of defautsMoule(r.moule)) e.push(`moule de référence : ${d}`)
+    for (const d of defautsMoule(r.moule, true)) e.push(`moule de référence : ${d}`)
     exiger(Object.hasOwn(METHODES, r.moule.methode ?? ''), 'moule de référence : méthode « surface » ou « volume » attendue')
   }
   for (const s of liste(r.substitutions)) {
@@ -94,8 +129,8 @@ const figer = (x) => {
 
 /** Au menu : statut « validee », au moins une source liée, aucun défaut. Données figées. */
 export const composerMenu = (recettes, categories = CATEGORIES) => recettes
-  .filter((r) => r.statut === 'validee' && defauts(r, categories).length === 0)
-  .map((r) => figer(structuredClone(completer(r))))
+  .filter((r) => r.statut === 'validee' && defauts(r, categories, recettes).length === 0)
+  .map((r) => figer(structuredClone(completer(r, recettes))))
 
 const reunir = (r, champ) => ALLERGENES.map((a) => a.id).filter((id) => r.ingredients.some((i) => i[champ].includes(id)))
 /** Allergènes de la recette, ingrédients facultatifs compris. */
@@ -115,7 +150,11 @@ export function regimes(r) {
 /** Total [min, max] ; les filtres retiennent le maximum. */
 export const plageTotale = ({ temps }) => (temps.total != null ? [temps.total, temps.total].flat().slice(0, 2)
   : [0, 1].map((i) => [temps.preparation, temps.cuisson, temps.repos].reduce((t, d) => t + (Array.isArray(d) ? d[i] : d), 0)))
-export const tempsTotal = (r) => plageTotale(r)[1]
+/** Une attente sans nombre rend la durée inconnue : la recette sort de tout filtre de temps. */
+export const tempsTotal = (r) => (r.temps.attentes?.length ? Infinity : plageTotale(r)[1])
+
+/** Quantité de référence : des portions, ou « rendement » (g de crème, fonds de tarte). */
+export const rendementDe = (r) => ({ nom: 'portion', pluriel: 'portions', pas: 1, max: 50, texte: `${r.portions} portions`, ...r.rendement })
 
 export const FILTRES = { categorie: '', temps: 0, difficulte: '', regimes: [], sans: [], favoris: false }
 

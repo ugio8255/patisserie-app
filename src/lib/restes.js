@@ -4,7 +4,7 @@ import { RAYONS, UNITES } from '../donnees/referentiels.js'
 import { tempsTotal } from './recettes.js'
 import { mots } from './texte.js'
 
-export const MANQUANTS_MAX = 2
+export const MANQUANTS_MAX = 3
 
 /** Produits nécessaires d'une recette, avec leur masse totale quand elle est connue. */
 function besoins(r) {
@@ -48,7 +48,7 @@ export function reconnaitre(saisie, menu) {
 }
 
 /**
- * Recettes faisables, puis à 1, puis à 2 ingrédients près. Seules celles qui utilisent
+ * Recettes faisables, puis à 1, 2 ou 3 ingrédients près. Seules celles qui utilisent
  * au moins un ingrédient coché sont proposées. Les quantités ne sont pas vérifiées.
  */
 export function chercherRestes(menu, { coches = [], libres = [] }) {

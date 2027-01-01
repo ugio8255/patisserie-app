@@ -34,7 +34,7 @@ Chaque envoi sur `master` lance les tests, puis publie sur GitHub Pages.
 
 Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au moins une source liée et si le contrôle ne trouve aucun défaut. Un défaut fait aussi échouer `npm test`, donc la publication. Chaque défaut est nommé.
 
-Après le premier lot, les contrôles « aucune recette » (`verifierSansRecette`) sont à remplacer par le contrôle des recettes attendues.
+Chaque recette a aussi ses valeurs attendues dans `tests/attendus.js`, recopiées de la mission et non déduites de la fiche. Elles servent aux tests de calcul, aux parcours locaux et au contrôle du site publié.
 
 ### Recette
 
@@ -44,22 +44,25 @@ Après le premier lot, les contrôles « aucune recette » (`verifierSansRecette
 | `categories` | identifiants, la principale d'abord |
 | `etiquettes` | textes libres, lus par la recherche |
 | `portions` | portions de référence |
-| `temps` | `{ preparation, cuisson, repos }` en minutes ou `[min, max]`, `total` si la source en donne un autre que la somme |
+| `rendement` | si la référence n'est pas en portions simples : `{ nom, pluriel, pas, max, texte }` (g de crème, fonds de tarte) |
+| `inclut` | `{ recette, etapes }` : reprend les ingrédients et les premières étapes d'une autre recette, pour sa quantité de référence |
+| `temps` | absent : somme des durées des étapes, annoncée comme telle. Sinon `{ preparation, cuisson, repos, total }` en minutes ou `[min, max]`, seulement si la source les donne |
 | `difficulte` | `facile`, `moyenne`, `difficile` |
 | `ustensiles` | liste de textes |
-| `moule` | `{ nom, forme, dimensions de la forme, hauteur, volume, fondAmovible, methode }` ; `methode` : `surface` (fonds de tarte, biscuits étalés) ou `volume` (pâtes versées, entremets) |
+| `moule` | `{ nom, forme, dimensions de la forme, hauteur, volume, fondAmovible, methode, unParPortion }` ; par surface, la hauteur peut manquer ; `unParPortion` : un moule par unité ; `methode` : `surface` (fonds de tarte, biscuits étalés) ou `volume` (pâtes versées, entremets) |
 | `ingredients`, `etapes` | voir plus bas |
 | `substitutions` | `{ ingredient, par, limites, allergenes }` |
 | `conservation` | `{ temperatureAmbiante, refrigerateur, congelation }` |
 | `sources` | `{ titre, auteur, url }` en https |
 | `statut` | `a-valider` ou `validee` |
+| `vigilance` | points de vigilance |
 | `notes` | limites de la recette |
 
 « Sans gluten » et « sans lactose » sont déduits des ingrédients, jamais déclarés.
 
 ### Ingrédient
 
-`id`, `produit` (clé de `produits.js`), `quantite` (nombre, `[min, max]` ou `null`), `unite`, `mesure` (obligatoire si `quantite` vaut `null` : « un peu »), `groupe` (la préparation : pâte, crème…), `preparation`, `facultatif`. Nom, rayon, allergènes et règle viennent du produit ; les écrire dans l'ingrédient les précise.
+`id`, `produit` (clé de `produits.js`), `quantite` (nombre, `[min, max]` ou `null`), `unite`, `mesure` (obligatoire si `quantite` vaut `null` : « un peu »), `groupe` (la préparation : pâte, crème…), `preparation`, `facultatif`, `ou` (`{ nom, quantite, unite }` : autre choix, « ou 1 c. à café d'extrait »). Nom, rayon, allergènes et règle viennent du produit ; les écrire dans l'ingrédient les précise.
 
 `regle` : un nom, ou `{ type, part, note }`. Sans `type`, celui du produit est gardé.
 
@@ -73,7 +76,7 @@ Après le premier lot, les contrôles « aucune recette » (`verifierSansRecette
 
 ### Étape
 
-`titre`, `texte`, `phase` (`preparation`, `cuisson`, `repos`), `ingredients`, `durees` (`[{ nom, minutes }]`, `nom` obligatoire s'il y en a plusieurs), `temperature` (`{ valeur, lieu }` en °C), `signe` (signe de réussite).
+`titre`, `texte`, `phase` (`preparation`, `cuisson`, `repos`), `ingredients`, `durees` (`[{ nom, minutes }]`, `nom` obligatoire s'il y en a plusieurs, `inclus: true` pour un repère compris dans une autre durée), `attente` (attente sans nombre dans la source : « une nuit au réfrigérateur »), `temperature` (`{ valeur, lieu }` en °C, `valeur` ou `[min, max]`), `signe` (signe de réussite).
 
 - Chaque durée a son minuteur. Une durée écrite dans `texte` est refusée : la déclarer dans `durees`.
 - Ne pas écrire de quantité dans `texte`, elle ne suivrait pas les portions : écrire `{identifiant}`.

@@ -12,7 +12,7 @@ const plat = (rayons) => Object.fromEntries(rayons.flatMap((x) => x.articles).ma
 test('une recette : par rayon, sans eau', () => {
   const l = liste(['essai-alpha', 1])
   assert.deepEqual(l.map((x) => x.nom), ['Crèmerie et œufs', 'Épicerie', 'Aides à la pâtisserie et arômes'])
-  assert.deepEqual(plat(l), { Beurre: '100 g + un peu', Œufs: '3', 'Farine de blé': '200 g', Sel: '2 g', Sucre: '150 g', 'Levure chimique': '10 g' })
+  assert.deepEqual(plat(l), { 'Beurre doux': '100 g + un peu', Œufs: '3', 'Farine de blé T45 ou T55': '200 g', Sel: '2 g', Sucre: '150 g', 'Levure chimique': '10 g' })
 })
 
 test('plusieurs recettes : additionnées, une ligne par ingrédient', () => {
@@ -21,7 +21,7 @@ test('plusieurs recettes : additionnées, une ligne par ingrédient', () => {
   assert.equal(new Set(noms).size, noms.length)
   assert.ok(!noms.includes('Eau'))
   const p = plat(l)
-  assert.equal(p.Lait, '800 ml')
+  assert.equal(p['Lait entier'], '800 ml')
   assert.equal(p.Sucre, '1,1 kg')
   assert.equal(p['Crème liquide entière'], '200 ml')
   assert.equal(p.Œufs, '12') // 6 entiers + 4 pour les jaunes + 2 pour les blancs
@@ -32,7 +32,7 @@ test('export texte', () => {
   const l = liste(['essai-lactee', 1])
   const t = exporterTexte(l, { lait: l.flatMap((x) => x.articles).find((a) => a.cle === 'lait').quantite }).replace(/[\u00a0\u202f]/g, ' ')
   assert.match(t, /^Liste de courses\n\nFruits\n\[ \] Framboises : 125 g \(facultatif\)/)
-  assert.match(t, /\[x\] Lait : 500 ml/)
+  assert.match(t, /\[x\] Lait entier : 500 ml/)
   assert.match(t, /\[ \] Œufs : 4 \(pour 4 jaunes\)/)
   assert.deepEqual(composerListe([]), [])
 })

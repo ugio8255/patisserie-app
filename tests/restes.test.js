@@ -16,12 +16,13 @@ test('liste construite depuis les recettes présentes, sans les basiques', () =>
   assert.deepEqual(produitsProposes([]), [])
 })
 
-test('lait + œufs : faisable d\'abord, puis 1, puis 2 manquants', () => {
-  assert.deepEqual(chercher('lait', 'oeufs'), [['Essai Lactée', []], ['Essai Alpha', ['Beurre', 'Levure chimique']]])
+test('lait + œufs : faisable d\'abord, puis 1, 2 et 3 manquants', () => {
+  assert.deepEqual(chercher('lait', 'oeufs'), [['Essai Lactée', []], ['Essai Alpha', ['Beurre', 'Levure chimique']],
+    ['Essai Tarte', ['Poudre d\'amandes', 'Sucre', 'Pommes']]])
   const lactee = chercherRestes(MENU, { coches: ['lait', 'oeufs'] })[0]
   assert.equal(lactee.aSeparer, true)
   assert.deepEqual(lactee.facultatifs, ['Framboises'])
-  assert.deepEqual(chercher('lait', 'oeufs', 'beurre').map(([, m]) => m.length), [0, 1])
+  assert.deepEqual(chercher('lait', 'oeufs', 'beurre').map(([, m]) => m.length), [0, 1, 3])
 })
 
 test('un ingrédient', () => {

@@ -75,7 +75,7 @@ test('moules : saisie contrôlée, recalcul, avertissement, retrait', async () =
   assert.equal(await ligne('Farine'), 'Farine de blé 300 g')
   await page.getByText('Recalcul par volume : quantités × 1,5').waitFor()
   await page.getByText(/Épaisseur augmentée d'environ 50 %/).waitFor()
-  await page.getByText('environ 12', { exact: true }).waitFor()
+  await page.getByText('environ 12 portions', { exact: true }).waitFor()
   await page.goto(`${site.url}#/recette/essai-tarte`)
   await page.getByLabel('Moule utilisé').selectOption('Cake essai')
   await page.getByText('Recalcul par surface').waitFor()

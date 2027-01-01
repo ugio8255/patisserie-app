@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { Case, Portions } from '../champs.jsx'
+import { Case } from '../champs.jsx'
 import { MENU, trouver } from '../menu.js'
 import { composerListe, estCoche, exporterTexte } from '../lib/courses.js'
-import { PORTIONS } from '../lib/etat.js'
 import { telecharger } from '../telecharger.js'
-import { ecrirePortions, reglageDe, reglerRecette } from './Fiche.jsx'
+import { Quantite, ecrirePortions, reglageDe, reglerRecette } from './Fiche.jsx'
 
 export default function Courses({ etat, maj }) {
   const [message, setMessage] = useState('')
@@ -36,8 +35,8 @@ export default function Courses({ etat, maj }) {
           return (
             <div key={r.id} className="choisie">
               <a href={`#/recette/${r.id}`}>{r.nom}</a>
-              {reglage.moule ? <span>{ecrirePortions(reglage)}</span>
-                : <Portions label={`Portions : ${r.nom}`} valeur={reglage.portions} {...PORTIONS} onChange={(portions) => reglerRecette(maj, r.id, { portions })} />}
+              {reglage.moule ? <span>{ecrirePortions(r, reglage)}</span>
+                : <Quantite r={r} label={`Portions : ${r.nom}`} valeur={reglage.portions} onChange={(portions) => reglerRecette(maj, r.id, { portions })} />}
               <button type="button" className="lien" aria-label={`Retirer : ${r.nom}`} onClick={() => regler({ recettes: recettes.filter((x) => x !== r.id) })}>Retirer</button>
             </div>
           )

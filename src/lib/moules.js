@@ -25,8 +25,8 @@ export const surfaceDe = (m) => formeDe(m).surface(m)
 /** Volume mesuré s'il est connu, sinon surface × hauteur. */
 export const volumeDe = (m) => m.volume ?? (surfaceDe(m) && m.hauteur ? surfaceDe(m) * m.hauteur : null)
 
-/** Défauts d'un moule saisi, importé ou de référence. */
-export function defautsMoule(m) {
+/** Défauts d'un moule saisi ou importé. reference : moule d'une recette, dont la source peut taire la hauteur ou le fond. */
+export function defautsMoule(m, reference = false) {
   const forme = formeDe(m)
   if (!forme) return ['Choisir une forme.']
   const e = []
@@ -35,8 +35,8 @@ export function defautsMoule(m) {
   if (m.forme === 'empreintes' && positif(m.nombre) && !Number.isInteger(m.nombre)) e.push('Le nombre d\'empreintes doit être entier.')
   if (m.forme === 'couronne' && m.trou >= m.diametre) e.push('Le trou doit être plus petit que le moule.')
   for (const d of ['hauteur', 'volume']) if (m[d] != null && !positif(m[d])) e.push(`${DIMENSIONS[d]} : nombre positif attendu.`)
-  if (m.volume == null && (m.forme === 'autre' || m.hauteur == null)) e.push(m.forme === 'autre' ? 'Indiquer le volume mesuré.' : 'Indiquer la hauteur ou le volume mesuré.')
-  if (typeof m.fondAmovible !== 'boolean') e.push('Préciser si le fond est amovible.')
+  if (!(reference && m.methode === 'surface') && m.volume == null && (m.forme === 'autre' || m.hauteur == null)) e.push(m.forme === 'autre' ? 'Indiquer le volume mesuré.' : 'Indiquer la hauteur ou le volume mesuré.')
+  if (typeof m.fondAmovible !== 'boolean' && !(reference && m.fondAmovible == null)) e.push('Préciser si le fond est amovible.')
   return e
 }
 
@@ -73,7 +73,7 @@ export function passerAuMoule(ref, cible, methode) {
   if (methode === 'surface' && ref.hauteur && cible.hauteur && cible.hauteur < ref.hauteur) avis.push('Moule moins haut que celui de référence : la garniture peut déborder.')
   if (ref.forme !== cible.forme) avis.push('La forme change : la chaleur n\'atteint pas le centre de la même façon, surveiller la cuisson.')
   if (f > 2 || f < 0.5) avis.push('Écart important avec le moule de référence : le résultat est moins prévisible.')
-  if (cible.fondAmovible && !ref.fondAmovible) avis.push('Fond amovible : vérifier qu\'une préparation liquide ne fuit pas.')
+  if (cible.fondAmovible && ref.fondAmovible === false) avis.push('Fond amovible : vérifier qu\'une préparation liquide ne fuit pas.')
   if (!cible.fondAmovible && ref.fondAmovible) avis.push('Fond non amovible : prévoir le démoulage.')
   return { f, epaisseur, avis }
 }

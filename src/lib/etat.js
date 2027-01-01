@@ -7,7 +7,7 @@ import { FILTRES } from './recettes.js'
 export const CLE = 'patisserie-app-v1'
 export const FORMAT = 'patisserie-app'
 export const FORMAT_MOULES = 'patisserie-app-moules'
-export const PORTIONS = { min: 1, max: 50 }
+const PORTIONS_MAX = 10000 // grammes compris ; chaque recette fixe ses propres bornes
 
 export const depart = () => ({
   favoris: [],
@@ -24,7 +24,7 @@ const objet = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {})
 const tableau = (x) => (Array.isArray(x) ? x : [])
 const chaines = (x) => [...new Set(tableau(x).filter((v) => typeof v === 'string' && v))]
 const garder = (x, ok) => Object.fromEntries(Object.entries(objet(x)).filter(([, v]) => ok(v)))
-const portionsOk = (n) => Number.isInteger(n) && n >= PORTIONS.min && n <= PORTIONS.max
+const portionsOk = (n) => Number.isInteger(n) && n >= 1 && n <= PORTIONS_MAX
 
 function lireMoules(x) {
   const vus = new Set()

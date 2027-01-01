@@ -7,7 +7,7 @@
  *  sansLactose                 contient du lait mais pas de lactose
  *  regle                       règle de recalcul par défaut (src/lib/recalcul.js)
  *  placard                     supposé présent ; { max } : au-delà, en grammes, il faut le cocher
- *  achat: false                jamais dans les courses
+ *  achat                       nom plus précis dans les courses, ou false : jamais dans les courses
  *  oeuf                        'entier', 'blanc' ou 'jaune' : une seule ligne « Œufs » dans les courses
  *  synonymes                   autres saisies acceptées dans les restes
  */
@@ -22,12 +22,12 @@ export const PRODUITS = {
   eau: { nom: 'Eau', rayon: 'divers', placard: {}, achat: false },
   sel: { nom: 'Sel', rayon: 'epicerie', placard: {}, regle: 'sel' },
   sucre: { nom: 'Sucre', rayon: 'epicerie', placard: { max: PLACARD_MAX }, synonymes: ['sucre en poudre', 'sucre semoule'] },
-  farine: { nom: 'Farine de blé', rayon: 'epicerie', allergenes: ['gluten'], placard: { max: PLACARD_MAX }, synonymes: ['farine'] },
+  farine: { nom: 'Farine de blé', rayon: 'epicerie', allergenes: ['gluten'], placard: { max: PLACARD_MAX }, achat: 'Farine de blé T45 ou T55', synonymes: ['farine'] },
 
-  lait: { ...LAIT, nom: 'Lait' },
+  lait: { ...LAIT, nom: 'Lait', achat: 'Lait entier', synonymes: ['lait entier'] },
   'creme-liquide': { ...LAIT, nom: 'Crème liquide entière' },
   'creme-epaisse': { ...LAIT, nom: 'Crème épaisse' },
-  beurre: { ...LAIT, nom: 'Beurre' },
+  beurre: { ...LAIT, nom: 'Beurre', achat: 'Beurre doux', synonymes: ['beurre doux'] },
   yaourt: { ...LAIT, nom: 'Yaourt nature' },
   'fromage-frais': { ...LAIT, nom: 'Fromage frais' },
   mascarpone: { ...LAIT, nom: 'Mascarpone' },
@@ -44,11 +44,11 @@ export const PRODUITS = {
   'sucre-glace': { nom: 'Sucre glace', rayon: 'epicerie' },
   cassonade: { nom: 'Cassonade', rayon: 'epicerie' },
   miel: { nom: 'Miel', rayon: 'epicerie' },
-  fecule: { nom: 'Fécule de maïs', rayon: 'epicerie', synonymes: ['maïzena'] },
+  fecule: { nom: 'Maïzena (fécule de maïs)', rayon: 'epicerie', synonymes: ['maïzena', 'fécule de maïs'] },
   'huile-neutre': { nom: 'Huile neutre', rayon: 'epicerie' },
   'levure-chimique': { nom: 'Levure chimique', rayon: 'aides', regle: 'levure', allergenesPossibles: ['gluten'] },
   gelatine: { nom: 'Gélatine', rayon: 'aides', regle: 'gelatine' },
-  vanille: { nom: 'Vanille', rayon: 'aides', regle: 'arome' },
+  vanille: { nom: 'Vanille', rayon: 'aides', regle: 'arome', achat: 'Vanille (gousse ou extrait)', synonymes: ['gousse de vanille', 'extrait de vanille'] },
   'fleur-oranger': { nom: 'Eau de fleur d\'oranger', rayon: 'aides', regle: 'arome', synonymes: ['fleur d\'oranger'] },
   'amande-amere': { nom: 'Arôme d\'amande amère', rayon: 'aides', regle: 'arome' },
 

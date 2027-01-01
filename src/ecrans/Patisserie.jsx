@@ -33,7 +33,7 @@ export default function Patisserie({ r, etat, maj }) {
   return (
     <>
       <div className="entete">
-        <p>Étape {n + 1} sur {r.etapes.length} · {ecrirePortions(reglage)}</p>
+        <p>Étape {n + 1} sur {r.etapes.length} · {ecrirePortions(r, reglage)}</p>
         <a className="lien" href={`#/recette/${r.id}`}>Quitter</a>
       </div>
       <button type="button" className="bouton secondaire" disabled={n === 0 && !coches.length} onClick={recommencer}>Recommencer</button>
@@ -48,7 +48,7 @@ export default function Patisserie({ r, etat, maj }) {
             <h3>Ingrédients de l'étape</h3>
             {ingredients.map(({ ing, ...calcule }, i) => (
               <Case key={i} coche={coches.includes(`${n}:${i}`)} onChange={() => basculer(`${n}:${i}`)}>
-                <span className="ligne"><Ingredient ing={ing} {...calcule} /></span>
+                <span className="ligne"><Ingredient ing={ing} f={f} {...calcule} /></span>
               </Case>
             ))}
           </div>

@@ -1,3 +1,4 @@
+import test, { after, before, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
@@ -12,20 +13,99 @@ export async function servir(outDir, port) {
   return { url: `http://127.0.0.1:${port}/`, fermer: () => new Promise((ok) => { s.httpServer.close(ok); s.httpServer.closeAllConnections() }) }
 }
 
-/** Version sans recette : toutes les catégories « à venir », aucun écran ne montre de recette. */
-export async function verifierSansRecette(page, adresse, categories) {
+/** Toutes les catégories, exactement les recettes attendues, « à venir » ailleurs, import et export hors de l'accueil. */
+export async function verifierMenu(page, adresse, categories, attendus) {
   await page.goto(adresse)
   await page.locator('main h2').first().waitFor()
-  assert.deepEqual(await page.locator('.a-venir h2').allTextContents(), categories.map((c) => c.nom))
-  assert.equal(await page.getByText('Recettes à venir', { exact: true }).count(), categories.length)
-  for (const ecran of ['recettes', 'restes', 'courses', 'aide']) {
-    await page.goto(`${adresse}#/${ecran}`)
-    await page.locator('nav [aria-current]').waitFor()
-    assert.equal(await page.locator('.cartes li, a[href^="#/recette/"]').count(), 0, ecran)
+  assert.deepEqual(await page.locator('main h2').allTextContents(), categories.map((c) => c.nom))
+  for (const c of categories) {
+    const section = page.locator('main section', { has: page.getByRole('heading', { name: c.nom, exact: true }) })
+    const noms = attendus.filter((a) => a.categorie === c.nom).map((a) => a.nom)
+    assert.deepEqual(await section.locator('.cartes b').allTextContents(), noms, c.nom)
+    assert.equal(await section.getByText('Recettes à venir', { exact: true }).count(), noms.length ? 0 : 1, c.nom)
   }
   assert.deepEqual(await page.locator('nav a').allTextContents(), ['Recettes', 'Restes du frigo', 'Liste de courses', 'Aide et sources'])
-  await page.goto(`${adresse}#/recettes`)
   assert.equal(await page.getByRole('button', { name: /Importer|Exporter/ }).count() + await page.locator('input[type=file]').count(), 0, 'import et export absents de l’écran principal')
+}
+
+const lireLignes = async (page, zone) => (await page.locator(zone).evaluateAll((l) => l.map((e) => [e.querySelector(':scope > span').firstChild.textContent, e.querySelector(':scope > b').textContent]))).map((x) => x.map(net))
+
+/** Parcours complet d'une recette (tests/attendus.js), en local comme sur le site publié. */
+export async function verifierRecette(page, adresse, a) {
+  const bouton = (name) => page.getByRole('button', { name, exact: true })
+  await page.goto(adresse)
+  await page.getByRole('searchbox').fill(a.nom)
+  await page.locator('.cartes b', { hasText: a.nom }).first().click()
+  await page.getByRole('heading', { name: 'Ingrédients', exact: true }).waitFor()
+  const quantite = async () => Number(net(await page.locator('.portions output').innerText()).replace(/\D/g, ''))
+  const durees = async () => (await page.locator('.duree').allInnerTexts()).map((t) => net(t).replace(' · à surveiller', ''))
+  const reference = await durees()
+  for (const rang of [0, 1, 2]) {
+    for (let i = 0; await quantite() !== a.tailles[rang]; i++) {
+      assert.ok(i < 60, 'taille atteignable')
+      await bouton(`${await quantite() > a.tailles[rang] ? 'Diminuer' : 'Augmenter'} : Portions`).click()
+    }
+    assert.deepEqual(await lireLignes(page, '.lignes li'), Object.entries(a.quantites).map(([nom, q]) => [nom.replace(/ \(.*/, ''), q[rang]]), `pour ${a.tailles[rang]}`)
+    assert.deepEqual(await durees(), reference, 'durées inchangées')
+  }
+  await bouton('Revenir à la référence').click()
+  const main = net(await page.locator('main').innerText())
+  assert.ok(main.includes(`Total ${a.temps}`), `total : ${a.temps}`)
+  for (const motif of [...a.textes, ...(a.ou ? [a.ou] : [])]) assert.match(main, motif)
+  assert.deepEqual(await page.locator('main a[href^="https://"]').evaluateAll((l) => l.map((x) => x.href)), a.sources)
+
+  await page.getByRole('link', { name: 'Mode pâtisserie' }).click()
+  const vus = new Set()
+  for (const [i, chronos] of a.etapes.entries()) {
+    await page.getByText(`Étape ${i + 1} sur ${a.etapes.length}`).waitFor()
+    assert.deepEqual(await page.locator('.chrono').allTextContents(), chronos, `étape ${i + 1}`)
+    for (const [nom] of await lireLignes(page, '.etape .ligne')) vus.add(nom)
+    for (const [k, depart] of chronos.entries()) {
+      const minuteur = page.locator('.minuteur').nth(k)
+      await minuteur.getByRole('button', { name: 'Démarrer' }).click()
+      await page.waitForFunction(([n, t]) => document.querySelectorAll('.chrono')[n].textContent !== t, [k, depart])
+      await minuteur.getByRole('button', { name: 'Remettre à zéro' }).click()
+    }
+    await bouton(i < a.etapes.length - 1 ? 'Suivant' : 'Terminer').click()
+  }
+  assert.deepEqual([...vus].sort(), [...new Set(Object.keys(a.quantites).map((n) => n.replace(/ \(.*/, '')))].sort(), 'chaque ingrédient est rappelé à une étape')
+
+  await bouton('Ajouter aux courses').click()
+  await page.getByRole('link', { name: 'Voir la liste de courses' }).click()
+  await page.locator('.case').first().waitFor()
+  assert.deepEqual((await page.locator('.case').allInnerTexts()).map(net), a.courses)
+}
+
+/** Un test par recette, plusieurs à la fois, chacun dans un contexte neuf. adresse : fonction, connue après la préparation. */
+export function parcourirRecettes(attendus, adresse, intitule) {
+  describe(intitule, { concurrency: 3 }, () => {
+    let navigateur
+    before(async () => { navigateur = await ouvrirNavigateur() })
+    after(() => navigateur?.close())
+    for (const a of attendus) {
+      test(`${intitule} : ${a.nom}`, async () => {
+        const contexte = await navigateur.newContext(MOBILE)
+        const page = await contexte.newPage()
+        page.setDefaultTimeout(10000)
+        const erreurs = []
+        page.on('pageerror', (e) => erreurs.push(e.message))
+        await verifierRecette(page, adresse(), a)
+        assert.deepEqual(erreurs, [])
+        await contexte.close()
+      })
+    }
+  })
+}
+
+/** Lait + œufs : recettes attendues, dans l'ordre, avec les manquants exacts. */
+export async function verifierRestes(page, adresse, attendus) {
+  await page.goto(`${adresse}#/restes`)
+  await page.getByRole('checkbox', { name: 'Lait', exact: true }).check()
+  await page.getByRole('checkbox', { name: 'Œufs entiers', exact: true }).check()
+  const lu = await page.locator('.cartes a').evaluateAll((l) => l.map((e) => [e.querySelector('b').textContent, e.querySelector('small').textContent]))
+  assert.deepEqual(lu, attendus.map(([nom, m]) => [nom, `Il vous manque : ${m.join(', ')}`]))
+  await page.getByRole('button', { name: 'Tout décocher' }).click()
+  assert.equal(await page.locator('.cartes li').count(), 0)
 }
 
 /** Manifest, icônes aux bonnes dimensions et service worker, tels que servis. */

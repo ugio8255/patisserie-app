@@ -5,7 +5,7 @@ import { MENU } from '../menu.js'
 import { chercherRestes, produitsProposes, reconnaitre } from '../lib/restes.js'
 import { Resume } from './Recettes.jsx'
 
-const TITRES = ['Faisable tout de suite', 'Il manque 1 ingrédient', 'Il manque 2 ingrédients']
+const TITRES = ['Faisable tout de suite', 'Il manque 1 ingrédient', 'Il manque 2 ingrédients', 'Il manque 3 ingrédients']
 
 export default function Restes({ etat, maj }) {
   const [saisie, setSaisie] = useState('')
@@ -46,7 +46,7 @@ export default function Restes({ etat, maj }) {
       </section>
 
       {MENU.length > 0 && rien && <section><p className="aide">Cocher au moins un ingrédient pour voir les recettes possibles.</p></section>}
-      {MENU.length > 0 && !rien && !resultats.length && <section><p className="aide">Aucune recette à deux ingrédients près avec ces restes.</p></section>}
+      {MENU.length > 0 && !rien && !resultats.length && <section><p className="aide">Aucune recette à trois ingrédients près avec ces restes.</p></section>}
       <div className="contenu" aria-live="polite">
         {TITRES.map((titre, n) => {
           const groupe = resultats.filter((x) => x.manquants.length === n)

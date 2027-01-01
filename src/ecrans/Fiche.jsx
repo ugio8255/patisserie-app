@@ -1,13 +1,13 @@
 import { CATEGORIES } from '../donnees/categories.js'
 import { ALLERGENES, DIFFICULTES, REGIMES } from '../donnees/referentiels.js'
 import { Avis, Liste, Portions } from '../champs.jsx'
-import { PORTIONS } from '../lib/etat.js'
 import { fmtN, fmtPlage, fmtQuantite } from '../lib/format.js'
 import { LIMITES } from '../lib/moules.js'
-import { appliquerReglage, recalculer, texteEtape } from '../lib/recalcul.js'
-import { allergenes, allergenesPossibles, plageTotale, regimes } from '../lib/recettes.js'
+import { alternative, appliquerReglage, recalculer, texteEtape } from '../lib/recalcul.js'
+import { allergenes, allergenesPossibles, regimes, rendementDe } from '../lib/recettes.js'
 import { nomDe } from '../lib/texte.js'
-import { Etoile } from './Recettes.jsx'
+import { trouver } from '../menu.js'
+import { Etoile, ecrireTotal } from './Recettes.jsx'
 import { decrireMoule } from './Moules.jsx'
 
 const noms = (liste, ids) => ids.map((id) => nomDe(liste, id)).join(', ')
@@ -16,10 +16,17 @@ export const reglerRecette = (maj, id, reglage) => maj((e) => {
   const { [id]: _, ...autres } = e.reglages
   return { reglages: reglage ? { ...autres, [id]: reglage } : autres }
 })
-export const ecrirePortions = ({ portions, moule }) => (moule ? `environ ${fmtN(Math.round(portions * 2) / 2)} portions, ${moule.nom}` : `${fmtN(portions)} portion${portions >= 2 ? 's' : ''}`)
+const compter = (r, n) => { const { nom, pluriel = nom } = rendementDe(r); return `${fmtN(n)} ${n >= 2 ? pluriel : nom}` }
+const environ = (r, n) => { const pas = rendementDe(r).pas > 1 ? 10 : 0.5; return `environ ${compter(r, Math.round(n / pas) * pas)}` }
+export const ecrirePortions = (r, { portions, moule }) => (moule ? `${environ(r, portions)}, ${moule.nom}` : compter(r, portions))
+/** Réglage de la quantité : portions, grammes ou fonds selon la recette. */
+export const Quantite = ({ r, valeur, onChange, label }) => {
+  const { pas, max } = rendementDe(r)
+  return <Portions label={label} valeur={valeur} pas={pas} max={max} unite={pas > 1 ? 'g' : undefined} onChange={onChange} />
+}
 
-export function Ingredient({ ing, calcul: { quantite, notes }, mention }) {
-  const details = [mention, ing.preparation, ing.facultatif && 'facultatif', ...notes].filter(Boolean)
+export function Ingredient({ ing, f, calcul: { quantite, notes }, mention }) {
+  const details = [alternative(ing, f), mention, ing.preparation, ing.facultatif && 'facultatif', ...notes].filter(Boolean)
   return (
     <>
       <span>{ing.nom}{details.length > 0 && <small>{details.join(' · ')}</small>}</span>
@@ -32,10 +39,11 @@ export function Ingredient({ ing, calcul: { quantite, notes }, mention }) {
 export function Reperes({ s, change }) {
   return (
     <>
-      {(s.durees || s.temperature) && (
+      {(s.durees || s.attente || s.temperature) && (
         <p className="mesures">
           {s.durees?.map((d, i) => <span key={i} className="duree">{d.nom && `${d.nom} : `}{fmtPlage(d.minutes)}{change && s.phase === 'cuisson' && ' · à surveiller'}</span>)}
-          {s.temperature && <span>{s.temperature.lieu} : {s.temperature.valeur} °C</span>}
+          {s.attente && <span className="attente">{s.attente}</span>}
+          {s.temperature && <span>{s.temperature.lieu} : {[s.temperature.valeur].flat().join(' à ')} °C</span>}
         </p>
       )}
       {s.signe && <p className="signe"><b>C'est réussi quand :</b> {s.signe}</p>}
@@ -61,9 +69,9 @@ export function AvisMoule({ r, reglage: { f, moule, passage } }) {
       </>
     )
   }
-  return f !== 1 && r.moule && (
+  return f !== 1 && r.moule && !r.moule.unParPortion && (
     <Avis niveau="attention" titre="Moule et cuisson">
-      <p>La recette est prévue pour {r.moule.nom} et {r.portions} portions. Dans ce même moule, l'épaisseur change, donc la cuisson aussi : les durées affichées restent celles de référence.</p>
+      <p>La recette est prévue pour {rendementDe(r).texte} ({r.moule.nom}). Dans ce même moule, l'épaisseur change, donc la cuisson aussi : les durées affichées restent celles de référence.</p>
     </Avis>
   )
 }
@@ -85,11 +93,12 @@ export default function Fiche({ r, etat, maj }) {
           <Etoile r={r} etat={etat} maj={maj} />
         </div>
         <Definitions paires={[
-          ['Préparation', fmtPlage(r.temps.preparation)], ['Cuisson', fmtPlage(r.temps.cuisson)], ['Repos', fmtPlage(r.temps.repos)],
-          ['Total', fmtPlage(plageTotale(r))], ['Difficulté', nomDe(DIFFICULTES, r.difficulte)],
+          ...[['Préparation', 'preparation'], ['Cuisson', 'cuisson'], ['Repos', 'repos']].map(([nom, k]) => [nom, !(r.temps.calcule && !r.temps[k]) && fmtPlage(r.temps[k])]),
+          ['Attente', r.temps.attentes?.join(', ')], ['Total', ecrireTotal(r)], ['Difficulté', nomDe(DIFFICULTES, r.difficulte)],
           ['Régime', REGIMES.filter((x) => sans[x.id]).map((x) => x.nom).join(', ')], ['Étiquettes', r.etiquettes?.join(', ')],
           ['Moule de référence', r.moule && decrireMoule(r.moule)],
         ]} />
+        {r.temps.calcule && <p className="aide">Somme des durées annoncées dans les étapes. Les gestes et les refroidissements sans durée donnée par la recette s'ajoutent.</p>}
         {f !== 1 && <p className="aide">Temps de la recette de référence : ils ne suivent pas les quantités.</p>}
         <a className="bouton large" href={`#/patisserie/${r.id}`}>Mode pâtisserie</a>
       </section>
@@ -97,9 +106,9 @@ export default function Fiche({ r, etat, maj }) {
       <section>
         <h2>Ingrédients</h2>
         <div className="entete">
-          <span>Portions<small>Référence : {r.portions}</small></span>
-          {moule ? <span>environ {fmtN(Math.round(portions * 2) / 2)}</span>
-            : <Portions valeur={portions} onChange={(n) => regler({ portions: n })} {...PORTIONS} />}
+          <span>{r.rendement ? 'Quantité' : 'Portions'}<small>Référence : {rendementDe(r).texte}</small></span>
+          {moule ? <span>{environ(r, portions)}</span>
+            : <Quantite r={r} label="Portions" valeur={portions} onChange={(n) => regler({ portions: n })} />}
         </div>
         {r.moule && (etat.moules.length > 0 ? (
           <Liste label="Moule utilisé" valeur={moule?.id ?? ''} onChange={(id) => regler(id ? { moule: id } : null)}
@@ -107,11 +116,12 @@ export default function Fiche({ r, etat, maj }) {
         ) : <a className="lien" href="#/moules">Enregistrer mes moules pour recalculer</a>)}
         {etat.reglages[r.id] && <button type="button" className="lien" onClick={() => regler(null)}>Revenir à la référence</button>}
         <AvisMoule r={r} reglage={reglage} />
+        {r.inclut && <a className="lien" href={`#/recette/${r.inclut.recette}`}>Voir la recette : {trouver(r.inclut.recette).nom}</a>}
         {groupes.map((g) => (
           <div key={g}>
             {g && <h3>{g}</h3>}
             <ul className="lignes">
-              {r.ingredients.filter((i) => (i.groupe ?? '') === g).map((i) => <li key={i.id}><Ingredient ing={i} calcul={recalculer(i, f)} /></li>)}
+              {r.ingredients.filter((i) => (i.groupe ?? '') === g).map((i) => <li key={i.id}><Ingredient ing={i} f={f} calcul={recalculer(i, f)} /></li>)}
             </ul>
           </div>
         ))}
@@ -127,6 +137,7 @@ export default function Fiche({ r, etat, maj }) {
           {r.etapes.map((s, n) => <li key={n}><h3>{s.titre}</h3><p>{texteEtape(r, n, f)}</p><Reperes s={s} change={f !== 1} /></li>)}
         </ol>
       </section>
+      <Puces titre="Points de vigilance" liste={r.vigilance} />
       {r.substitutions?.length > 0 && (
         <section>
           <h2>Substitutions</h2>

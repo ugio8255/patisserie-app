@@ -19,7 +19,7 @@ test('les douze catégories demandées, dans l\'ordre', () => {
 })
 
 test('chaque recette du projet est sans défaut', () => {
-  for (const r of REELLES) assert.deepEqual(defauts(r), [], r.id)
+  for (const r of REELLES) assert.deepEqual(defauts(r, CATEGORIES, REELLES), [], r.id)
 })
 
 test('produits : rayon, allergènes et règle connus', () => {

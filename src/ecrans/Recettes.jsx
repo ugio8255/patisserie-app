@@ -17,7 +17,9 @@ export function Etoile({ r, etat, maj }) {
   )
 }
 
-export const Resume = ({ r }) => <small>{fmtPlage(plageTotale(r))} · {nomDe(DIFFICULTES, r.difficulte)}</small>
+/** Total affiché ; calculé depuis les étapes, il ne compte que les durées annoncées. */
+export const ecrireTotal = (r) => [fmtPlage(plageTotale(r)), ...r.temps.attentes ?? []].join(' + ')
+export const Resume = ({ r }) => <small>{r.temps.calcule && 'Durées annoncées : '}{ecrireTotal(r)} · {nomDe(DIFFICULTES, r.difficulte)}</small>
 
 const Cartes = ({ recettes, ...props }) => (
   <ul className="cartes">

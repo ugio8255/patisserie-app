@@ -25,6 +25,7 @@ test('levure, sel et arômes : hausse réduite et signalée, baisse proportionne
   assert.equal(q('essai-alpha', 'levure', 2), 19)
   assert.match(notes('essai-alpha', 'levure', 2), /hausse réduite.*proportionnel : 20\sg.*ajuster/)
   assert.equal(q('essai-alpha', 'levure', 1.5), 14.5) // pas 15 : l'arrondi n'efface pas la réduction
+  assert.equal(q('essai-alpha', 'levure', 1.25), 12) // 12,25, pas 12,5
   assert.equal(q('essai-alpha', 'sel', 2), 3.5)
   assert.match(notes('essai-alpha', 'sel', 2), /goûter et ajuster/)
   assert.equal(q('essai-gelifiee', 'vanille', 2), 7)
