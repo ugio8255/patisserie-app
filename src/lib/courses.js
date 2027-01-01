@@ -35,7 +35,8 @@ export function composerListe(selection) {
     ...a,
     quantite: [...Object.entries(totaux).map(([cle, n]) => {
       const [unite, nom] = cle.split('|')
-      return lire(unite, n) + (nom ? ` de ${nom}` : '')
+      return lire(unite, unite === 'piece' ? Math.ceil(n) : n) // un demi-citron ne s'achète pas
+        + (nom ? ` de ${nom}` : '')
     }), ...mesures].join(' + '),
     detail: [blanc && `${fmtN(blanc)} blanc${blanc > 1 ? 's' : ''}`, jaune && `${fmtN(jaune)} jaune${jaune > 1 ? 's' : ''}`].filter(Boolean).join(' et '),
   }))

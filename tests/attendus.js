@@ -140,6 +140,79 @@ export const ATTENDUS = [
     textes: [/30 % de matière grasse au moins/, /ou extrait de vanille, 1 c\. à café/, /Le sucre varie de 60 à 80 g selon les sources ; 70 g est la valeur retenue ici\./, /3 jours, couverte/],
     sources: ['https://jaime-patisser.com/blogs/recette-patisserie/panna-cotta-recette/', 'https://www.stephfeedugateau.fr/panna-cotta-vanille-sauce-fruits-rouges/'],
   },
+  {
+    id: 'tarte-aux-pommes', nom: 'Tarte aux pommes', categorie: 'Tartes', tailles: [8, 4, 16], temps: '2 h 40 à 2 h 45 + tiédissement',
+    quantites: {
+      'Farine T45 ou T55': ['250 g', '125 g', '500 g'], 'Beurre doux': ['125 g', '63 g', '250 g'], Sucre: ['100 g', '50 g', '200 g'], 'Œuf entier': ['1', '1', '2'],
+      'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Eau froide': ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'],
+      Pommes: ['5', '2 ½', '10'], Citron: ['½', '½', '1'], 'Sucre (garniture)': ['40 g', '20 g', '80 g'], Beurre: ['20 g', '10 g', '40 g'],
+      Cannelle: ['1 c. à café', '½ c. à café', '1 ¾ c. à café'], 'Poudre d\'amandes': ['30 g', '15 g', '60 g'], 'Confiture d\'abricots': ['2 c. à soupe', '1 c. à soupe', '4 c. à soupe'],
+    },
+    etapes: [['02:00'], [], ['1:00:00'], [], ['30:00'], [], [], ['35:00'], []], facultatifs: ['Eau froide', 'Cannelle', 'Poudre d\'amandes', 'Confiture d\'abricots'],
+    courses: ['Citrons 1', 'Pommes 5', 'Beurre doux 145 g', 'Œufs 1', 'Cannelle facultatif 1 c. à café', 'Confiture d\'abricots facultatif 2 c. à soupe', 'Farine de blé T45 ou T55 250 g', 'Sel 1 pincée', 'Sucre 140 g', 'Poudre d\'amandes facultatif 30 g'],
+    textes: [/environ 900 g/, /Four : 180 °C/, /lamelles de 2 à 3 mm/, /Au-delà de 2 jours/, /Voir la recette : Pâte sablée/],
+    sources: ['https://recettissimo.fr/tarte-aux-pommes-grand-mere/', 'https://easydelice.net/tarte-aux-pommes-compotee-fondante-et-rosace-doree/'],
+  },
+  {
+    id: 'mousse-au-citron', nom: 'Mousse au citron', categorie: 'Crèmes et mousses', tailles: [4, 2, 8], temps: '3 h 35 + tiédissement',
+    quantites: {
+      Citrons: ['3', '1 ½', '6'], 'Œufs entiers': ['3', '2', '6'], Sucre: ['100 g', '50 g', '200 g'], 'Beurre doux': ['50 g', '25 g', '100 g'],
+      'Gélatine en feuilles de 2 g': ['2 feuilles', '1 feuille', '4 feuilles'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'],
+    },
+    etapes: [['10:00'], [], [], [], [], ['3:00:00']], facultatifs: [],
+    courses: ['Citrons 3', 'Beurre doux 50 g', 'Œufs 3', 'Sel 1 pincée', 'Sucre 100 g', 'Gélatine 2 feuilles'],
+    textes: [/soit 4 g/, /24 h au plus/, /Les blancs restent crus/],
+    sources: ['https://www.grainedegateau.com/recette-de-mousse-au-citron-legere-et-onctueuse', 'https://tablesavoureuse.com/mousse-au-citron-legere-et-sans-gelatine/'],
+  },
+  {
+    id: 'crumble-aux-pommes', nom: 'Crumble aux pommes', categorie: 'Fruits', tailles: [6, 3, 12], temps: '55 min à 1 h',
+    quantites: {
+      Pommes: ['6', '3', '12'], Sucre: ['30 g', '15 g', '60 g'], Cannelle: ['1 c. à café', '½ c. à café', '1 ¾ c. à café'], Farine: ['100 g', '50 g', '200 g'],
+      Beurre: ['100 g', '50 g', '200 g'], 'Sucre (crumble)': ['100 g', '50 g', '200 g'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Beurre (plat)': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], [], [], [], ['30:00'], ['10:00']], facultatifs: ['Sucre', 'Cannelle'],
+    courses: ['Pommes 6', 'Beurre doux 100 g + un peu', 'Cannelle facultatif 1 c. à café', 'Farine de blé T45 ou T55 100 g', 'Sel 1 pincée', 'Sucre 130 g'],
+    textes: [/Four : 180 °C/, /60 à 100 g de poudre d'amandes au crumble ; la version retenue ici est sans amande/, /2 jours\. Réchauffer au four/],
+    sources: ['https://www.atelierdeschefs.fr/recettes/21499/crumble-aux-pommes-traditionnel/', 'https://www.750g.com/crumble-aux-pommes-r1539.htm'],
+  },
+  {
+    id: 'eclair-au-chocolat', nom: 'Éclair au chocolat', categorie: 'Choux et éclairs', tailles: [12, 6, 24], temps: '1 h 30 à 1 h 35 + refroidissement',
+    quantites: {
+      Eau: ['250 ml', '125 ml', '500 ml'], 'Beurre doux': ['100 g', '50 g', '200 g'], 'Farine T55': ['150 g', '75 g', '300 g'],
+      'Œufs entiers': ['4 à 5', '2 à 3', '8 à 10'], 'Sel fin': ['5 g', '2,5 g', '8,7 g'], Sucre: ['10 g', '5 g', '20 g'],
+      'Lait entier': ['500 ml', '250 ml', '1 l'], 'Jaunes d\'œufs': ['4', '2', '8'], 'Sucre (crème)': ['100 g', '50 g', '200 g'], Maïzena: ['40 g', '20 g', '80 g'],
+      'Chocolat noir': ['100 g', '50 g', '200 g'], 'Chocolat noir (glaçage)': ['100 g', '50 g', '200 g'], 'Crème liquide': ['80 ml', '40 ml', '160 ml'],
+    },
+    etapes: [[], [], ['01:00'], [], [], ['25:00', '20:00'], [], ['01:00'], [], ['01:00'], [], [], [], []], facultatifs: ['Sucre'],
+    courses: ['Beurre doux 100 g', 'Crème liquide entière 80 ml', 'Lait entier 500 ml', 'Œufs pour 4 jaunes 9', 'Farine de blé T45 ou T55 150 g', 'Maïzena (fécule de maïs) 40 g', 'Sel 5 g', 'Sucre 110 g', 'Chocolat noir 200 g'],
+    textes: [/bâtonnets de 12 cm/, /fondant pâtissier du commerce/, /48 h au plus/, /Le jour même/],
+    sources: ['https://cuisinonsensemble.fr/eclairs-au-chocolat/', 'https://patisseries-maison.com/recette/eclair-chocolat/'],
+  },
+  {
+    id: 'torta-della-nonna', nom: 'Torta della nonna', categorie: 'Pâtisserie italienne', tailles: [8, 4, 16], temps: '3 h 05 à 3 h 10 + refroidissement',
+    quantites: {
+      Farine: ['300 g', '150 g', '600 g'], Beurre: ['150 g', '75 g', '300 g'], Sucre: ['100 g', '50 g', '200 g'], 'Jaunes d\'œufs': ['2', '1', '4'], Citron: ['1', '½', '2'],
+      'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Lait entier': ['500 ml', '250 ml', '1 l'], 'Jaunes d\'œufs (crème)': ['4', '2', '8'], 'Sucre (crème)': ['100 g', '50 g', '200 g'],
+      Maïzena: ['40 g', '20 g', '80 g'], 'Citron (crème)': ['1', '½', '2'], 'Pignons de pin': ['60 g', '30 g', '120 g'], 'Sucre glace': ['15 g', '7,5 g', '30 g'],
+    },
+    etapes: [[], [], ['1:00:00'], ['01:00'], [], ['01:00'], [], [], [], [], ['40:00'], ['30:00'], []], facultatifs: [],
+    courses: ['Citrons 2', 'Beurre doux 150 g', 'Lait entier 500 ml', 'Œufs pour 6 jaunes 6', 'Farine de blé T45 ou T55 300 g', 'Maïzena (fécule de maïs) 40 g', 'Sel 1 pincée', 'Sucre 200 g', 'Sucre glace 15 g', 'Pignons de pin 60 g'],
+    textes: [/Four : 180 °C/, /de 40 à 100 g de pignons ; 60 g sont retenus ici/, /3 jours, couverte/],
+    sources: ['https://www.750g.com/torta-della-nonna-r96128.htm', 'https://tabelia.app/fr/recettes/torta-della-nonna/'],
+  },
+  {
+    id: 'galette-des-rois', nom: 'Galette des rois à la frangipane', categorie: 'Fêtes', tailles: [8, 16, 24], temps: '3 h 05 à 3 h 10 + refroidissement',
+    quantites: {
+      'Lait entier': ['125 ml', '250 ml', '375 ml'], 'Jaune d\'œuf': ['1', '2', '3'], Sucre: ['25 g', '50 g', '75 g'], Maïzena: ['10 g', '20 g', '30 g'],
+      Beurre: ['100 g', '200 g', '300 g'], 'Sucre (amande)': ['100 g', '200 g', '300 g'], 'Poudre d\'amandes': ['100 g', '200 g', '300 g'], 'Œufs entiers': ['2', '4', '6'],
+      Rhum: ['selon le goût', 'selon le goût', 'selon le goût'], 'Arôme d\'amande amère': ['selon le goût', 'selon le goût', 'selon le goût'],
+      'Disques de pâte feuilletée pur beurre': ['2', '4', '6'], Fève: ['1', '2', '3'], 'Jaune d\'œuf (dorure)': ['1', '2', '3'],
+    },
+    etapes: [['01:00'], [], ['01:00'], [], [], ['30:00'], [], [], [], ['1:00:00'], ['35:00'], []], facultatifs: ['Rhum', 'Arôme d\'amande amère', 'Fève'],
+    courses: ['Beurre doux 100 g', 'Lait entier 125 ml', 'Œufs pour 2 jaunes 4', 'Pâte feuilletée pur beurre (disque de 230 g) 2', 'Maïzena (fécule de maïs) 10 g', 'Sucre 125 g', 'Arôme d\'amande amère facultatif selon le goût', 'Poudre d\'amandes 100 g', 'Rhum facultatif selon le goût', 'Fève facultatif 1'],
+    textes: [/environ 230 g chacun/, /Four : 180 °C/, /2 cm de bord libre/, /2 jours\. Réchauffer 10 min à 150 °C/],
+    sources: ['https://www.lesplateauxdudimanche.fr/galette-des-rois-a-la-frangipane.html', 'https://theme.fm/galette-des-rois-frangipane/'],
+  },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
 export const LAIT_ET_OEUFS = [
@@ -152,7 +225,14 @@ export const LAIT_ET_OEUFS = [
   ['Fondant au chocolat', ['Chocolat noir', 'Beurre']],
   ['Quatre-quarts', ['Beurre', 'Levure chimique']],
   ['Flan pâtissier à la vanille', ['Beurre', 'Maïzena (fécule de maïs)', 'Vanille']],
+  ['Tarte aux pommes', ['Beurre', 'Pommes', 'Citrons']],
+  ['Mousse au citron', ['Citrons', 'Beurre', 'Gélatine']],
   ['Panna cotta à la vanille', ['Crème liquide entière', 'Gélatine', 'Vanille']],
-] // choux à la crème : quatre manquants, au-delà de la limite affichée
-export const CHOCOLAT_SEUL = [['Fondant au chocolat', ['Beurre', 'Œufs entiers']]]
-export const CREME_SEULE = [['Crème chantilly', ['Sucre glace']], ['Panna cotta à la vanille', ['Lait', 'Gélatine', 'Vanille']]]
+] // choux à la crème, éclair, torta et galette : quatre manquants ou plus, au-delà de la limite affichée
+/** Un seul produit coché : [identifiant, nom affiché, recettes]. */
+export const SEULS = [
+  ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']]]],
+  ['creme-liquide', 'Crème liquide entière', [['Crème chantilly', ['Sucre glace']], ['Panna cotta à la vanille', ['Lait', 'Gélatine', 'Vanille']]]],
+  ['pommes', 'Pommes', [['Crumble aux pommes', ['Beurre']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Citrons']]]],
+  ['citrons', 'Citrons', [['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Pommes']], ['Mousse au citron', ['Œufs entiers', 'Beurre', 'Gélatine']]]],
+]

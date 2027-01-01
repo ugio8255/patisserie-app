@@ -28,6 +28,7 @@ export const PRODUITS = {
   'creme-liquide': { ...LAIT, nom: 'Crème liquide entière' },
   'creme-epaisse': { ...LAIT, nom: 'Crème épaisse' },
   beurre: { ...LAIT, nom: 'Beurre', achat: 'Beurre doux', synonymes: ['beurre doux'] },
+  'pate-feuilletee': { nom: 'Pâte feuilletée pur beurre', rayon: 'cremerie', allergenes: ['gluten', 'lait'], achat: 'Pâte feuilletée pur beurre (disque de 230 g)' },
   yaourt: { ...LAIT, nom: 'Yaourt nature' },
   'fromage-frais': { ...LAIT, nom: 'Fromage frais' },
   mascarpone: { ...LAIT, nom: 'Mascarpone' },
@@ -45,6 +46,8 @@ export const PRODUITS = {
   cassonade: { nom: 'Cassonade', rayon: 'epicerie' },
   miel: { nom: 'Miel', rayon: 'epicerie' },
   fecule: { nom: 'Maïzena (fécule de maïs)', rayon: 'epicerie', synonymes: ['maïzena', 'fécule de maïs'] },
+  cannelle: { nom: 'Cannelle', rayon: 'epicerie', regle: 'arome' },
+  'confiture-abricot': { nom: 'Confiture d\'abricots', rayon: 'epicerie' },
   'huile-neutre': { nom: 'Huile neutre', rayon: 'epicerie' },
   'levure-chimique': { nom: 'Levure chimique', rayon: 'aides', regle: 'levure', allergenesPossibles: ['gluten'] },
   gelatine: { nom: 'Gélatine', rayon: 'aides', regle: 'gelatine' },
@@ -56,6 +59,7 @@ export const PRODUITS = {
   amandes: { ...COQUE, nom: 'Amandes' },
   noisettes: { ...COQUE, nom: 'Noisettes' },
   noix: { ...COQUE, nom: 'Noix' },
+  pignons: { nom: 'Pignons de pin', rayon: 'fruits-secs' }, // hors de la liste réglementaire des fruits à coque
 
   pommes: { ...FRUIT, nom: 'Pommes' },
   poires: { ...FRUIT, nom: 'Poires' },
@@ -66,4 +70,7 @@ export const PRODUITS = {
   framboises: { ...FRUIT, nom: 'Framboises' },
   cerises: { ...FRUIT, nom: 'Cerises' },
   abricots: { ...FRUIT, nom: 'Abricots' },
+
+  rhum: { nom: 'Rhum', rayon: 'boissons', regle: 'arome' },
+  feve: { nom: 'Fève', rayon: 'divers' },
 }

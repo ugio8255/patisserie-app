@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { CATEGORIES } from '../../src/donnees/categories.js'
 import { MOBILE, ouvrirNavigateur, verifierEcrans, verifierMenu, verifierPwa, verifierRestes } from '../outils.js'
-import { ATTENDUS, CHOCOLAT_SEUL, CREME_SEULE, LAIT_ET_OEUFS } from '../attendus.js'
+import { ATTENDUS, LAIT_ET_OEUFS, SEULS } from '../attendus.js'
 
 const site = process.env.SITE
 let navigateur, contexte, page
@@ -22,7 +22,7 @@ test('site publié : version attendue', async () => {
   assert.ok((await page.locator('.version').textContent()).includes(`Version ${version}`))
 })
 test('site publié : quatre écrans, douze catégories, recettes attendues', () => verifierMenu(page, site, CATEGORIES, ATTENDUS))
-test('site publié : restes, lait + œufs, chocolat seul, crème seule', () => verifierRestes(page, site, LAIT_ET_OEUFS, { chocolat: CHOCOLAT_SEUL, creme: CREME_SEULE }))
+test('site publié : restes, lait + œufs, puis chocolat, crème, pommes et citron seuls', () => verifierRestes(page, site, LAIT_ET_OEUFS, SEULS))
 test('site publié : manifest, icônes, service worker, installable', () => verifierPwa(page, site))
 test('site publié : rechargement et écrans hors ligne', async () => {
   await contexte.setOffline(true)

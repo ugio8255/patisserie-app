@@ -12,6 +12,12 @@ import quatreQuarts from './quatre-quarts.js'
 import fondantChocolat from './fondant-chocolat.js'
 import madeleines from './madeleines.js'
 import pannaCotta from './panna-cotta.js'
+import tarteAuxPommes from './tarte-aux-pommes.js'
+import mousseAuCitron from './mousse-au-citron.js'
+import crumbleAuxPommes from './crumble-aux-pommes.js'
+import eclairAuChocolat from './eclair-au-chocolat.js'
+import tortaDellaNonna from './torta-della-nonna.js'
+import galetteDesRois from './galette-des-rois.js'
 
 export const RECETTES = [
   cremePatissiere,
@@ -26,4 +32,10 @@ export const RECETTES = [
   fondantChocolat,
   madeleines,
   pannaCotta,
+  tarteAuxPommes,
+  mousseAuCitron,
+  crumbleAuxPommes,
+  eclairAuChocolat,
+  tortaDellaNonna,
+  galetteDesRois,
 ]
