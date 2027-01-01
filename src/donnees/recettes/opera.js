@@ -44,7 +44,7 @@ export default {
     },
     {
       titre: 'Joconde : refroidir et découper', phase: 'preparation', ingredients: [],
-      texte: 'Laisser refroidir le biscuit, puis y couper trois rectangles égaux.',
+      texte: 'Laisser refroidir le biscuit, puis y couper trois rectangles égaux. Avec une plaque de 30 × 40 cm et un cadre de 20 × 20 cm : couper deux carrés de 20 cm de côté, puis deux bandes de 10 × 20 cm dans le reste. Les deux bandes, côte à côte, forment la couche du milieu.',
     },
     {
       titre: 'Préparer le sirop', phase: 'preparation', ingredients: ['cafe-sirop', 'sucre-sirop'],
