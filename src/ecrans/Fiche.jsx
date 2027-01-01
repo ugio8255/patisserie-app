@@ -3,7 +3,7 @@ import { ALLERGENES, DIFFICULTES, REGIMES } from '../donnees/referentiels.js'
 import { Avis, Liste, Portions } from '../champs.jsx'
 import { fmtN, fmtPlage, fmtQuantite } from '../lib/format.js'
 import { LIMITES } from '../lib/moules.js'
-import { alternative, appliquerReglage, recalculer, texteEtape } from '../lib/recalcul.js'
+import { alternative, appliquerReglage, enPoids, recalculer, texteEtape } from '../lib/recalcul.js'
 import { allergenes, allergenesPossibles, regimes, rendementDe } from '../lib/recettes.js'
 import { nomDe } from '../lib/texte.js'
 import { trouver } from '../menu.js'
@@ -17,16 +17,18 @@ export const reglerRecette = (maj, id, reglage) => maj((e) => {
   return { reglages: reglage ? { ...autres, [id]: reglage } : autres }
 })
 const compter = (r, n) => { const { nom, pluriel = nom } = rendementDe(r); return `${fmtN(n)} ${n >= 2 ? pluriel : nom}` }
-const environ = (r, n) => { const pas = rendementDe(r).pas > 1 ? 10 : 0.5; return `environ ${compter(r, Math.round(n / pas) * pas)}` }
+const enGrammes = (r) => rendementDe(r).nom.startsWith('g ')
+const environ = (r, n) => { const pas = enGrammes(r) ? 10 : 0.5; return `environ ${compter(r, Math.round(n / pas) * pas)}` }
 export const ecrirePortions = (r, { portions, moule }) => (moule ? `${environ(r, portions)}, ${moule.nom}` : compter(r, portions))
 /** Réglage de la quantité : portions, grammes ou fonds selon la recette. */
 export const Quantite = ({ r, valeur, onChange, label }) => {
   const { pas, max } = rendementDe(r)
-  return <Portions label={label} valeur={valeur} pas={pas} max={max} unite={pas > 1 ? 'g' : undefined} onChange={onChange} />
+  return <Portions label={label} valeur={valeur} pas={pas} max={max} unite={enGrammes(r) ? 'g' : undefined} onChange={onChange} />
 }
 
 export function Ingredient({ ing, f, calcul: { quantite, notes }, mention }) {
-  const details = [alternative(ing, f), mention, ing.preparation, ing.facultatif && 'facultatif', ...notes].filter(Boolean)
+  const poids = enPoids(ing, quantite)
+  const details = [poids && `soit ${poids}`, alternative(ing, f), mention, ing.preparation, ing.facultatif && 'facultatif', ...notes].filter(Boolean)
   return (
     <>
       <span>{ing.nom}{details.length > 0 && <small>{details.join(' · ')}</small>}</span>
@@ -116,7 +118,7 @@ export default function Fiche({ r, etat, maj }) {
         ) : <a className="lien" href="#/moules">Enregistrer mes moules pour recalculer</a>)}
         {etat.reglages[r.id] && <button type="button" className="lien" onClick={() => regler(null)}>Revenir à la référence</button>}
         <AvisMoule r={r} reglage={reglage} />
-        {r.inclut && <a className="lien" href={`#/recette/${r.inclut.recette}`}>Voir la recette : {trouver(r.inclut.recette).nom}</a>}
+        {[r.inclut ?? []].flat().map(({ recette }) => <a key={recette} className="lien" href={`#/recette/${recette}`}>Voir la recette : {trouver(recette).nom}</a>)}
         {groupes.map((g) => (
           <div key={g}>
             {g && <h3>{g}</h3>}

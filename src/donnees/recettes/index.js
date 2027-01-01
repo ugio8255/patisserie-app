@@ -6,6 +6,12 @@ import genoise from './genoise.js'
 import flanPatissier from './flan-patissier.js'
 import cremeChantilly from './creme-chantilly.js'
 import ileFlottante from './ile-flottante.js'
+import pateAChoux from './pate-a-choux.js'
+import chouxALaCreme from './choux-a-la-creme.js'
+import quatreQuarts from './quatre-quarts.js'
+import fondantChocolat from './fondant-chocolat.js'
+import madeleines from './madeleines.js'
+import pannaCotta from './panna-cotta.js'
 
 export const RECETTES = [
   cremePatissiere,
@@ -14,4 +20,10 @@ export const RECETTES = [
   flanPatissier,
   cremeChantilly,
   ileFlottante,
+  pateAChoux,
+  chouxALaCreme,
+  quatreQuarts,
+  fondantChocolat,
+  madeleines,
+  pannaCotta,
 ]

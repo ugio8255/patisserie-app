@@ -97,7 +97,14 @@ export function texteEtape(r, n, f) {
 }
 
 /** Autre choix d'un ingrédient (« ou » 1 c. à café d'extrait), recalculé avec la même règle. */
-export const alternative = (ing, f) => ing.ou && `ou ${ing.ou.nom}, ${fmtQuantite(recalculer({ ...ing, ...ing.ou }, f).quantite)}`
+export function alternative(ing, f) {
+  if (!ing.ou) return null
+  const { quantite } = recalculer({ ...ing, ...ing.ou }, f)
+  const poids = enPoids(ing, quantite)
+  return `ou ${ing.ou.nom}, ${fmtQuantite(quantite)}${poids ? ` (${poids})` : ''}`
+}
+/** Poids de la quantité affichée, pour un ingrédient compté en feuilles de poids connu. */
+export const enPoids = ({ poidsUnite }, q) => poidsUnite && q && fmtQuantite({ min: q.min * poidsUnite, max: q.max * poidsUnite, unite: 'g' })
 
 /** Un minuteur par durée annoncée, réglé sur le bas de la fourchette pour vérifier à temps. */
 export const minuteursEtape = (s) => (s.durees ?? []).map((d) => ({ nom: d.nom, minutes: bornes(d.minutes)[0] }))

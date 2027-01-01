@@ -98,17 +98,25 @@ export function parcourirRecettes(attendus, adresse, intitule) {
 }
 
 /** Lait + œufs : recettes attendues, dans l'ordre, avec les manquants exacts. */
-export async function verifierRestes(page, adresse, attendus) {
+export async function verifierRestes(page, adresse, attendus, { chocolat, creme }) {
   await page.goto(`${adresse}#/restes`)
   await page.getByRole('checkbox', { name: 'Lait', exact: true }).check()
   await page.getByRole('checkbox', { name: 'Œufs entiers', exact: true }).check()
-  const lu = await page.locator('.cartes a').evaluateAll((l) => l.map((e) => [e.querySelector('b').textContent, e.querySelector('small').textContent]))
-  assert.deepEqual(lu, attendus.map(([nom, m]) => [nom, m.length ? `Il vous manque : ${m.join(', ')}` : 'Vous avez tout']))
+  const comparer = async (recettes) => {
+    const lu = await page.locator('.cartes a').evaluateAll((l) => l.map((e) => [e.querySelector('b').textContent, e.querySelector('small').textContent]))
+    assert.deepEqual(lu, recettes.map(([nom, m]) => [nom, m.length ? `Il vous manque : ${m.join(', ')}` : 'Vous avez tout']))
+  }
+  await comparer(attendus)
   const genoise = net(await page.locator('.cartes li', { hasText: 'Génoise' }).innerText())
   assert.match(genoise, /Facultatif : Beurre Pour graisser le moule : Beurre/)
   assert.match(net(await page.locator('.cartes li', { hasText: 'Crème pâtissière' }).innerText()), /Facultatif : Beurre/)
   await page.getByRole('button', { name: 'Tout décocher' }).click()
   assert.equal(await page.locator('.cartes li').count(), 0)
+  for (const [nom, recettes] of [['Chocolat noir', chocolat], ['Crème liquide entière', creme]]) {
+    await page.getByRole('checkbox', { name: nom, exact: true }).check()
+    await comparer(recettes)
+    await page.getByRole('button', { name: 'Tout décocher' }).click()
+  }
 }
 
 /** Manifest, icônes aux bonnes dimensions et service worker, tels que servis. */

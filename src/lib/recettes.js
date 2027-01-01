@@ -17,15 +17,17 @@ const allergenesConnus = (a) => Array.isArray(a) && a.every((id) => connu(ALLERG
 const sommeEtapes = (etapes, phase) => [0, -1].map((i) => etapes.filter((s) => s.phase === phase).flatMap((s) => liste(s.durees))
   .filter((d) => !d.inclus).reduce((t, d) => t + [d.minutes].flat().at(i), 0))
 
-/** Ajoute en tête les ingrédients et les premières étapes d'une autre recette : « inclut: { recette, etapes } ». */
-function inclure(r, recettes) {
-  const base = r.inclut && recettes.find((x) => x.id === r.inclut.recette)
+const incluses = (r) => [r.inclut ?? []].flat()
+/** Ajoute en tête les ingrédients et les premières étapes d'autres recettes : « inclut: { recette, etapes } », ou une liste. */
+const inclure = (r, recettes) => incluses(r).reduceRight((suite, i) => ajouterBase(suite, i, recettes), r)
+function ajouterBase(r, inclus, recettes) {
+  const base = recettes.find((x) => x.id === inclus.recette)
   if (!base) return r
   const nouvel = (id) => `${base.id}-${id}`
   return {
     ...r,
     ingredients: [...base.ingredients.map((i) => ({ ...i, id: nouvel(i.id), groupe: base.nom })), ...liste(r.ingredients)],
-    etapes: [...base.etapes.slice(0, r.inclut.etapes).map((s) => ({
+    etapes: [...base.etapes.slice(0, inclus.etapes).map((s) => ({
       ...s, titre: `${base.nom} : ${s.titre[0].toLowerCase()}${s.titre.slice(1)}`,
       texte: s.texte.replace(/\{([\w-]+)\}/g, (_, id) => `{${nouvel(id)}}`),
       ingredients: liste(s.ingredients).map((x) => (typeof x === 'string' ? nouvel(x) : { ...x, id: nouvel(x.id) })),
@@ -59,7 +61,7 @@ export function defauts(brute, categories = CATEGORIES, recettes = []) {
   exiger(liste(r.categories).length > 0 && r.categories.every((c) => connu(categories, c)), 'catégorie absente ou inconnue')
   exiger(positif(r.portions), 'portions de référence absentes')
   exiger(['preparation', 'cuisson', 'repos'].every((k) => r.temps?.[k] === 0 || plage(r.temps?.[k])), 'temps incomplets')
-  exiger(!r.inclut || recettes.some((x) => x.id === r.inclut.recette && x.statut === 'validee'), 'recette incluse introuvable')
+  exiger(incluses(r).every((i) => recettes.some((x) => x.id === i.recette && x.statut === 'validee')), 'recette incluse introuvable')
   exiger(!r.rendement || (texte(r.rendement.nom) && texte(r.rendement.texte) && positif(r.rendement.pas) && positif(r.rendement.max)), 'rendement incomplet')
   exiger(r.temps?.total == null || plage(r.temps.total), 'temps total invalide')
   for (const [k, nom] of [['preparation', 'préparation'], ['cuisson', 'cuisson'], ['repos', 'repos']]) {
@@ -80,6 +82,7 @@ export function defauts(brute, categories = CATEGORIES, recettes = []) {
     exiger(connu(RAYONS, i.rayon), `${nom} : rayon inconnu`)
     exiger(allergenesConnus(i.allergenes) && allergenesConnus(i.allergenesPossibles), `${nom} : allergènes inconnus`)
     exiger(!i.ou || (texte(i.ou.nom) && plage(i.ou.quantite) && Object.hasOwn(UNITES, i.ou.unite)), `${nom} : autre choix incomplet`)
+    exiger(i.poidsUnite == null || positif(i.poidsUnite), `${nom} : poids d'une unité invalide`)
     const g = typeof i.regle === 'string' ? { type: i.regle } : i.regle ?? {}
     exiger(g.type == null || REGLES.includes(g.type), `${nom} : règle de recalcul inconnue`)
     exiger(g.part == null || (g.part >= 0 && g.part <= 1), `${nom} : part invalide`)
