@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import { RECETTES } from '../src/donnees/recettes/index.js'
 import { CATEGORIES } from '../src/donnees/categories.js'
+import { PRODUITS } from '../src/donnees/produits.js'
 import { MENU } from '../src/menu.js'
 import { composerListe } from '../src/lib/courses.js'
 import { fmtChrono, fmtPlage, fmtQuantite } from '../src/lib/format.js'
@@ -37,7 +38,7 @@ for (const a of ATTENDUS.slice(0, LOT)) {
     })
     assert.equal(JSON.stringify(r), reference, 'référence intacte')
     assert.deepEqual(r.etapes.map((s) => minuteursEtape(s).map((m) => fmtChrono(m.minutes * 60))), a.etapes)
-    assert.equal([fmtPlage(plageTotale(r)), ...r.temps.attentes].join(' + '), a.temps)
+    assert.equal([fmtPlage(plageTotale(r)), ...r.temps.plus ?? [], ...r.temps.attentes].join(' + '), a.temps)
     assert.deepEqual([...new Set(r.ingredients.filter((i) => i.facultatif).map((i) => i.nom))], a.facultatifs)
     assert.deepEqual(r.sources.map((s) => s.url), a.sources)
   })
@@ -57,23 +58,41 @@ test('lot complet : restes, lait + œufs', { skip: LOT < 6 }, () => {
   assert.deepEqual(lu('lait', 'oeufs'), LAIT_ET_OEUFS)
   assert.deepEqual(lu('blancs'), [['Île flottante', ['Lait', 'Jaunes d\'œufs', 'Vanille']]])
   assert.deepEqual(lu('jaunes'), [
-    ['Île flottante', ['Lait', 'Vanille', 'Blancs d\'œufs']],
     ['Crème pâtissière à la vanille', ['Lait', 'Maïzena (fécule de maïs)', 'Vanille']],
+    ['Île flottante', ['Lait', 'Vanille', 'Blancs d\'œufs']],
   ])
   assert.deepEqual(lu('lait', 'oeufs', 'vanille')[0], ['Île flottante', []])
   assert.deepEqual(lu('lait', 'blancs', 'jaunes', 'vanille')[0], ['Île flottante', []])
   assert.deepEqual(lu('beurre', 'oeufs').slice(0, 2).map(([, m]) => m), [[], []])
 })
 
+test('restes : le beurre de la génoise n\'est jamais un manquant obligatoire', () => {
+  const lu = Object.fromEntries(chercherRestes(MENU, { coches: ['lait', 'oeufs'] }).map((x) => [x.r.id, x]))
+  assert.deepEqual([lu.genoise.manquants, lu.genoise.facultatifs, lu.genoise.moule], [[], ['Beurre'], ['Beurre']])
+  assert.deepEqual(lu['creme-patissiere'].facultatifs, ['Beurre'])
+  assert.deepEqual(lu['pate-sablee'].manquants, ['Beurre']) // ici il est nécessaire
+})
+
+test('temps : ceux de la mission, jamais plus courts que les minuteurs', () => {
+  const t = Object.fromEntries(MENU.map((r) => [r.id, [r.temps.preparation, r.temps.cuisson, r.temps.repos]]))
+  assert.deepEqual([t['creme-patissiere'], t['creme-chantilly'], t['ile-flottante']], [[10, 5, 10], [10, 0, 15], [20, 10, 120]])
+  const trop = { ...RECETTES[0], temps: { preparation: 10, cuisson: 5, repos: 9 } }
+  assert.match(defauts(trop, CATEGORIES, RECETTES).join(), /repos plus court/)
+})
+
 test('lot complet : aucune recette annoncée complète à tort', { skip: LOT < 6 }, () => {
   const produits = [...new Set(MENU.flatMap((r) => r.ingredients.map((i) => i.produit)))].filter((p) => !['eau', 'sel', 'sucre', 'farine'].includes(p))
   const complets = {
-    'creme-patissiere': ['lait', 'jaunes', 'fecule', 'vanille'], 'pate-sablee': ['beurre', 'oeufs'], genoise: ['beurre', 'oeufs'],
+    'creme-patissiere': ['lait', 'jaunes', 'fecule', 'vanille'], 'pate-sablee': ['beurre', 'oeufs'], genoise: ['oeufs'],
     'flan-patissier': ['beurre', 'oeufs', 'lait', 'fecule', 'vanille'], 'creme-chantilly': ['creme-liquide', 'sucre-glace'], 'ile-flottante': ['lait', 'jaunes', 'blancs', 'vanille'],
   }
   for (let n = 0; n < 2 ** produits.length; n++) {
     const coches = produits.filter((_, i) => n & (1 << i))
     const a = (p) => coches.includes(p) || (['jaunes', 'blancs'].includes(p) && coches.includes('oeufs'))
+    for (const { r, manquants } of chercherRestes(MENU, { coches })) { // un facultatif ne manque jamais
+      const requis = r.ingredients.filter((i) => !i.facultatif && !i.pourMoule).map((i) => PRODUITS[i.produit].nom)
+      assert.ok(manquants.every((m) => requis.includes(m)), r.id)
+    }
     const attendus = Object.keys(complets).filter((id) => complets[id].every(a)).sort()
     assert.deepEqual(chercherRestes(MENU, { coches }).filter((x) => !x.manquants.length).map((x) => x.r.id).sort(), attendus, coches.join())
   }

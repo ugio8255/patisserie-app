@@ -3,6 +3,7 @@ import { gousse, sel } from './commun.js'
 export default {
   id: 'creme-patissiere', nom: 'Crème pâtissière à la vanille', statut: 'validee',
   categories: ['cremes-mousses'], etiquettes: ['base', 'choux', 'tartes'], difficulte: 'moyenne',
+  temps: { preparation: 10, cuisson: 5, repos: 10, plus: ['refroidissement'] },
   portions: 550, rendement: { nom: 'g de crème', pluriel: 'g de crème', pas: 50, max: 3300, texte: 'environ 550 g de crème' },
   ustensiles: ['Casserole', 'Saladier', 'Fouet', 'Tamis', 'Film alimentaire'],
   ingredients: [

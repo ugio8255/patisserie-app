@@ -68,7 +68,8 @@ export default function Aide({ etat, maj }) {
       </section>
       <section>
         <h2>Temps affichés</h2>
-        <p>« Durées annoncées » est la somme des durées écrites dans les étapes. Les gestes et les refroidissements sans durée donnée par la recette s'ajoutent. Une recette avec une attente sans nombre, comme une nuit au froid, n'apparaît dans aucun filtre de temps.</p>
+        <p>Préparation, cuisson et repos comptent les durées des étapes et une estimation des gestes sans minuteur. Ils ne sont jamais plus courts que les minuteurs. Ce que la recette ne chiffre pas est écrit à côté du total : refroidissement, nuit au réfrigérateur.</p>
+        <p>Les filtres de temps ne comptent pas un refroidissement non chiffré. Une recette qui demande une nuit au froid n'apparaît dans aucun filtre de temps.</p>
       </section>
       <section>
         <h2>Changement de moule</h2>
@@ -88,6 +89,7 @@ export default function Aide({ etat, maj }) {
           <li>Jamais supposés : lait, œufs, beurre, crème, chocolat, fruits frais, et tout le reste.</li>
           <li>Des œufs entiers comptent aussi pour les blancs et les jaunes, avec la mention « à séparer ». L'inverse n'est pas vrai.</li>
           <li>Seules les recettes qui utilisent au moins un ingrédient coché apparaissent, jusqu'à trois ingrédients manquants.</li>
+          <li>Un ingrédient facultatif ne compte jamais comme manquant : il est signalé à part. Le beurre qui sert seulement à graisser le moule aussi.</li>
           <li>Les quantités disponibles ne sont pas vérifiées.</li>
         </ul>
       </section>

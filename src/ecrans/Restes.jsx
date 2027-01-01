@@ -54,12 +54,13 @@ export default function Restes({ etat, maj }) {
             <section key={titre}>
               <h2>{titre}</h2>
               <ul className="cartes">
-                {groupe.map(({ r, manquants, facultatifs, aSeparer }) => (
+                {groupe.map(({ r, manquants, facultatifs, moule, aSeparer }) => (
                   <li key={r.id}><a href={`#/recette/${r.id}`}>
                     <b>{r.nom}</b>
                     <small className={n ? "manque" : "tout"}>{n ? `Il vous manque : ${manquants.join(', ')}` : 'Vous avez tout'}</small>
                     {aSeparer && <small>Œufs entiers à séparer</small>}
-                    {facultatifs.length > 0 && <small>Facultatif, non coché : {facultatifs.join(', ')}</small>}
+                    {facultatifs.length > 0 && <small>Facultatif : {facultatifs.join(', ')}</small>}
+                    {moule.length > 0 && <small>Pour graisser le moule : {moule.join(', ')}</small>}
                     <Resume r={r} />
                   </a></li>
                 ))}

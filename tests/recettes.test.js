@@ -79,4 +79,5 @@ test('régimes prudents : un doute retire la mention', () => {
 
 test('règle des missions inscrite dans l\'aide développeur', () => {
   for (const f of ['README.md', 'CLAUDE.md']) assert.match(readFileSync(f, 'utf8'), /aucun ingrédient, ne changer aucune quantité ni durée/, f)
+  for (const f of ['README.md', 'CLAUDE.md']) assert.match(readFileSync(f, 'utf8'), /jamais remplacer une source donnée par la mission sans le signaler/, f)
 })

@@ -103,7 +103,10 @@ export async function verifierRestes(page, adresse, attendus) {
   await page.getByRole('checkbox', { name: 'Lait', exact: true }).check()
   await page.getByRole('checkbox', { name: 'Œufs entiers', exact: true }).check()
   const lu = await page.locator('.cartes a').evaluateAll((l) => l.map((e) => [e.querySelector('b').textContent, e.querySelector('small').textContent]))
-  assert.deepEqual(lu, attendus.map(([nom, m]) => [nom, `Il vous manque : ${m.join(', ')}`]))
+  assert.deepEqual(lu, attendus.map(([nom, m]) => [nom, m.length ? `Il vous manque : ${m.join(', ')}` : 'Vous avez tout']))
+  const genoise = net(await page.locator('.cartes li', { hasText: 'Génoise' }).innerText())
+  assert.match(genoise, /Facultatif : Beurre Pour graisser le moule : Beurre/)
+  assert.match(net(await page.locator('.cartes li', { hasText: 'Crème pâtissière' }).innerText()), /Facultatif : Beurre/)
   await page.getByRole('button', { name: 'Tout décocher' }).click()
   assert.equal(await page.locator('.cartes li').count(), 0)
 }

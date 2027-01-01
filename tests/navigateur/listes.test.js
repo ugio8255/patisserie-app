@@ -14,12 +14,12 @@ test('restes du frigo : lait + œufs, un, aucun, saisie, tout décocher, ouvertu
   assert.equal(await page.getByRole('checkbox', { name: 'Sel' }).count(), 0)
   await coche('Lait').check()
   const resultats = async () => (await page.locator('.cartes li').allInnerTexts()).map(net)
-  assert.deepEqual(await resultats(), ['Essai Lactée Il vous manque : Jaunes d\'œufs Facultatif, non coché : Framboises 4 h 25 · Moyenne'])
+  assert.deepEqual(await resultats(), ['Essai Lactée Il vous manque : Jaunes d\'œufs Facultatif : Framboises 4 h 25 · Moyenne'])
   await page.getByLabel('Saisir un ingrédient').fill('oeufs')
   await bouton('Ajouter').click()
   assert.ok(await coche('Œufs entiers').isChecked())
   assert.deepEqual(await resultats(), [
-    'Essai Lactée Vous avez tout Œufs entiers à séparer Facultatif, non coché : Framboises 4 h 25 · Moyenne',
+    'Essai Lactée Vous avez tout Œufs entiers à séparer Facultatif : Framboises 4 h 25 · Moyenne',
     'Essai Alpha Il vous manque : Beurre, Levure chimique 1 h à 1 h 05 · Facile',
     'Essai Tarte Il vous manque : Poudre d\'amandes, Sucre, Pommes Œufs entiers à séparer 1 h 10 · Facile'])
   assert.deepEqual(await page.locator('.contenu h2').allTextContents(), ['Faisable tout de suite', 'Il manque 2 ingrédients', 'Il manque 3 ingrédients'])

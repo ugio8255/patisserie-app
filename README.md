@@ -10,6 +10,8 @@ Application de pâtisserie, pensée pour le téléphone, installable et utilisab
 
 Les recettes arrivent par lots sourcés. Une valeur absente de la source ne s'invente pas : le champ reste vide s'il est facultatif, sinon la recette attend.
 
+**Ne jamais remplacer une source donnée par la mission sans le signaler dans le rapport final.** Un lien mort est gardé et signalé.
+
 ### Commandes
 
 | Commande | Effet |
@@ -46,7 +48,7 @@ Chaque recette a aussi ses valeurs attendues dans `tests/attendus.js`, recopiée
 | `portions` | portions de référence |
 | `rendement` | si la référence n'est pas en portions simples : `{ nom, pluriel, pas, max, texte }` (g de crème, fonds de tarte) |
 | `inclut` | `{ recette, etapes }` : reprend les ingrédients et les premières étapes d'une autre recette, pour sa quantité de référence |
-| `temps` | absent : somme des durées des étapes, annoncée comme telle. Sinon `{ preparation, cuisson, repos, total }` en minutes ou `[min, max]`, seulement si la source les donne |
+| `temps` | `{ preparation, cuisson, repos }` en minutes ou `[min, max]`, gestes sans minuteur compris, jamais plus courts que les durées des étapes ; `plus` : `['refroidissement']`, ce que la recette ne chiffre pas ; `total` si la source en donne un autre que la somme |
 | `difficulte` | `facile`, `moyenne`, `difficile` |
 | `ustensiles` | liste de textes |
 | `moule` | `{ nom, forme, dimensions de la forme, hauteur, volume, fondAmovible, methode, unParPortion }` ; par surface, la hauteur peut manquer ; `unParPortion` : un moule par unité ; `methode` : `surface` (fonds de tarte, biscuits étalés) ou `volume` (pâtes versées, entremets) |
@@ -62,7 +64,7 @@ Chaque recette a aussi ses valeurs attendues dans `tests/attendus.js`, recopiée
 
 ### Ingrédient
 
-`id`, `produit` (clé de `produits.js`), `quantite` (nombre, `[min, max]` ou `null`), `unite`, `mesure` (obligatoire si `quantite` vaut `null` : « un peu »), `groupe` (la préparation : pâte, crème…), `preparation`, `facultatif`, `ou` (`{ nom, quantite, unite }` : autre choix, « ou 1 c. à café d'extrait »). Nom, rayon, allergènes et règle viennent du produit ; les écrire dans l'ingrédient les précise.
+`id`, `produit` (clé de `produits.js`), `quantite` (nombre, `[min, max]` ou `null`), `unite`, `mesure` (obligatoire si `quantite` vaut `null` : « un peu »), `groupe` (la préparation : pâte, crème…), `preparation`, `facultatif` (jamais compté comme manquant dans les restes), `pourMoule: true` (beurre et farine du moule, signalés à part dans les restes), `ou` (`{ nom, quantite, unite }` : autre choix, « ou 1 c. à café d'extrait »). Nom, rayon, allergènes et règle viennent du produit ; les écrire dans l'ingrédient les précise.
 
 `regle` : un nom, ou `{ type, part, note }`. Sans `type`, celui du produit est gardé.
 

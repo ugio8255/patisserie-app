@@ -6,15 +6,17 @@ import { mots } from './texte.js'
 
 export const MANQUANTS_MAX = 3
 
-/** Produits nécessaires d'une recette, avec leur masse totale quand elle est connue. */
+/** Produits d'une recette : nécessaires (avec leur masse si elle est connue), facultatifs, ou pour graisser le moule. */
 function besoins(r) {
   const p = new Map()
   for (const i of r.ingredients) {
-    const b = p.get(i.produit) ?? { id: i.produit, facultatif: true, masse: 0 }
-    b.facultatif &&= !!i.facultatif
+    const b = p.get(i.produit) ?? { id: i.produit, necessaire: false, facultatif: false, moule: false, masse: 0 }
+    p.set(i.produit, b)
+    if (i.facultatif) { b.facultatif = true; continue } // ni manquant, ni compté dans la quantité nécessaire
+    if (i.pourMoule) { b.moule = true; continue }
+    b.necessaire = true
     const u = UNITES[i.unite]
     if (u?.famille === 'masse') b.masse += [i.quantite].flat().at(-1) * u.facteur
-    p.set(i.produit, b)
   }
   return [...p.values()]
 }
@@ -57,13 +59,15 @@ export function chercherRestes(menu, { coches = [], libres = [] }) {
   const present = (id) => dispo.has(id) || aSeparer(id)
   return menu.map((r) => {
     const tous = besoins(r)
-    const necessaires = tous.filter((b) => !b.facultatif)
+    const necessaires = tous.filter((b) => b.necessaire)
     const noms = (l) => l.map((b) => PRODUITS[b.id].nom)
+    const signales = (role) => noms(tous.filter((b) => b[role] && !b.necessaire && !present(b.id) && !auPlacard(b)))
     return {
       r,
       utilises: tous.filter((b) => present(b.id)).length,
       manquants: noms(necessaires.filter((b) => !present(b.id) && !auPlacard(b))),
-      facultatifs: noms(tous.filter((b) => b.facultatif && !present(b.id) && !auPlacard(b))),
+      facultatifs: signales('facultatif'),
+      moule: signales('moule'),
       aSeparer: necessaires.some((b) => aSeparer(b.id)),
     }
   })

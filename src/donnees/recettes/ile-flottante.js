@@ -3,6 +3,7 @@ import { gousse, sel } from './commun.js'
 export default {
   id: 'ile-flottante', nom: 'Île flottante', statut: 'validee',
   categories: ['cremes-mousses'], etiquettes: ['œufs à la neige', 'crème anglaise', 'dessert'], difficulte: 'moyenne',
+  temps: { preparation: 20, cuisson: 10, repos: 120 },
   portions: 4, rendement: { nom: 'personne', pluriel: 'personnes', pas: 1, max: 50, texte: '4 personnes' },
   ustensiles: ['2 casseroles', 'Saladier', 'Batteur électrique', 'Cuillère en bois', 'Écumoire', 'Linge propre', 'Thermomètre, si vous en avez un'],
   ingredients: [
@@ -27,8 +28,12 @@ export default {
     },
     {
       titre: 'Cuire la crème anglaise', phase: 'cuisson', ingredients: [], temperature: { valeur: [82, 84], lieu: 'Crème, environ' },
-      texte: 'Remettre en casserole à feu doux et remuer sans arrêt, sans laisser bouillir. Débarrasser et refroidir.',
+      texte: 'Remettre en casserole à feu doux et remuer sans arrêt, sans laisser bouillir. La verser aussitôt dans un récipient froid.',
       signe: 'la crème nappe la cuillère.',
+    },
+    {
+      titre: 'Refroidir la crème anglaise', phase: 'repos', ingredients: [], durees: [{ minutes: 120 }],
+      texte: 'Mettre la crème au réfrigérateur. Elle doit être bien froide au moment de dresser.',
     },
     {
       titre: 'Monter les blancs', phase: 'preparation', ingredients: ['blancs', 'sel', 'sucre-blancs'],

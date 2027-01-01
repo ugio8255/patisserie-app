@@ -3,6 +3,7 @@ import { sel } from './commun.js'
 export default {
   id: 'pate-sablee', nom: 'Pâte sablée', statut: 'validee',
   categories: ['pates-base'], etiquettes: ['base', 'tarte', 'sablés'], difficulte: 'facile',
+  temps: { preparation: 15, cuisson: [20, 25], repos: 60 },
   portions: 1, rendement: { nom: 'fond de 24 cm', pluriel: 'fonds de 24 cm', pas: 1, max: 10, texte: '1 fond de tarte de 24 cm, ou environ 30 sablés' },
   ustensiles: ['Saladier', 'Film alimentaire', 'Rouleau', 'Moule à tarte de 24 cm', 'Fourchette'],
   moule: { nom: 'Moule à tarte', forme: 'rond', diametre: 24, methode: 'surface', unParPortion: true },

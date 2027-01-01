@@ -3,6 +3,7 @@ import { sel } from './commun.js'
 export default {
   id: 'genoise', nom: 'Génoise nature', statut: 'validee',
   categories: ['pates-base'], etiquettes: ['base', 'biscuit', 'entremets'], difficulte: 'moyenne',
+  temps: { preparation: 30, cuisson: [25, 30], repos: 60 },
   portions: 8, rendement: { nom: 'part', pluriel: 'parts', pas: 1, max: 50, texte: '6 à 8 parts' },
   ustensiles: ['Moule rond de 24 cm', 'Saladier', 'Casserole pour le bain-marie', 'Batteur électrique', 'Tamis', 'Maryse'],
   moule: { nom: 'Moule rond', forme: 'rond', diametre: 24, methode: 'surface' },
@@ -12,8 +13,8 @@ export default {
     { id: 'farine', produit: 'farine', nom: 'Farine T45 ou T55', groupe: 'Génoise', quantite: 120, unite: 'g', preparation: 'tamisée' },
     { ...sel, groupe: 'Génoise' },
     { id: 'beurre', produit: 'beurre', nom: 'Beurre', groupe: 'Génoise', quantite: 50, unite: 'g', facultatif: true, preparation: 'fondu et tiède, pour une mie plus moelleuse' },
-    { id: 'beurre-moule', produit: 'beurre', nom: 'Beurre', groupe: 'Moule', quantite: null, mesure: 'un peu', preparation: 'pour le moule' },
-    { id: 'farine-moule', produit: 'farine', nom: 'Farine', groupe: 'Moule', quantite: null, mesure: 'un peu', preparation: 'pour le moule' },
+    { id: 'beurre-moule', pourMoule: true, produit: 'beurre', nom: 'Beurre', groupe: 'Moule', quantite: null, mesure: 'un peu', preparation: 'pour le moule' },
+    { id: 'farine-moule', pourMoule: true, produit: 'farine', nom: 'Farine', groupe: 'Moule', quantite: null, mesure: 'un peu', preparation: 'pour le moule' },
   ],
   etapes: [
     {
@@ -38,6 +39,10 @@ export default {
       durees: [{ nom: 'Cuisson', minutes: [25, 30] }, { nom: 'Sans ouvrir le four, dès le début', minutes: 20, inclus: true }],
       texte: 'Verser la pâte dans le moule et enfourner aussitôt. Garder la porte fermée au début de la cuisson.',
       signe: 'la génoise est dorée, élastique au toucher, et se décolle légèrement des bords.',
+    },
+    {
+      titre: 'Refroidir', phase: 'repos', ingredients: [], durees: [{ minutes: 60 }],
+      texte: 'Démouler la génoise et la laisser refroidir complètement avant de la couper.',
     },
   ],
   vigilance: ['Toujours tamiser la farine.', 'Travailler avec douceur : la mousse écrasée ne remonte pas.', 'La génoise classique se fait sans levure chimique.'],

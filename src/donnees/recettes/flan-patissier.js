@@ -3,6 +3,7 @@ import { sel } from './commun.js'
 export default {
   id: 'flan-patissier', nom: 'Flan pâtissier à la vanille', statut: 'validee',
   categories: ['gateaux'], etiquettes: ['flan parisien', 'flan boulanger'], difficulte: 'moyenne',
+  temps: { preparation: 45, cuisson: [50, 55], repos: [75, 90], plus: ['refroidissement'] }, // pâte sablée comprise
   portions: 8,
   ustensiles: ['Cercle ou moule de 22 à 24 cm, hauteur 4,5 à 5 cm', 'Rouleau', 'Casserole', 'Saladier', 'Fouet'],
   moule: { nom: 'Cercle ou moule de 22 à 24 cm', forme: 'rond', diametre: 24, hauteur: 5, methode: 'volume' },

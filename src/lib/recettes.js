@@ -13,19 +13,9 @@ const connu = (l, id) => l.some((x) => x.id === id)
 const liste = (x) => (Array.isArray(x) ? x : [])
 const allergenesConnus = (a) => Array.isArray(a) && a.every((id) => connu(ALLERGENES, id))
 
-/**
- * Temps déduits des étapes : somme des durées annoncées, par phase. Une durée « incluse » est un repère
- * dans une autre durée. attentes : attentes sans nombre dans la source (« une nuit au réfrigérateur »).
- */
-export function tempsEtapes(etapes) {
-  const somme = (phase, i) => etapes.filter((s) => s.phase === phase).flatMap((s) => liste(s.durees)).filter((d) => !d.inclus)
-    .reduce((t, d) => t + [d.minutes].flat().at(i), 0)
-  const temps = Object.fromEntries(['preparation', 'cuisson', 'repos'].map((p) => {
-    const [a, b] = [somme(p, 0), somme(p, -1)]
-    return [p, a === b ? a : [a, b]]
-  }))
-  return { ...temps, calcule: true, attentes: etapes.map((s) => s.attente).filter(Boolean) }
-}
+/** Durées annoncées d'une phase, bas et haut de fourchette. Une durée « incluse » est un repère dans une autre. */
+const sommeEtapes = (etapes, phase) => [0, -1].map((i) => etapes.filter((s) => s.phase === phase).flatMap((s) => liste(s.durees))
+  .filter((d) => !d.inclus).reduce((t, d) => t + [d.minutes].flat().at(i), 0))
 
 /** Ajoute en tête les ingrédients et les premières étapes d'une autre recette : « inclut: { recette, etapes } ». */
 function inclure(r, recettes) {
@@ -45,7 +35,7 @@ function inclure(r, recettes) {
 
 const garnir = (r) => ({
   ...r,
-  temps: r.temps ?? tempsEtapes(liste(r.etapes)),
+  temps: r.temps && { ...r.temps, attentes: liste(r.etapes).map((s) => s.attente).filter(Boolean) },
   ingredients: liste(r.ingredients).map((i) => {
     const { nom, rayon, allergenes = [], allergenesPossibles = [], regle, sansLactose } = PRODUITS[i.produit] ?? {}
     const complet = { nom, rayon, allergenes, allergenesPossibles, regle, sansLactose, ...i }
@@ -72,6 +62,11 @@ export function defauts(brute, categories = CATEGORIES, recettes = []) {
   exiger(!r.inclut || recettes.some((x) => x.id === r.inclut.recette && x.statut === 'validee'), 'recette incluse introuvable')
   exiger(!r.rendement || (texte(r.rendement.nom) && texte(r.rendement.texte) && positif(r.rendement.pas) && positif(r.rendement.max)), 'rendement incomplet')
   exiger(r.temps?.total == null || plage(r.temps.total), 'temps total invalide')
+  for (const [k, nom] of [['preparation', 'préparation'], ['cuisson', 'cuisson'], ['repos', 'repos']]) {
+    const annonce = [r.temps?.[k] ?? 0].flat(), etapes = sommeEtapes(liste(r.etapes), k)
+    exiger([0, -1].every((i, n) => annonce.at(i) >= etapes[n]), `temps de ${nom} plus court que les durées des étapes`)
+  }
+  exiger(r.temps?.plus == null || (liste(r.temps.plus).length > 0 && r.temps.plus.every(texte)), 'temps en plus invalide')
   exiger(connu(DIFFICULTES, r.difficulte), 'difficulté inconnue')
   exiger(liste(r.sources).length > 0 && r.sources.every(sourceValable), 'source liée absente ou incomplète')
 
@@ -150,7 +145,7 @@ export function regimes(r) {
 /** Total [min, max] ; les filtres retiennent le maximum. */
 export const plageTotale = ({ temps }) => (temps.total != null ? [temps.total, temps.total].flat().slice(0, 2)
   : [0, 1].map((i) => [temps.preparation, temps.cuisson, temps.repos].reduce((t, d) => t + (Array.isArray(d) ? d[i] : d), 0)))
-/** Une attente sans nombre rend la durée inconnue : la recette sort de tout filtre de temps. */
+/** Une attente d'étape sans nombre (« une nuit ») rend la durée inconnue : la recette sort de tout filtre de temps. */
 export const tempsTotal = (r) => (r.temps.attentes?.length ? Infinity : plageTotale(r)[1])
 
 /** Quantité de référence : des portions, ou « rendement » (g de crème, fonds de tarte). */

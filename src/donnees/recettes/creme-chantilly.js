@@ -1,6 +1,7 @@
 export default {
   id: 'creme-chantilly', nom: 'Crème chantilly', statut: 'validee',
   categories: ['cremes-mousses'], etiquettes: ['base', 'garniture'], difficulte: 'facile',
+  temps: { preparation: 10, cuisson: 0, repos: 15 },
   portions: 500, rendement: { nom: 'g de chantilly', pluriel: 'g de chantilly', pas: 50, max: 3000, texte: 'environ 500 g de chantilly' },
   ustensiles: ['Bol', 'Fouet ou batteur électrique'],
   ingredients: [

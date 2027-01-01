@@ -93,12 +93,12 @@ export default function Fiche({ r, etat, maj }) {
           <Etoile r={r} etat={etat} maj={maj} />
         </div>
         <Definitions paires={[
-          ...[['Préparation', 'preparation'], ['Cuisson', 'cuisson'], ['Repos', 'repos']].map(([nom, k]) => [nom, !(r.temps.calcule && !r.temps[k]) && fmtPlage(r.temps[k])]),
-          ['Attente', r.temps.attentes?.join(', ')], ['Total', ecrireTotal(r)], ['Difficulté', nomDe(DIFFICULTES, r.difficulte)],
+          ...[['Préparation', 'preparation'], ['Cuisson', 'cuisson'], ['Repos', 'repos']].map(([nom, k]) => [nom, r.temps[k] !== 0 && fmtPlage(r.temps[k])]),
+          ['En plus', [...r.temps.plus ?? [], ...r.temps.attentes].join(', ')], ['Total', ecrireTotal(r)], ['Difficulté', nomDe(DIFFICULTES, r.difficulte)],
           ['Régime', REGIMES.filter((x) => sans[x.id]).map((x) => x.nom).join(', ')], ['Étiquettes', r.etiquettes?.join(', ')],
           ['Moule de référence', r.moule && decrireMoule(r.moule)],
         ]} />
-        {r.temps.calcule && <p className="aide">Somme des durées annoncées dans les étapes. Les gestes et les refroidissements sans durée donnée par la recette s'ajoutent.</p>}
+        <p className="aide">Préparation et cuisson comptent aussi les gestes sans minuteur : ce sont des estimations.</p>
         {f !== 1 && <p className="aide">Temps de la recette de référence : ils ne suivent pas les quantités.</p>}
         <a className="bouton large" href={`#/patisserie/${r.id}`}>Mode pâtisserie</a>
       </section>
