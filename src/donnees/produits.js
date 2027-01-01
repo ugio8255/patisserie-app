@@ -50,6 +50,10 @@ export const PRODUITS = {
   cafe: { nom: 'Café', rayon: 'epicerie', achat: 'Café, pour le préparer fort' },
   'cafe-soluble': { nom: 'Café soluble', rayon: 'epicerie', regle: 'arome' },
   'ble-cuit': { nom: 'Blé cuit en bocal', rayon: 'epicerie', achat: 'Blé cuit en bocal (grano cotto)', allergenes: ['gluten'], synonymes: ['blé cuit', 'grano cotto'] },
+  'biscuits-cuillere': { nom: 'Biscuits à la cuillère', rayon: 'epicerie', allergenes: ['gluten', 'oeufs'], allergenesPossibles: ['lait'], synonymes: ['boudoirs'] },
+  'poires-sirop': { nom: 'Poires au sirop', rayon: 'epicerie', achat: 'Poires au sirop (grande boîte de 820 à 850 g)' },
+  'sirop-poires': { nom: 'Sirop des poires', rayon: 'epicerie', placard: {}, achat: false }, // vient de la boîte de poires
+  'sirop-fraise': { nom: 'Sirop de fraise ou coulis', rayon: 'epicerie', synonymes: ['sirop de fraise', 'coulis de fraises'] },
   miel: { nom: 'Miel', rayon: 'epicerie' },
   fecule: { nom: 'Maïzena (fécule de maïs)', rayon: 'epicerie', synonymes: ['maïzena', 'fécule de maïs'] },
   cannelle: { nom: 'Cannelle', rayon: 'epicerie', regle: 'arome' },
@@ -84,11 +88,13 @@ export const PRODUITS = {
   fraises: { ...FRUIT, nom: 'Fraises' },
   framboises: { ...FRUIT, nom: 'Framboises' },
   'fruits-rouges': { ...FRUIT, nom: 'Fruits rouges', achat: 'Fruits rouges, frais ou surgelés', synonymes: ['coulis de fruits rouges'] },
+  menthe: { ...FRUIT, nom: 'Menthe fraîche', synonymes: ['menthe'] },
   cerises: { ...FRUIT, nom: 'Cerises' },
   abricots: { ...FRUIT, nom: 'Abricots' },
 
   rhum: { nom: 'Rhum', rayon: 'boissons', regle: 'arome' },
   kirsch: { nom: 'Kirsch', rayon: 'boissons', regle: 'arome' },
   marsala: { nom: 'Marsala', rayon: 'boissons', allergenes: ['sulfites'] },
+  'glace-vanille': { nom: 'Glace à la vanille', rayon: 'surgeles', allergenes: ['lait'], allergenesPossibles: ['oeufs', 'soja', 'fruits-a-coque'] },
   feve: { nom: 'Fève', rayon: 'divers' },
 }

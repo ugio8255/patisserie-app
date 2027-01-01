@@ -36,6 +36,12 @@ import pastiera from './pastiera.js'
 import sablesBretons from './sables-bretons.js'
 import fraisier from './fraisier.js'
 import bavaroisFruitsRouges from './bavarois-fruits-rouges.js'
+import tiramisuFraises from './tiramisu-fraises.js'
+import charlottePoires from './charlotte-poires.js'
+import profiteroles from './profiteroles.js'
+import brownieNoix from './brownie-noix.js'
+import tuilesAmandes from './tuiles-amandes.js'
+import merveilles from './merveilles.js'
 
 export const RECETTES = [
   cremePatissiere,
@@ -74,4 +80,10 @@ export const RECETTES = [
   sablesBretons,
   fraisier,
   bavaroisFruitsRouges,
+  tiramisuFraises,
+  charlottePoires,
+  profiteroles,
+  brownieNoix,
+  tuilesAmandes,
+  merveilles,
 ]

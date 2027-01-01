@@ -28,7 +28,7 @@ test('produits : rayon, allergènes et règle connus', () => {
     for (const a of [...p.allergenes ?? [], ...p.allergenesPossibles ?? []]) assert.ok(ALLERGENES.some((x) => x.id === a), id)
     assert.ok(!p.regle || REGLES.includes(p.regle), id)
   }
-  assert.deepEqual(Object.keys(PRODUITS).filter((id) => PRODUITS[id].placard), ['eau', 'sel', 'sucre', 'farine'])
+  assert.deepEqual(Object.keys(PRODUITS).filter((id) => PRODUITS[id].placard), ['eau', 'sel', 'sucre', 'farine', 'sirop-poires']) // le dernier vient de la boîte de poires, qui reste un manquant
 })
 
 test('menu : ni recette sans source, ni recette à valider', () => {

@@ -434,6 +434,71 @@ export const ATTENDUS = [
     textes: [/soit 8 g/, /un cercle de 20 cm, 8 parts/, /compter environ 2 h de moins/, /48 h au plus/, /Voir la recette : Génoise nature/],
     sources: ['https://vanille-noisette.blogspot.com/2020/03/bavarois-aux-fruits-rouges.html', 'https://www.lesfoodies.com/mimi1983/recette/bavarois-aux-fruits-rouges-4'],
   },
+  {
+    id: 'tiramisu-fraises', nom: 'Tiramisu aux fraises', categorie: 'Pâtisserie italienne', tailles: [6, 3, 12], temps: '5 h 05 à 5 h 15',
+    quantites: {
+      Fraises: ['500 g', '250 g', '1 kg'], Sucre: ['30 g', '15 g', '60 g'], 'Jus de citron': ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'], 'Crème liquide entière': ['300 ml', '150 ml', '600 ml'], 'Sucre glace': ['80 g', '40 g', '160 g'], 'Gousse de vanille': ['1 gousse', '½ gousse', '2 gousses'],
+      Mascarpone: ['500 g', '250 g', '1 kg'], 'Biscuits à la cuillère ou boudoirs': ['200 g', '100 g', '400 g'], 'Sirop de fraise ou coulis': ['3 c. à soupe', '1 ½ c. à soupe', '6 c. à soupe'], 'Menthe fraîche': ['quelques feuilles', 'quelques feuilles', 'quelques feuilles'],
+    },
+    etapes: [[], ['15:00'], ['10:00'], [], [], [], ['4:00:00'], []], facultatifs: ['Sucre', 'Jus de citron', 'Gousse de vanille', 'Sirop de fraise ou coulis', 'Menthe fraîche'], ou: /ou extrait de vanille, 1 c\. à café/,
+    courses: ['Citrons facultatif 1', 'Fraises 500 g', 'Menthe fraîche facultatif quelques feuilles', 'Crème liquide entière 300 ml', 'Mascarpone 500 g', 'Biscuits à la cuillère 200 g', 'Sirop de fraise ou coulis facultatif 3 c. à soupe', 'Sucre facultatif 30 g', 'Sucre glace 80 g', 'Vanille (gousse ou extrait) facultatif 1 gousse'],
+    textes: [/aucun œuf cru/, /une à deux secondes par face/, /toute une nuit/, /48 h au plus/, /ne se congèle pas/],
+    sources: ['https://www.delicieux.fr/wprm_print/tiramisu-aux-fraises-sans-oeufs', 'https://www.toprecettes.org/tiramisu-aux-fraises-sans-oeufs-dessert-italien/'],
+  },
+  {
+    id: 'charlotte-poires', nom: 'Charlotte aux poires', categorie: 'Gâteaux', tailles: [8, 4, 16], temps: '5 h 10',
+    quantites: {
+      'Grande boîte de poires au sirop': ['1', '½', '2'], 'Sirop des poires': ['250 ml', '125 ml', '500 ml'], 'Jus de citron': ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'], Mascarpone: ['250 g', '125 g', '500 g'], 'Sucre glace': ['60 g', '30 g', '120 g'], 'Gousse de vanille': ['1 gousse', '½ gousse', '2 gousses'],
+      'Crème liquide entière': ['300 ml', '150 ml', '600 ml'], 'Biscuits à la cuillère': ['28 à 32', '14 à 16', '56 à 64'],
+    },
+    etapes: [['15:00'], [], ['10:00'], [], [], [], [], ['4:00:00'], []], facultatifs: ['Jus de citron', 'Gousse de vanille'], ou: /ou extrait de vanille, 1 c\. à café/,
+    courses: ['Citrons facultatif 1', 'Crème liquide entière 300 ml', 'Mascarpone 250 g', 'Biscuits à la cuillère 32', 'Poires au sirop (grande boîte de 820 à 850 g) 1', 'Sucre glace 60 g', 'Vanille (gousse ou extrait) facultatif 1 gousse'],
+    textes: [/environ 460 g de fruits égouttés/, /Verser 250 ml du sirop/, /une seconde par face/, /pointe souple/, /toute une nuit/, /24 à 48 h/],
+    sources: ['https://atableamiens.fr/charlotte-aux-poires.html', 'https://bistrot-jean-baptiste.fr/comptoir-dresse/charlotte-aux-poires-un-dessert-frais-a-preparer-la-veille.md'],
+  },
+  {
+    id: 'profiteroles', nom: 'Profiteroles au chocolat', categorie: 'Choux et éclairs', tailles: [6, 3, 12], temps: '1 h 50 à 1 h 55',
+    quantites: {
+      Eau: ['250 ml', '125 ml', '500 ml'], 'Beurre doux': ['100 g', '50 g', '200 g'], 'Farine T55': ['150 g', '75 g', '300 g'], 'Œufs entiers': ['4 à 5', '2 à 3', '8 à 10'], 'Sel fin': ['5 g', '2,5 g', '8,7 g'], Sucre: ['10 g', '5 g', '20 g'],
+      'Glace à la vanille': ['750 ml', '375 ml', '1,5 l'], 'Chocolat noir': ['200 g', '100 g', '400 g'], 'Crème liquide entière': ['200 ml', '100 ml', '400 ml'], Beurre: ['30 g', '15 g', '60 g'],
+    },
+    etapes: [[], [], ['01:00'], [], [], ['25:00', '20:00'], ['30:00'], [], [], []], facultatifs: ['Sucre'],
+    courses: ['Beurre doux 130 g', 'Crème liquide entière 200 ml', 'Œufs 5', 'Farine de blé T45 ou T55 150 g', 'Sel 5 g', 'Sucre facultatif 10 g', 'Chocolat noir 200 g', 'Glace à la vanille 750 ml'],
+    textes: [/environ 18 choux, 6 parts/, /choux d'environ 4 cm/, /en trois fois/, /3 choux par assiette/, /2 jours en boîte hermétique\. Les repasser 5 min au four à 160 °C/, /Sauce seule : 3 à 5 jours/, /Voir la recette : Pâte à choux/],
+    sources: ['https://www.lesdelicesdefrance.fr/articles/profiteroles-chocolat-maison/', 'https://www.savoureux.fr/recette/profiteroles-chocolat-maison'],
+  },
+  {
+    id: 'brownie-noix', nom: 'Brownie aux noix', categorie: 'Chocolat', tailles: [9, 3, 18], temps: '45 min à 50 min + refroidissement',
+    quantites: {
+      'Chocolat noir pâtissier': ['200 g', '67 g', '400 g'], Beurre: ['150 g', '50 g', '300 g'], 'Œufs entiers': ['3', '1', '6'], Sucre: ['150 g', '50 g', '300 g'], 'Extrait de vanille': ['1 c. à café', '¼ c. à café', '1 ¾ c. à café'], Farine: ['80 g', '27 g', '160 g'],
+      'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Cerneaux de noix': ['80 à 100 g', '27 à 33 g', '160 à 200 g'],
+    },
+    etapes: [[], [], [], [], [], ['20:00'], []], facultatifs: ['Extrait de vanille'],
+    courses: ['Beurre doux 150 g', 'Œufs 3', 'Farine de blé T45 ou T55 80 g', 'Sel 1 pincée', 'Sucre 150 g', 'Chocolat noir 200 g', 'Vanille (gousse ou extrait) facultatif 1 c. à café', 'Noix 100 g'],
+    textes: [/Four : 180 °C/, /une partie peut être de la cassonade/, /55 à 70 % de cacao, pas plus/, /9 à 12 parts/, /3 à 4 jours en boîte hermétique/],
+    sources: ['https://cequonmangecesoir.fr/recettes/brownie/', 'https://dubocalalassiette.fr/blog/brownie-tout-chocolat/'],
+  },
+  {
+    id: 'tuiles-amandes', nom: 'Tuiles aux amandes', categorie: 'Biscuits et petits fours', tailles: [20, 10, 40], temps: '1 h 13 à 1 h 19',
+    quantites: {
+      'Blancs d\'œufs': ['2', '1', '4'], 'Sucre glace': ['100 g', '50 g', '200 g'], Farine: ['40 g', '20 g', '80 g'], Beurre: ['50 g', '25 g', '100 g'], 'Amandes effilées': ['100 g', '50 g', '200 g'], Vanille: ['selon le goût', 'selon le goût', 'selon le goût'], 'Zeste d\'orange': ['selon le goût', 'selon le goût', 'selon le goût'],
+    },
+    etapes: [[], [], ['30:00'], [], ['06:00'], []], facultatifs: ['Vanille', 'Zeste d\'orange'],
+    courses: ['Oranges facultatif selon le goût', 'Beurre doux 50 g', 'Œufs pour 2 blancs 2', 'Farine de blé T45 ou T55 40 g', 'Sucre glace 100 g', 'Vanille (gousse ou extrait) facultatif selon le goût', 'Amandes effilées 100 g'],
+    textes: [/Four : 180 °C/, /sans les monter/, /trois fournées/, /rouleau à pâtisserie ou une bouteille/, /à l'abri de l'humidité/],
+    sources: ['https://www.atelierdeschefs.fr/recettes/5847/tuiles-aux-amandes/', 'https://www.paperblog.fr/3865494/tuiles-aux-amandes-un-grand-classique-indemodable/'],
+  },
+  {
+    id: 'merveilles', nom: 'Merveilles', categorie: 'Pâtisserie française', tailles: [30, 15, 60], temps: '2 h',
+    quantites: {
+      Farine: ['500 g', '250 g', '1 kg'], Sucre: ['100 g', '50 g', '200 g'], 'Levure chimique': ['1 c. à café', '½ c. à café', '2 c. à café'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], Beurre: ['100 g', '50 g', '200 g'], 'Œufs entiers': ['3', '2', '6'], Lait: ['60 ml', '30 ml', '120 ml'],
+      Citron: ['1', '½', '2'], 'Eau de fleur d\'oranger': ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'], 'Farine (plan)': ['un peu', 'un peu', 'un peu'], 'Huile de friture': ['pour le bain', 'pour le bain', 'pour le bain'], 'Sucre glace': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], [], ['1:00:00'], [], ['01:00'], []], facultatifs: ['Eau de fleur d\'oranger'], ou: /ou orange, 1[^]*ou rhum, 1 c\. à soupe/,
+    courses: ['Citrons 1', 'Beurre doux 100 g', 'Lait entier 60 ml', 'Œufs 3', 'Farine de blé T45 ou T55 500 g + un peu', 'Huile de friture pour le bain', 'Sel 1 pincée', 'Sucre 100 g', 'Sucre glace un peu', 'Eau de fleur d\'oranger facultatif 1 c. à soupe', 'Levure chimique 1 c. à café'],
+    textes: [/Huile : 170 à 180 °C/, /2 ou 3 mm/, /petites fournées/, /Poudrer de sucre glace au moment de servir/],
+    sources: ['https://cavelaregnere.com/blogs/recettes-de-cuisine/merveilles-beignets-du-sud-ouest-recette', 'https://www.idees-de-genie.fr/cuisine/merveille-gateau-recette-traditionnelle-beignets-sud-ouest/'],
+  },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
 export const LAIT_ET_OEUFS = [
@@ -453,21 +518,25 @@ export const LAIT_ET_OEUFS = [
   ['Crostata à la confiture', ['Beurre', 'Citrons', 'Confiture d\'abricots']],
   ['Bûche de Noël au chocolat', ['Beurre', 'Sucre glace', 'Chocolat noir']],
   ['Flan pâtissier à la vanille', ['Beurre', 'Maïzena (fécule de maïs)', 'Vanille']],
+  ['Brownie aux noix', ['Chocolat noir', 'Beurre', 'Noix']],
   ['Financiers', ['Poudre d\'amandes', 'Sucre glace', 'Beurre']],
+  ['Tuiles aux amandes', ['Sucre glace', 'Beurre', 'Amandes effilées']],
   ['Tarte aux pommes', ['Beurre', 'Pommes', 'Citrons']],
   ['Mousse au citron', ['Citrons', 'Beurre', 'Gélatine']],
   ['Panna cotta à la vanille', ['Crème liquide entière', 'Gélatine', 'Vanille']],
-] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli, cookies, pastiera, fraisier et bavarois (sans compter sa génoise facultative) : quatre manquants ou plus, au-delà de la limite affichée
+] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli, cookies, pastiera, fraisier, profiteroles, merveilles et bavarois (sans compter sa génoise facultative) : quatre manquants ou plus, au-delà de la limite affichée
 /** Un seul produit coché : [identifiant, nom affiché, recettes]. */
 export const SEULS = [
-  ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']], ['Bûche de Noël au chocolat', ['Œufs entiers', 'Beurre', 'Sucre glace']]]],
+  ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']], ['Brownie aux noix', ['Beurre', 'Œufs entiers', 'Noix']], ['Bûche de Noël au chocolat', ['Œufs entiers', 'Beurre', 'Sucre glace']]]],
+  ['fraises', 'Fraises', []], // tiramisu : quatre manquants ; fraisier : six
+  ['noix', 'Noix', [['Brownie aux noix', ['Chocolat noir', 'Beurre', 'Œufs entiers']]]],
   ['cerises', 'Cerises', [['Clafoutis aux cerises', ['Œufs entiers', 'Lait', 'Beurre']]]],
   ['fruits-rouges', 'Fruits rouges', [['Bavarois aux fruits rouges', ['Gélatine', 'Crème liquide entière']]]],
   ['ricotta', 'Ricotta', []], // cannoli et pastiera demandent encore plus de trois ingrédients
   ['pepites-chocolat', 'Pépites de chocolat noir', []], // cookies : quatre manquants
   ['creme-liquide', 'Crème liquide entière', [['Crème chantilly', ['Sucre glace']], ['Bavarois aux fruits rouges', ['Fruits rouges', 'Gélatine']], ['Panna cotta à la vanille', ['Lait', 'Gélatine', 'Vanille']]]],
   ['pommes', 'Pommes', [['Crumble aux pommes', ['Beurre']], ['Tarte Tatin', ['Beurre', 'Œufs entiers']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Citrons']]]],
-  ['blancs', 'Blancs d\'œufs', [['Financiers', ['Poudre d\'amandes', 'Sucre glace', 'Beurre']], ['Île flottante', ['Lait', 'Jaunes d\'œufs', 'Vanille']]]],
+  ['blancs', 'Blancs d\'œufs', [['Financiers', ['Poudre d\'amandes', 'Sucre glace', 'Beurre']], ['Tuiles aux amandes', ['Sucre glace', 'Beurre', 'Amandes effilées']], ['Île flottante', ['Lait', 'Jaunes d\'œufs', 'Vanille']]]],
   ['confiture-abricot', 'Confiture d\'abricots', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Citrons']]]],
   ['citrons', 'Citrons', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Confiture d\'abricots']], ['Tarte Tatin', ['Beurre', 'Œufs entiers', 'Pommes']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Pommes']], ['Mousse au citron', ['Œufs entiers', 'Beurre', 'Gélatine']]]],
 ]
