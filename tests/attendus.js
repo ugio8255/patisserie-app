@@ -236,7 +236,7 @@ export const ATTENDUS = [
     },
     etapes: [['10:00'], ['01:00'], [], ['01:00'], [], [], ['20:00'], [], [], [], ['2:00:00'], []], facultatifs: ['Beurre doux', 'Chocolat noir'], ou: /ou extrait de vanille, 1 c\. à café/,
     courses: ['Citrons 1', 'Beurre doux facultatif 20 g', 'Lait entier 500 ml', 'Œufs pour 1 blanc et 4 jaunes 4', 'Pâte feuilletée pur beurre (disque de 230 g) 2', 'Maïzena (fécule de maïs) 40 g', 'Sel 1 pincée', 'Sucre 100 g', 'Sucre glace 150 g', 'Chocolat noir facultatif 30 g', 'Vanille (gousse ou extrait) 1 gousse'],
-    textes: [/environ 230 g chacun/, /Four : 200 °C/, /trois rectangles égaux/, /48 h au plus/, /Le jour même/],
+    textes: [/environ 230 g chacun/, /Four : 200 °C/, /trois rectangles égaux/, /Œuf cru : le blanc du glaçage ne cuit pas/, /48 h au plus/, /Le jour même/],
     sources: ['https://bonnesrecettesdumonde.com/mille-feuille-francais/', 'https://www.recettes.com/recettes/millefeuille-maison/'],
   },
   {
@@ -248,7 +248,7 @@ export const ATTENDUS = [
     },
     etapes: [[], ['08:00'], [], [], ['10:00'], [], [], [], [], ['2:00:00'], ['30:00']], facultatifs: ['Beurre', 'Jaune d\'œuf', 'Cacao en poudre non sucré', 'Sucre glace'],
     courses: ['Beurre doux 250 g', 'Œufs pour 1 jaune 5', 'Farine de blé T45 ou T55 120 g', 'Sel 1 pincée', 'Sucre 120 g', 'Sucre glace 150 g + un peu', 'Cacao en poudre non sucré facultatif un peu', 'Chocolat noir 150 g'],
-    textes: [/Four : 180 °C/, /torchon humide/, /les deux tiers de la crème/, /3 jours, couverte\. La sortir 30 min avant/, /Voir la recette : Génoise nature/],
+    textes: [/Four : 180 °C/, /torchon humide/, /les deux tiers de la crème/, /Œuf cru : si vous mettez le jaune facultatif/, /3 jours, couverte ; 24 h avec le jaune cru\. La sortir 30 min avant/, /Voir la recette : Génoise nature/],
     sources: ['https://momycuisine.com/buche-de-noel-facon-grand-mere/', 'https://www.gourmandises-belges.com/buche-de-noel-a-la-creme-au-beurre-et-au-chocolat-une-recette-festive-et-economique'],
   },
   {

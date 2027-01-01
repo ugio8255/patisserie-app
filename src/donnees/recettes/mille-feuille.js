@@ -44,6 +44,7 @@ export default {
     },
   ],
   vigilance: [
+    'Œuf cru : le blanc du glaçage ne cuit pas ; à éviter pour les jeunes enfants, les femmes enceintes, les personnes âgées ou immunodéprimées.',
     'Le feuilletage cuit entre deux plaques, sinon il gonfle.',
     'Monter le plus tard possible avant le service : le mille-feuille ramollit vite.',
     'La crème pâtissière se garde 48 h au plus au réfrigérateur.',
