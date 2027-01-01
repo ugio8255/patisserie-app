@@ -1,0 +1,25 @@
+{
+  "name": "patisserie-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:essai": "vite build --mode essai --outDir dist-essai",
+    "preview": "vite preview",
+    "icones": "node scripts/icones.js",
+    "test": "node --test tests/*.test.js",
+    "test:navigateur": "(npm run build & npm run build:essai & wait) && node --test tests/navigateur/*.test.js",
+    "test:site": "node --test tests/site/*.test.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

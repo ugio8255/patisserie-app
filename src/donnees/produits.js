@@ -1,0 +1,69 @@
+/**
+ * Produits utilisables par les recettes. Un produit = une case dans les restes, une ligne dans les courses.
+ * Ce n'est pas une liste affichée : les écrans ne montrent que les produits des recettes présentes.
+ *
+ *  nom, rayon, allergenes      repris par chaque ingrédient, sauf précision de la recette
+ *  allergenesPossibles         selon la marque
+ *  sansLactose                 contient du lait mais pas de lactose
+ *  regle                       règle de recalcul par défaut (src/lib/recalcul.js)
+ *  placard                     supposé présent ; { max } : au-delà, en grammes, il faut le cocher
+ *  achat: false                jamais dans les courses
+ *  oeuf                        'entier', 'blanc' ou 'jaune' : une seule ligne « Œufs » dans les courses
+ *  synonymes                   autres saisies acceptées dans les restes
+ */
+const LAIT = { rayon: 'cremerie', allergenes: ['lait'] }
+const OEUF = { rayon: 'cremerie', allergenes: ['oeufs'], regle: 'oeuf' }
+const CHOCOLAT = { rayon: 'chocolat', allergenesPossibles: ['soja', 'lait', 'fruits-a-coque'] }
+const COQUE = { rayon: 'fruits-secs', allergenes: ['fruits-a-coque'] }
+const FRUIT = { rayon: 'fruits' }
+export const PLACARD_MAX = 500 // « quantité ordinaire » de sucre ou de farine : choix de prudence de l'application
+
+export const PRODUITS = {
+  eau: { nom: 'Eau', rayon: 'divers', placard: {}, achat: false },
+  sel: { nom: 'Sel', rayon: 'epicerie', placard: {}, regle: 'sel' },
+  sucre: { nom: 'Sucre', rayon: 'epicerie', placard: { max: PLACARD_MAX }, synonymes: ['sucre en poudre', 'sucre semoule'] },
+  farine: { nom: 'Farine de blé', rayon: 'epicerie', allergenes: ['gluten'], placard: { max: PLACARD_MAX }, synonymes: ['farine'] },
+
+  lait: { ...LAIT, nom: 'Lait' },
+  'creme-liquide': { ...LAIT, nom: 'Crème liquide entière' },
+  'creme-epaisse': { ...LAIT, nom: 'Crème épaisse' },
+  beurre: { ...LAIT, nom: 'Beurre' },
+  yaourt: { ...LAIT, nom: 'Yaourt nature' },
+  'fromage-frais': { ...LAIT, nom: 'Fromage frais' },
+  mascarpone: { ...LAIT, nom: 'Mascarpone' },
+  ricotta: { ...LAIT, nom: 'Ricotta' },
+  oeufs: { ...OEUF, nom: 'Œufs entiers', oeuf: 'entier', synonymes: ['œufs'] },
+  blancs: { ...OEUF, nom: 'Blancs d\'œufs', oeuf: 'blanc', synonymes: ['blancs'] },
+  jaunes: { ...OEUF, nom: 'Jaunes d\'œufs', oeuf: 'jaune', synonymes: ['jaunes'] },
+
+  'chocolat-noir': { ...CHOCOLAT, nom: 'Chocolat noir' },
+  'chocolat-lait': { ...CHOCOLAT, nom: 'Chocolat au lait', allergenes: ['lait'], allergenesPossibles: ['soja', 'fruits-a-coque'] },
+  'chocolat-blanc': { ...CHOCOLAT, nom: 'Chocolat blanc', allergenes: ['lait'], allergenesPossibles: ['soja', 'fruits-a-coque'] },
+  cacao: { nom: 'Cacao en poudre non sucré', rayon: 'chocolat', synonymes: ['cacao'] },
+
+  'sucre-glace': { nom: 'Sucre glace', rayon: 'epicerie' },
+  cassonade: { nom: 'Cassonade', rayon: 'epicerie' },
+  miel: { nom: 'Miel', rayon: 'epicerie' },
+  fecule: { nom: 'Fécule de maïs', rayon: 'epicerie', synonymes: ['maïzena'] },
+  'huile-neutre': { nom: 'Huile neutre', rayon: 'epicerie' },
+  'levure-chimique': { nom: 'Levure chimique', rayon: 'aides', regle: 'levure', allergenesPossibles: ['gluten'] },
+  gelatine: { nom: 'Gélatine', rayon: 'aides', regle: 'gelatine' },
+  vanille: { nom: 'Vanille', rayon: 'aides', regle: 'arome' },
+  'fleur-oranger': { nom: 'Eau de fleur d\'oranger', rayon: 'aides', regle: 'arome', synonymes: ['fleur d\'oranger'] },
+  'amande-amere': { nom: 'Arôme d\'amande amère', rayon: 'aides', regle: 'arome' },
+
+  'poudre-amandes': { ...COQUE, nom: 'Poudre d\'amandes', synonymes: ['amandes en poudre'] },
+  amandes: { ...COQUE, nom: 'Amandes' },
+  noisettes: { ...COQUE, nom: 'Noisettes' },
+  noix: { ...COQUE, nom: 'Noix' },
+
+  pommes: { ...FRUIT, nom: 'Pommes' },
+  poires: { ...FRUIT, nom: 'Poires' },
+  citrons: { ...FRUIT, nom: 'Citrons' },
+  oranges: { ...FRUIT, nom: 'Oranges' },
+  bananes: { ...FRUIT, nom: 'Bananes' },
+  fraises: { ...FRUIT, nom: 'Fraises' },
+  framboises: { ...FRUIT, nom: 'Framboises' },
+  cerises: { ...FRUIT, nom: 'Cerises' },
+  abricots: { ...FRUIT, nom: 'Abricots' },
+}

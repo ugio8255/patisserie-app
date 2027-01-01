@@ -1,0 +1,73 @@
+// Restes du frigo : ce qui est faisable avec les ingrédients disponibles.
+import { PRODUITS } from '../donnees/produits.js'
+import { RAYONS, UNITES } from '../donnees/referentiels.js'
+import { tempsTotal } from './recettes.js'
+import { mots } from './texte.js'
+
+export const MANQUANTS_MAX = 2
+
+/** Produits nécessaires d'une recette, avec leur masse totale quand elle est connue. */
+function besoins(r) {
+  const p = new Map()
+  for (const i of r.ingredients) {
+    const b = p.get(i.produit) ?? { id: i.produit, facultatif: true, masse: 0 }
+    b.facultatif &&= !!i.facultatif
+    const u = UNITES[i.unite]
+    if (u?.famille === 'masse') b.masse += [i.quantite].flat().at(-1) * u.facteur
+    p.set(i.produit, b)
+  }
+  return [...p.values()]
+}
+/** Supposé présent : basique du placard, en quantité ordinaire. */
+const auPlacard = ({ id, masse }) => !!PRODUITS[id].placard && masse <= (PRODUITS[id].placard.max ?? Infinity)
+
+/** Ingrédients à proposer : ceux des recettes présentes, sauf les basiques, par rayon. */
+export function produitsProposes(menu) {
+  const ids = new Set(menu.flatMap((r) => besoins(r).filter((b) => !auPlacard(b)).map((b) => b.id)))
+  if (ids.has('blancs') || ids.has('jaunes')) ids.add('oeufs') // des œufs entiers se séparent
+  return RAYONS.map((rayon) => ({
+    ...rayon,
+    produits: [...ids].filter((id) => PRODUITS[id].rayon === rayon.id).map((id) => ({ id, nom: PRODUITS[id].nom }))
+      .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
+  })).filter((x) => x.produits.length)
+}
+
+/**
+ * Rapproche une saisie libre d'un ingrédient proposé : { id } si elle le nomme exactement,
+ * { choix } si elle est trop vague (« chocolat »), sinon { inconnu: true }.
+ */
+export function reconnaitre(saisie, menu) {
+  const cherches = mots(saisie)
+  if (!cherches.length) return { inconnu: true }
+  const proposes = produitsProposes(menu).flatMap((r) => r.produits)
+  const noms = (p) => [p.nom, ...(PRODUITS[p.id].synonymes ?? [])].map(mots)
+  const exact = proposes.find((p) => noms(p).some((n) => n.join(' ') === cherches.join(' ')))
+  if (exact) return { id: exact.id }
+  const choix = proposes.filter((p) => noms(p).some((n) => cherches.every((m) => n.includes(m))))
+  return choix.length ? { choix } : { inconnu: true }
+}
+
+/**
+ * Recettes faisables, puis à 1, puis à 2 ingrédients près. Seules celles qui utilisent
+ * au moins un ingrédient coché sont proposées. Les quantités ne sont pas vérifiées.
+ */
+export function chercherRestes(menu, { coches = [], libres = [] }) {
+  const dispo = new Set([...coches, ...libres.map((t) => reconnaitre(t, menu).id).filter(Boolean)])
+  const aSeparer = (id) => ['blanc', 'jaune'].includes(PRODUITS[id].oeuf) && dispo.has('oeufs') && !dispo.has(id)
+  const present = (id) => dispo.has(id) || aSeparer(id)
+  return menu.map((r) => {
+    const tous = besoins(r)
+    const necessaires = tous.filter((b) => !b.facultatif)
+    const noms = (l) => l.map((b) => PRODUITS[b.id].nom)
+    return {
+      r,
+      utilises: tous.filter((b) => present(b.id)).length,
+      manquants: noms(necessaires.filter((b) => !present(b.id) && !auPlacard(b))),
+      facultatifs: noms(tous.filter((b) => b.facultatif && !present(b.id) && !auPlacard(b))),
+      aSeparer: necessaires.some((b) => aSeparer(b.id)),
+    }
+  })
+    .filter((x) => x.utilises > 0 && x.manquants.length <= MANQUANTS_MAX)
+    .sort((a, b) => a.manquants.length - b.manquants.length || b.utilises - a.utilises
+      || tempsTotal(a.r) - tempsTotal(b.r) || a.r.nom.localeCompare(b.r.nom, 'fr'))
+}
