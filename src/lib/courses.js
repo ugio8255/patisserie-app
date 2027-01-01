@@ -20,7 +20,7 @@ export function composerListe(selection) {
       const a = articles.get(cle) ?? { cle, nom: p.oeuf ? 'Œufs' : p.achat ?? p.nom, rayon: p.rayon, facultatif: true, totaux: {}, mesures: new Set(), blanc: 0, jaune: 0 }
       articles.set(cle, a)
       a.facultatif &&= !!ing.facultatif
-      const { quantite: q } = recalculer(ing, f)
+      const { quantite: q } = ing.achatPieces ? { quantite: { max: ing.achatPieces, unite: 'piece' } } : recalculer(ing, f) // un citron suffit pour son jus à la cuillère
       if (!q) { a.mesures.add(ing.mesure); continue }
       const u = UNITES[q.unite]
       const separe = p.oeuf && p.oeuf !== 'entier'

@@ -18,20 +18,25 @@ const sommeEtapes = (etapes, phase) => [0, -1].map((i) => etapes.filter((s) => s
   .filter((d) => !d.inclus).reduce((t, d) => t + [d.minutes].flat().at(i), 0))
 
 const incluses = (r) => [r.inclut ?? []].flat()
-/** Ajoute en tête les ingrédients et les premières étapes d'autres recettes : « inclut: { recette, etapes } », ou une liste. */
+/**
+ * Reprend les ingrédients et des étapes d'autres recettes : « inclut: { recette, etapes } », ou une liste.
+ * etapes : les n premières, ou [début, fin] ; apres : place après n étapes de la recette ; sans : ingrédients non repris.
+ */
 const inclure = (r, recettes) => incluses(r).reduceRight((suite, i) => ajouterBase(suite, i, recettes), r)
 function ajouterBase(r, inclus, recettes) {
   const base = recettes.find((x) => x.id === inclus.recette)
   if (!base) return r
+  const { etapes, apres = 0, sans = [] } = inclus
+  const reprises = base.etapes.slice(...(Array.isArray(etapes) ? etapes : [0, etapes]))
   const nouvel = (id) => `${base.id}-${id}`
   return {
     ...r,
-    ingredients: [...base.ingredients.map((i) => ({ ...i, id: nouvel(i.id), groupe: base.nom })), ...liste(r.ingredients)],
-    etapes: [...base.etapes.slice(0, inclus.etapes).map((s) => ({
+    ingredients: [...base.ingredients.filter((i) => !sans.includes(i.id)).map((i) => ({ ...i, id: nouvel(i.id), groupe: base.nom })), ...liste(r.ingredients)],
+    etapes: [...liste(r.etapes).slice(0, apres), ...reprises.map((s) => ({
       ...s, titre: `${base.nom} : ${s.titre[0].toLowerCase()}${s.titre.slice(1)}`,
       texte: s.texte.replace(/\{([\w-]+)\}/g, (_, id) => `{${nouvel(id)}}`),
       ingredients: liste(s.ingredients).map((x) => (typeof x === 'string' ? nouvel(x) : { ...x, id: nouvel(x.id) })),
-    })), ...liste(r.etapes)],
+    })), ...liste(r.etapes).slice(apres)],
   }
 }
 

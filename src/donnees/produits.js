@@ -47,9 +47,11 @@ export const PRODUITS = {
   miel: { nom: 'Miel', rayon: 'epicerie' },
   fecule: { nom: 'Maïzena (fécule de maïs)', rayon: 'epicerie', synonymes: ['maïzena', 'fécule de maïs'] },
   cannelle: { nom: 'Cannelle', rayon: 'epicerie', regle: 'arome' },
-  'confiture-abricot': { nom: 'Confiture d\'abricots', rayon: 'epicerie' },
+  'confiture-abricot': { nom: 'Confiture d\'abricots', rayon: 'epicerie', synonymes: ['confiture', 'confiture de cerises', 'confiture de fruits rouges'] },
   'huile-neutre': { nom: 'Huile neutre', rayon: 'epicerie' },
   'levure-chimique': { nom: 'Levure chimique', rayon: 'aides', regle: 'levure', allergenesPossibles: ['gluten'] },
+  'levure-boulangere': { nom: 'Levure boulangère', rayon: 'aides', regle: 'levure', achat: 'Levure boulangère fraîche', synonymes: ['levure de boulanger', 'levure fraîche'] },
+  'praline-noisette': { nom: 'Pâte de praliné noisette', rayon: 'aides', allergenes: ['fruits-a-coque'], allergenesPossibles: ['lait', 'soja'], synonymes: ['praliné', 'pâte de praliné'] },
   gelatine: { nom: 'Gélatine', rayon: 'aides', regle: 'gelatine' },
   vanille: { nom: 'Vanille', rayon: 'aides', regle: 'arome', achat: 'Vanille (gousse ou extrait)', synonymes: ['gousse de vanille', 'extrait de vanille'] },
   'fleur-oranger': { nom: 'Eau de fleur d\'oranger', rayon: 'aides', regle: 'arome', synonymes: ['fleur d\'oranger'] },
@@ -57,6 +59,8 @@ export const PRODUITS = {
 
   'poudre-amandes': { ...COQUE, nom: 'Poudre d\'amandes', synonymes: ['amandes en poudre'] },
   amandes: { ...COQUE, nom: 'Amandes' },
+  'amandes-effilees': { ...COQUE, nom: 'Amandes effilées' },
+  'pralines-roses': { ...COQUE, nom: 'Pralines roses' },
   noisettes: { ...COQUE, nom: 'Noisettes' },
   noix: { ...COQUE, nom: 'Noix' },
   pignons: { nom: 'Pignons de pin', rayon: 'fruits-secs' }, // hors de la liste réglementaire des fruits à coque

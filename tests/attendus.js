@@ -213,6 +213,79 @@ export const ATTENDUS = [
     textes: [/environ 230 g chacun/, /Four : 180 °C/, /2 cm de bord libre/, /2 jours\. Réchauffer 10 min à 150 °C/],
     sources: ['https://www.lesplateauxdudimanche.fr/galette-des-rois-a-la-frangipane.html', 'https://theme.fm/galette-des-rois-frangipane/'],
   },
+  {
+    id: 'paris-brest', nom: 'Paris-Brest', categorie: 'Pâtisserie française', tailles: [8, 4, 16], temps: '4 h à 4 h 05 + refroidissement',
+    quantites: {
+      Eau: ['250 ml', '125 ml', '500 ml'], 'Beurre doux': ['100 g', '50 g', '200 g'], 'Farine T55': ['150 g', '75 g', '300 g'],
+      'Œufs entiers': ['4 à 5', '2 à 3', '8 à 10'], 'Sel fin': ['5 g', '2,5 g', '8,7 g'], Sucre: ['10 g', '5 g', '20 g'],
+      'Lait entier': ['500 ml', '250 ml', '1 l'], 'Jaunes d\'œufs': ['4', '2', '8'], 'Sucre (crème)': ['80 g', '40 g', '160 g'], Maïzena: ['40 g', '20 g', '80 g'],
+      'Beurre doux (crème)': ['150 g', '75 g', '300 g'], 'Pâte de praliné noisette': ['150 g', '75 g', '300 g'], 'Amandes effilées': ['30 g', '15 g', '60 g'], 'Sucre glace': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [['01:00'], [], ['01:00'], [], [], [], ['01:00'], [], [], ['35:00', '25:00'], [], [], ['03:00'], [], ['2:00:00'], ['15:00']], facultatifs: ['Sucre', 'Amandes effilées'],
+    courses: ['Beurre doux 250 g', 'Lait entier 500 ml', 'Œufs pour 4 jaunes 9', 'Farine de blé T45 ou T55 150 g', 'Maïzena (fécule de maïs) 40 g', 'Sel 5 g', 'Sucre 90 g', 'Sucre glace un peu', 'Pâte de praliné noisette 150 g', 'Amandes effilées facultatif 30 g'],
+    textes: [/Four : 180 °C/, /cercle de 24 cm/, /24 h au plus, garni/, /bain-marie tiède/, /Voir la recette : Pâte à choux/],
+    sources: ['https://rec.trucosabuela.com/paris-brest-creme-mousseline-praline/', 'https://lunapatisse.fr/paris-brest/'],
+  },
+  {
+    id: 'mille-feuille', nom: 'Mille-feuille', categorie: 'Pâtisserie française', tailles: [6, 3, 12], temps: '3 h 20 à 3 h 25 + refroidissement',
+    quantites: {
+      'Lait entier': ['500 ml', '250 ml', '1 l'], 'Jaunes d\'œufs': ['4', '2', '8'], Sucre: ['100 g', '50 g', '200 g'], Maïzena: ['40 g', '20 g', '80 g'],
+      'Gousse de vanille': ['1 gousse', '½ gousse', '2 gousses'], 'Beurre doux': ['20 g', '10 g', '40 g'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'],
+      'Rouleaux de pâte feuilletée pur beurre': ['2', '1', '4'], 'Sucre glace': ['150 g', '75 g', '300 g'], 'Blanc d\'œuf': ['1', '1', '2'],
+      'Jus de citron': ['1 c. à café', '½ c. à café', '2 c. à café'], 'Chocolat noir': ['30 g', '15 g', '60 g'],
+    },
+    etapes: [['10:00'], ['01:00'], [], ['01:00'], [], [], ['20:00'], [], [], [], ['2:00:00'], []], facultatifs: ['Beurre doux', 'Chocolat noir'], ou: /ou extrait de vanille, 1 c\. à café/,
+    courses: ['Citrons 1', 'Beurre doux facultatif 20 g', 'Lait entier 500 ml', 'Œufs pour 1 blanc et 4 jaunes 4', 'Pâte feuilletée pur beurre (disque de 230 g) 2', 'Maïzena (fécule de maïs) 40 g', 'Sel 1 pincée', 'Sucre 100 g', 'Sucre glace 150 g', 'Chocolat noir facultatif 30 g', 'Vanille (gousse ou extrait) 1 gousse'],
+    textes: [/environ 230 g chacun/, /Four : 200 °C/, /trois rectangles égaux/, /48 h au plus/, /Le jour même/],
+    sources: ['https://bonnesrecettesdumonde.com/mille-feuille-francais/', 'https://www.recettes.com/recettes/millefeuille-maison/'],
+  },
+  {
+    id: 'buche-de-noel', nom: 'Bûche de Noël au chocolat', categorie: 'Fêtes', tailles: [8, 4, 16], temps: '3 h 25 à 3 h 27 + refroidissement',
+    quantites: {
+      'Œufs entiers': ['4', '2', '8'], Sucre: ['120 g', '60 g', '240 g'], 'Farine T45 ou T55': ['120 g', '60 g', '240 g'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'],
+      Beurre: ['50 g', '25 g', '100 g'], 'Beurre (crème)': ['200 g', '100 g', '400 g'], 'Sucre glace': ['150 g', '75 g', '300 g'], 'Chocolat noir': ['150 g', '75 g', '300 g'],
+      'Jaune d\'œuf': ['1', '1', '2'], 'Cacao en poudre non sucré': ['un peu', 'un peu', 'un peu'], 'Sucre glace (finition)': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], ['08:00'], [], [], ['10:00'], [], [], [], [], ['2:00:00'], ['30:00']], facultatifs: ['Beurre', 'Jaune d\'œuf', 'Cacao en poudre non sucré', 'Sucre glace'],
+    courses: ['Beurre doux 250 g', 'Œufs pour 1 jaune 5', 'Farine de blé T45 ou T55 120 g', 'Sel 1 pincée', 'Sucre 120 g', 'Sucre glace 150 g + un peu', 'Cacao en poudre non sucré facultatif un peu', 'Chocolat noir 150 g'],
+    textes: [/Four : 180 °C/, /torchon humide/, /les deux tiers de la crème/, /3 jours, couverte\. La sortir 30 min avant/, /Voir la recette : Génoise nature/],
+    sources: ['https://momycuisine.com/buche-de-noel-facon-grand-mere/', 'https://www.gourmandises-belges.com/buche-de-noel-a-la-creme-au-beurre-et-au-chocolat-une-recette-festive-et-economique'],
+  },
+  {
+    id: 'financiers', nom: 'Financiers', categorie: 'Biscuits et petits fours', tailles: [12, 6, 24], temps: '1 h 03 à 1 h 05',
+    quantites: {
+      'Poudre d\'amandes': ['100 g', '50 g', '200 g'], 'Sucre glace': ['150 g', '75 g', '300 g'], Farine: ['50 g', '25 g', '100 g'], 'Blancs d\'œufs': ['4', '2', '8'],
+      'Beurre doux': ['100 g', '50 g', '200 g'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Amandes effilées': ['un peu', 'un peu', 'un peu'], Beurre: ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], [], [], [], ['30:00'], [], ['13:00'], []], facultatifs: ['Amandes effilées'],
+    courses: ['Beurre doux 100 g + un peu', 'Œufs pour 4 blancs 4', 'Farine de blé T45 ou T55 50 g', 'Sel 1 pincée', 'Sucre glace 150 g', 'Amandes effilées facultatif un peu', 'Poudre d\'amandes 100 g'],
+    textes: [/environ 120 g pour 4 blancs, non battus/, /Four : 180 °C/, /3 jours en boîte hermétique/, /À éviter : le froid les raffermit/],
+    sources: ['https://thefrenchrecipe.com/fr/recettes/financiers', 'https://www.grainedegateau.com/trucs-anti-gaspillage-reutiliser-les-blancs-doeufs-dans-les-financiers'],
+  },
+  {
+    id: 'brioche-pralines', nom: 'Brioche aux pralines roses', categorie: 'Gâteaux', tailles: [8, 4, 16], temps: '3 h 50 à 3 h 55 + refroidissement',
+    quantites: {
+      'Farine T45 ou gruau': ['500 g', '250 g', '1 kg'], 'Levure boulangère fraîche': ['20 g', '10 g', '38 g'], Lait: ['50 ml', '25 ml', '100 ml'], 'Œufs entiers': ['4', '2', '8'],
+      Sucre: ['60 g', '30 g', '120 g'], 'Sel fin': ['10 g', '5 g', '17,5 g'], 'Beurre doux': ['250 g', '125 g', '500 g'], 'Pralines roses': ['200 g', '100 g', '400 g'],
+      'Jaune d\'œuf': ['1', '1', '2'], Beurre: ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], [], ['08:00'], ['08:00'], ['1:30:00'], [], ['1:00:00'], [], ['30:00'], []], facultatifs: [], ou: /ou levure sèche, 7 g/,
+    courses: ['Beurre doux 250 g + un peu', 'Lait entier 50 ml', 'Œufs pour 1 jaune 5', 'Farine de blé T45 ou T55 500 g', 'Sel 10 g', 'Sucre 60 g', 'Levure boulangère fraîche 20 g', 'Pralines roses 200 g'],
+    textes: [/Four : 180 °C/, /Repos 2 h 30/, /le beurre va de 100 à 250 g et les pralines de 150 à 250 g/, /3 jours, emballée/, /Possible, en tranches/],
+    sources: ['https://www.bi-gout.com/brioche-saint-genix-pralines-roses/', 'https://miam.com/recette/brioche-moelleuse-aux-pralines-roses-speciale-fete-des-meres'],
+  },
+  {
+    id: 'crostata-confiture', nom: 'Crostata à la confiture', categorie: 'Pâtisserie italienne', tailles: [8, 4, 16], temps: '1 h 35 à 2 h 10 + refroidissement',
+    quantites: {
+      Farine: ['300 g', '150 g', '600 g'], Beurre: ['150 g', '75 g', '300 g'], Sucre: ['120 g', '60 g', '240 g'], 'Œuf entier': ['1', '1', '2'], 'Jaune d\'œuf': ['1', '1', '2'],
+      Citron: ['1', '½', '2'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Levure chimique': ['½ c. à café', '¼ c. à café', '1 c. à café'],
+      'Confiture épaisse': ['350 g', '175 g', '700 g'], 'Beurre (moule)': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], [], ['30:00'], [], [], [], ['35:00'], []], facultatifs: ['Levure chimique'],
+    courses: ['Citrons 1', 'Beurre doux 150 g + un peu', 'Œufs pour 1 jaune 2', 'Confiture d\'abricots 350 g', 'Farine de blé T45 ou T55 300 g', 'Sel 1 pincée', 'Sucre 120 g', 'Levure chimique facultatif ½ c. à café'],
+    textes: [/abricot, cerise ou fruits rouges/, /Four : 180 °C/, /1 cm libre au bord/, /4 jours, couverte/],
+    sources: ['https://www.turecetatradicional.com/fr/recettes/crostata-a-la-confiture/', 'https://cazolita.com/fr/recipe/it-crostata-mermelada/'],
+  },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
 export const LAIT_ET_OEUFS = [
@@ -224,15 +297,21 @@ export const LAIT_ET_OEUFS = [
   ['Madeleines', ['Beurre', 'Levure chimique']],
   ['Fondant au chocolat', ['Chocolat noir', 'Beurre']],
   ['Quatre-quarts', ['Beurre', 'Levure chimique']],
+  ['Brioche aux pralines roses', ['Levure boulangère', 'Beurre', 'Pralines roses']],
+  ['Crostata à la confiture', ['Beurre', 'Citrons', 'Confiture d\'abricots']],
+  ['Bûche de Noël au chocolat', ['Beurre', 'Sucre glace', 'Chocolat noir']],
   ['Flan pâtissier à la vanille', ['Beurre', 'Maïzena (fécule de maïs)', 'Vanille']],
+  ['Financiers', ['Poudre d\'amandes', 'Sucre glace', 'Beurre']],
   ['Tarte aux pommes', ['Beurre', 'Pommes', 'Citrons']],
   ['Mousse au citron', ['Citrons', 'Beurre', 'Gélatine']],
   ['Panna cotta à la vanille', ['Crème liquide entière', 'Gélatine', 'Vanille']],
-] // choux à la crème, éclair, torta et galette : quatre manquants ou plus, au-delà de la limite affichée
+] // choux à la crème, éclair, torta, galette, Paris-Brest et mille-feuille : quatre manquants ou plus, au-delà de la limite affichée
 /** Un seul produit coché : [identifiant, nom affiché, recettes]. */
 export const SEULS = [
-  ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']]]],
+  ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']], ['Bûche de Noël au chocolat', ['Œufs entiers', 'Beurre', 'Sucre glace']]]],
   ['creme-liquide', 'Crème liquide entière', [['Crème chantilly', ['Sucre glace']], ['Panna cotta à la vanille', ['Lait', 'Gélatine', 'Vanille']]]],
   ['pommes', 'Pommes', [['Crumble aux pommes', ['Beurre']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Citrons']]]],
-  ['citrons', 'Citrons', [['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Pommes']], ['Mousse au citron', ['Œufs entiers', 'Beurre', 'Gélatine']]]],
+  ['blancs', 'Blancs d\'œufs', [['Financiers', ['Poudre d\'amandes', 'Sucre glace', 'Beurre']], ['Île flottante', ['Lait', 'Jaunes d\'œufs', 'Vanille']]]],
+  ['confiture-abricot', 'Confiture d\'abricots', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Citrons']]]],
+  ['citrons', 'Citrons', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Confiture d\'abricots']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Pommes']], ['Mousse au citron', ['Œufs entiers', 'Beurre', 'Gélatine']]]],
 ]

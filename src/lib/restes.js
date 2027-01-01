@@ -60,12 +60,15 @@ export function chercherRestes(menu, { coches = [], libres = [] }) {
   return menu.map((r) => {
     const tous = besoins(r)
     const necessaires = tous.filter((b) => b.necessaire)
+    // des œufs entiers à acheter donnent aussi les blancs et les jaunes : ne pas les compter deux fois
+    const sansOeufs = necessaires.some((b) => b.id === 'oeufs') && !dispo.has('oeufs')
+    const couvert = ({ id }) => sansOeufs && ['blanc', 'jaune'].includes(PRODUITS[id].oeuf)
     const noms = (l) => l.map((b) => PRODUITS[b.id].nom)
     const signales = (role) => noms(tous.filter((b) => b[role] && !b.necessaire && !present(b.id) && !auPlacard(b)))
     return {
       r,
       utilises: tous.filter((b) => present(b.id)).length,
-      manquants: noms(necessaires.filter((b) => !present(b.id) && !auPlacard(b))),
+      manquants: noms(necessaires.filter((b) => !present(b.id) && !auPlacard(b) && !couvert(b))),
       facultatifs: signales('facultatif'),
       moule: signales('moule'),
       aSeparer: necessaires.some((b) => aSeparer(b.id)),

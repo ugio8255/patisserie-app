@@ -47,7 +47,7 @@ Chaque recette a aussi ses valeurs attendues dans `tests/attendus.js`, recopiée
 | `etiquettes` | textes libres, lus par la recherche |
 | `portions` | portions de référence |
 | `rendement` | si la référence n'est pas en portions simples : `{ nom, pluriel, pas, max, texte }` (g de crème, fonds de tarte) |
-| `inclut` | `{ recette, etapes }`, ou une liste : reprend les ingrédients et les premières étapes d'une autre recette, pour sa quantité de référence |
+| `inclut` | `{ recette, etapes, apres, sans }`, ou une liste (`etapes` : les n premières ou `[début, fin]` ; `apres` : les placer après n étapes propres ; `sans` : ingrédients non repris) : reprend les ingrédients et les premières étapes d'une autre recette, pour sa quantité de référence |
 | `temps` | `{ preparation, cuisson, repos }` en minutes ou `[min, max]`, gestes sans minuteur compris, jamais plus courts que les durées des étapes ; `plus` : `['refroidissement']`, ce que la recette ne chiffre pas ; `total` si la source en donne un autre que la somme |
 | `difficulte` | `facile`, `moyenne`, `difficile` |
 | `ustensiles` | liste de textes |
@@ -64,7 +64,7 @@ Chaque recette a aussi ses valeurs attendues dans `tests/attendus.js`, recopiée
 
 ### Ingrédient
 
-`id`, `produit` (clé de `produits.js`), `quantite` (nombre, `[min, max]` ou `null`), `unite`, `mesure` (obligatoire si `quantite` vaut `null` : « un peu »), `groupe` (la préparation : pâte, crème…), `preparation`, `facultatif` (jamais compté comme manquant dans les restes), `pourMoule: true` (beurre et farine du moule, signalés à part dans les restes), `ou` (`{ nom, quantite, unite }` : autre choix, « ou 1 c. à café d'extrait »), `poidsUnite` (grammes par unité : affiche aussi le poids, pour la gélatine en feuilles). Nom, rayon, allergènes et règle viennent du produit ; les écrire dans l'ingrédient les précise.
+`id`, `produit` (clé de `produits.js`), `quantite` (nombre, `[min, max]` ou `null`), `unite`, `mesure` (obligatoire si `quantite` vaut `null` : « un peu »), `groupe` (la préparation : pâte, crème…), `preparation`, `facultatif` (jamais compté comme manquant dans les restes), `pourMoule: true` (beurre et farine du moule, signalés à part dans les restes), `ou` (`{ nom, quantite, unite }` : autre choix, « ou 1 c. à café d'extrait »), `poidsUnite` (grammes par unité : affiche aussi le poids, pour la gélatine en feuilles), `achatPieces` (nombre de pièces à acheter quand la recette en prend une cuillère : jus de citron). Nom, rayon, allergènes et règle viennent du produit ; les écrire dans l'ingrédient les précise.
 
 `regle` : un nom, ou `{ type, part, note }`. Sans `type`, celui du produit est gardé.
 
