@@ -1,12 +1,12 @@
 // Saison d'une recette : mois où tous ses ingrédients frais principaux sont de saison.
-import { FRAIS, MOIS_PRODUITS } from '../donnees/saisons.js'
+import { FRAIS, MOIS_FETES, MOIS_PRODUITS } from '../donnees/saisons.js'
 
 const TOUS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 export const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 
 export const nomMois = (m) => MOIS[m - 1]
 export const moisDe = (date) => date.getMonth() + 1
-export const saisonDe = ({ id }) => (FRAIS[id] ?? []).reduce((mois, p) => mois.filter((m) => MOIS_PRODUITS[p].includes(m)), TOUS)
+export const saisonDe = ({ id }) => MOIS_FETES[id] ?? (FRAIS[id] ?? []).reduce((mois, p) => mois.filter((m) => MOIS_PRODUITS[p].includes(m)), TOUS)
 export const touteLAnnee = (r) => saisonDe(r).length === TOUS.length
 export const deSaison = (r, mois) => saisonDe(r).includes(mois)
 

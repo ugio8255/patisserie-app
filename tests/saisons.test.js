@@ -27,9 +27,9 @@ test('saison de chaque recette', () => {
 
 test('filtre : les douze mois forcés', () => {
   const pommes = ['Tarte aux pommes', 'Crumble aux pommes', 'Tarte Tatin']
-  const attendus = { 1: 4, 2: 4, 3: 3, 4: 3, 5: 2, 6: 4, 7: 4, 8: 4, 9: 3, 10: 3, 11: 3, 12: 3 }
+  const attendus = { 1: 11, 2: 11, 3: 8, 4: 3, 5: 2, 6: 4, 7: 4, 8: 5, 9: 4, 10: 4, 11: 4, 12: 4 }
   for (const [mois, n] of Object.entries(attendus)) assert.equal(noms(Number(mois)).length, n, `mois ${mois}`)
-  assert.deepEqual(noms(10).map((n) => pommes.some((p) => n.startsWith(p))), [true, true, true])
+  assert.deepEqual(noms(10).map((n) => pommes.some((p) => n.startsWith(p))), [true, true, true, false]) // puis la tarte aux poires
   const annee = MENU.filter(touteLAnnee).length
   for (let m = 1; m <= 12; m++) assert.equal(filtrer(MENU, { saison: true, mois: m }).length, annee + attendus[m])
   assert.equal(filtrer(MENU, { mois: 1 }).length, MENU.length) // sans le filtre, le mois ne change rien

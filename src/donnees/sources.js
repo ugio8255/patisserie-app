@@ -20,4 +20,9 @@ export const SOURCES = [
     url: 'https://agriculture.gouv.fr/panier-de-saison-les-produits-de-lhiver',
     usage: 'Recoupement pour les agrumes.',
   },
+  {
+    titre: 'Les bugnes lyonnaises pour Mardi gras', auteur: 'Aleteia',
+    url: 'https://fr.aleteia.org/2017/02/27/recette-bugnes-mardi-gras/',
+    usage: 'Période du Carnaval, pour la saison des bugnes et des beignets.',
+  },
 ]

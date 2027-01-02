@@ -56,7 +56,9 @@ export const PRODUITS = {
   'sirop-fraise': { nom: 'Sirop de fraise ou coulis', rayon: 'epicerie', synonymes: ['sirop de fraise', 'coulis de fraises'] },
   miel: { nom: 'Miel', rayon: 'epicerie' },
   fecule: { nom: 'Maïzena (fécule de maïs)', rayon: 'epicerie', synonymes: ['maïzena', 'fécule de maïs'] },
+  'fecule-pomme-de-terre': { nom: 'Fécule de pomme de terre', rayon: 'epicerie' },
   cannelle: { nom: 'Cannelle', rayon: 'epicerie', regle: 'arome' },
+  'baton-cannelle': { nom: 'Bâton de cannelle', rayon: 'epicerie' },
   'confiture-abricot': { nom: 'Confiture d\'abricots', rayon: 'epicerie', synonymes: ['confiture', 'confiture de cerises', 'confiture de fruits rouges'] },
   'huile-neutre': { nom: 'Huile neutre', rayon: 'epicerie' },
   'huile-friture': { nom: 'Huile de friture', rayon: 'epicerie', regle: 'fixe' }, // un bain sert à plusieurs fournées
@@ -83,6 +85,7 @@ export const PRODUITS = {
   pommes: { ...FRUIT, nom: 'Pommes' },
   poires: { ...FRUIT, nom: 'Poires' },
   citrons: { ...FRUIT, nom: 'Citrons' },
+  'citrons-verts': { ...FRUIT, nom: 'Citrons verts', synonymes: ['lime'] },
   oranges: { ...FRUIT, nom: 'Oranges' },
   bananes: { ...FRUIT, nom: 'Bananes' },
   fraises: { ...FRUIT, nom: 'Fraises' },
@@ -94,6 +97,8 @@ export const PRODUITS = {
 
   rhum: { nom: 'Rhum', rayon: 'boissons', regle: 'arome' },
   kirsch: { nom: 'Kirsch', rayon: 'boissons', regle: 'arome' },
+  'grand-marnier': { nom: 'Grand Marnier', rayon: 'boissons', regle: 'arome', synonymes: ['liqueur d\'orange'] },
+  'alcool-poire': { nom: 'Alcool de poire', rayon: 'boissons', regle: 'arome', synonymes: ['eau-de-vie de poire'] },
   marsala: { nom: 'Marsala', rayon: 'boissons', allergenes: ['sulfites'] },
   'glace-vanille': { nom: 'Glace à la vanille', rayon: 'surgeles', allergenes: ['lait'], allergenesPossibles: ['oeufs', 'soja', 'fruits-a-coque'] },
   feve: { nom: 'Fève', rayon: 'divers' },

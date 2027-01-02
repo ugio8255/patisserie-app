@@ -42,6 +42,14 @@ import profiteroles from './profiteroles.js'
 import brownieNoix from './brownie-noix.js'
 import tuilesAmandes from './tuiles-amandes.js'
 import merveilles from './merveilles.js'
+import tartePoiresAmandes from './tarte-poires-amandes.js'
+import tarteCitron from './tarte-citron.js'
+import orangettesChocolat from './orangettes-chocolat.js'
+import crepesSuzette from './crepes-suzette.js'
+import bugnesLyonnaises from './bugnes-lyonnaises.js'
+import beignetsCarnaval from './beignets-carnaval.js'
+import pannaCottaAgrumes from './panna-cotta-agrumes.js'
+import souffleGrandMarnier from './souffle-grand-marnier.js'
 
 export const RECETTES = [
   cremePatissiere,
@@ -86,4 +94,12 @@ export const RECETTES = [
   brownieNoix,
   tuilesAmandes,
   merveilles,
+  tartePoiresAmandes,
+  tarteCitron,
+  orangettesChocolat,
+  crepesSuzette,
+  bugnesLyonnaises,
+  beignetsCarnaval,
+  pannaCottaAgrumes,
+  souffleGrandMarnier,
 ]

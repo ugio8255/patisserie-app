@@ -166,7 +166,7 @@ export async function verifierSaisons(navigateur, adresse, attendus, saisons) {
   const page = await contexte.newPage()
   page.setDefaultTimeout(10000)
   const ids = () => page.locator('.cartes a').evaluateAll((l) => l.map((e) => e.getAttribute('href').split('/').at(-1)))
-  const duMois = { 1: ['tarte-aux-pommes', 'mousse-au-citron', 'crumble-aux-pommes', 'tarte-tatin'], 6: ['clafoutis-cerises', 'fraisier', 'bavarois-fruits-rouges', 'tiramisu-fraises'], 10: ['tarte-aux-pommes', 'crumble-aux-pommes', 'tarte-tatin'] }
+  const duMois = { 1: ['tarte-aux-pommes', 'mousse-au-citron', 'crumble-aux-pommes', 'tarte-tatin', 'tarte-poires-amandes', 'tarte-citron', 'orangettes-chocolat', 'crepes-suzette', 'bugnes-lyonnaises', 'beignets-carnaval', 'panna-cotta-agrumes'], 6: ['clafoutis-cerises', 'fraisier', 'bavarois-fruits-rouges', 'tiramisu-fraises'], 10: ['tarte-aux-pommes', 'crumble-aux-pommes', 'tarte-tatin', 'tarte-poires-amandes'] }
   const annee = attendus.map((a) => a.id).filter((id) => !saisons[id])
   const filtre = page.getByRole('checkbox', { name: 'De saison ce mois-ci', exact: true })
   for (const [mois, nom] of [[1, 'janvier'], [6, 'juin'], [10, 'octobre']]) {
@@ -181,7 +181,7 @@ export async function verifierSaisons(navigateur, adresse, attendus, saisons) {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0)
   }
   await page.getByRole('searchbox').fill('pommes')
-  assert.deepEqual(await ids(), duMois[10])
+  assert.deepEqual(await ids(), duMois[10].slice(0, 3))
   await page.getByLabel('Catégorie').selectOption('Fêtes')
   await page.getByText('Aucune recette ne correspond.').waitFor()
   await page.getByRole('button', { name: 'Effacer les filtres' }).click()

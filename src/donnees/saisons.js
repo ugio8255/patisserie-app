@@ -6,6 +6,8 @@ export const MOIS_PRODUITS = {
   cerises: [6, 7],
   fraises: [5, 6, 7],
   citrons: [1, 2],
+  oranges: [1, 2, 3],
+  poires: [1, 2, 3, 8, 9, 10, 11, 12],
   'fruits-rouges': [6, 7, 8], // mois communs à la framboise, à la groseille et au cassis
 }
 
@@ -56,4 +58,16 @@ export const FRAIS = {
   'brownie-noix': [],
   'tuiles-amandes': [], // zeste d'orange facultatif
   merveilles: [], // zeste de citron ou d'orange
+  'tarte-poires-amandes': ['poires'], // orange et citron parfument seulement le sirop
+  'tarte-citron': ['citrons'],
+  'orangettes-chocolat': ['oranges'],
+  'crepes-suzette': ['oranges'],
+  'bugnes-lyonnaises': [], // zeste facultatif ; voir MOIS_FETES
+  'beignets-carnaval': [], // voir MOIS_FETES
+  'panna-cotta-agrumes': ['oranges', 'citrons'], // pas de mois du citron vert dans ce calendrier
+  'souffle-grand-marnier': [],
 }
+
+/** Pâtisseries d'une fête : saison de la tradition, non d'un produit. Carnaval : de l'Épiphanie au mercredi des Cendres, en février ou en mars. */
+const CARNAVAL = [1, 2, 3]
+export const MOIS_FETES = { 'bugnes-lyonnaises': CARNAVAL, 'beignets-carnaval': CARNAVAL }

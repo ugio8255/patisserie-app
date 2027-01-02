@@ -67,7 +67,7 @@ Chaque recette a aussi ses valeurs attendues dans `tests/attendus.js`, recopiée
 
 ### Saison
 
-`FRAIS` donne les ingrédients frais principaux de chaque recette, `[]` pour « toute l'année » : une recette oubliée fait échouer `npm test`. La saison est faite des mois communs à ces ingrédients. Les mois viennent de l'ADEME ou du ministère de l'Agriculture, jamais d'une estimation. Zestes, cuillères de jus et décors facultatifs ne comptent pas.
+`FRAIS` donne les ingrédients frais principaux de chaque recette, `[]` pour « toute l'année » : une recette oubliée fait échouer `npm test`. La saison est faite des mois communs à ces ingrédients. Les mois viennent de l'ADEME ou du ministère de l'Agriculture, jamais d'une estimation. Zestes, cuillères de jus et décors facultatifs ne comptent pas. `MOIS_FETES` donne les mois d'une pâtisserie liée à une fête, et l'emporte.
 
 ### Ingrédient
 

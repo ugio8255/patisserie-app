@@ -499,6 +499,94 @@ export const ATTENDUS = [
     textes: [/Huile : 170 à 180 °C/, /2 ou 3 mm/, /petites fournées/, /Poudrer de sucre glace au moment de servir/],
     sources: ['https://cavelaregnere.com/blogs/recettes-de-cuisine/merveilles-beignets-du-sud-ouest-recette', 'https://www.idees-de-genie.fr/cuisine/merveille-gateau-recette-traditionnelle-beignets-sud-ouest/'],
   },
+  {
+    id: 'tarte-poires-amandes', nom: 'Tarte aux poires et amandes', categorie: 'Tartes', tailles: [6, 3, 12], temps: '32 h 40 + refroidissement',
+    quantites: {
+      Farine: ['250 g', '125 g', '500 g'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], 'Jaunes d\'œufs': ['3', '2', '6'], Sucre: ['100 g', '50 g', '200 g'], 'Eau froide': ['15 g', '7,5 g', '30 g'], Beurre: ['125 g', '63 g', '250 g'],
+      'Poires Conférence': ['4', '2', '8'], Eau: ['2 l', '1 l', '4 l'], 'Sucre (sirop)': ['500 g', '250 g', '1 kg'], 'Bâton de cannelle': ['1', '½', '2'], Orange: ['1', '½', '2'], Citron: ['1', '½', '2'],
+      'Œufs entiers': ['3', '2', '6'], 'Sucre (crème)': ['125 g', '63 g', '250 g'], 'Poudre d\'amandes': ['125 g', '63 g', '250 g'], 'Beurre (crème)': ['125 g', '63 g', '250 g'], 'Alcool de poire': ['2 c. à soupe', '1 c. à soupe', '3 ½ c. à soupe'],
+    },
+    etapes: [[], ['24:00:00', '20:00'], ['3:00:00'], ['15:00', '05:00'], ['30:00'], ['2:00:00'], [], ['45:00'], ['1:00:00']], facultatifs: [],
+    courses: ['Citrons 1', 'Oranges 1', 'Poires 4', 'Beurre doux 250 g', 'Œufs pour 3 jaunes 6', 'Bâton de cannelle 1', 'Farine de blé T45 ou T55 250 g', 'Sel 1 pincée', 'Sucre 725 g', 'Poudre d\'amandes 125 g', 'Alcool de poire 2 c. à soupe'],
+    textes: [/Four : 170 °C/, /Four : 160 °C/, /à 1 cm d'épaisseur/, /ne donne pas le diamètre du moule/, /3 à 4 jours, couverte/],
+    sources: ['https://www.doitinparis.com/fr/recette-tarte-poire-25203', 'https://sweetlycakes.com/tarte-bourdaloue/'],
+  },
+  {
+    id: 'tarte-citron', nom: 'Tarte au citron', categorie: 'Tartes', tailles: [8, 4, 16], temps: '4 h 50 à 4 h 55 + refroidissement',
+    quantites: {
+      Farine: ['250 g', '125 g', '500 g'], 'Beurre doux': ['125 g', '63 g', '250 g'], Sucre: ['70 g', '35 g', '140 g'], 'Œuf moyen': ['1', '1', '2'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'],
+      Citrons: ['4', '2', '8'], 'Sucre de canne': ['125 g', '63 g', '250 g'], 'Œufs moyens': ['3', '2', '6'], Maïzena: ['15 g', '7,5 g', '30 g'], 'Beurre doux (crème)': ['50 g', '25 g', '100 g'],
+    },
+    etapes: [[], ['30:00'], ['15:00'], ['15:00', '10:00'], [], ['01:00'], ['3:00:00']], facultatifs: [],
+    courses: ['Citrons 4', 'Beurre doux 175 g', 'Œufs 4', 'Cassonade (sucre roux) 125 g', 'Farine de blé T45 ou T55 250 g', 'Maïzena (fécule de maïs) 15 g', 'Sel 1 pincée', 'Sucre 70 g'],
+    textes: [/Four, chaleur traditionnelle : 180 °C/, /150 ml pour 8 parts/, /Meringue facultative, non comprise ici/, /48 h, sous cloche ou en boîte/],
+    sources: ['https://www.mamiesimone.fr/tarte-au-citron-sans-meringue-creme-epaisse/', 'https://www.meilleurduchef.com/fr/recette/tarte-citron-meringuee.html'],
+  },
+  {
+    id: 'orangettes-chocolat', nom: 'Orangettes au chocolat', categorie: 'Chocolat', tailles: [1, 2, 4], temps: '14 h 20 à 14 h 50 + prise du chocolat',
+    quantites: {
+      'Oranges non traitées': ['4', '8', '16'], Sucre: ['250 g', '500 g', '1 kg'], Eau: ['500 ml', '1 l', '2 l'], 'Chocolat noir': ['200 g', '400 g', '800 g'], Beurre: ['25 g', '50 g', '100 g'],
+    },
+    etapes: [[], ['05:00'], ['1:30:00'], ['12:00:00'], [], []], facultatifs: [],
+    courses: ['Oranges 4', 'Beurre doux 25 g', 'Sucre 250 g', 'Chocolat noir 200 g'],
+    textes: [/demi-centimètre de large/, /ne donne pas le nombre de bâtonnets/, /Une semaine en boîte hermétique/],
+    sources: ['https://fr.aleteia.org/2017/12/23/recette-ecorces-doranges-confites-au-chocolat/', 'https://www.allodocteurs.fr/orangettes-au-chocolat-les-secrets-de-la-reussite-34046.html', 'https://www.croq-kilos.com/actus/orangettes-maison-plaisir-facile-et-rapide'],
+  },
+  {
+    id: 'crepes-suzette', nom: 'Crêpes Suzette', categorie: 'Pâtisserie française', tailles: [4, 2, 8], temps: '1 h 55',
+    quantites: {
+      Farine: ['125 g', '63 g', '250 g'], 'Œufs entiers': ['2', '1', '4'], Sucre: ['1 c. à café', '½ c. à café', '2 c. à café'], 'Sel fin': ['1 pincée', '1 pincée', '2 pincées'], Lait: ['250 ml', '125 ml', '500 ml'], Beurre: ['25 g', '13 g', '50 g'], 'Beurre (poêle)': ['un peu', 'un peu', 'un peu'],
+      'Orange non traitée': ['1', '½', '2'], 'Beurre (sirop)': ['125 g', '63 g', '250 g'], 'Sucre (sirop)': ['75 g', '38 g', '150 g'], 'Grand Marnier': ['4 c. à soupe', '2 c. à soupe', '7 c. à soupe'],
+    },
+    etapes: [[], ['1:00:00'], ['02:00'], [], [], []], facultatifs: ['Grand Marnier'],
+    courses: ['Oranges 1', 'Beurre doux 150 g + un peu', 'Lait entier 250 ml', 'Œufs 2', 'Farine de blé T45 ou T55 125 g', 'Sel 1 pincée', 'Sucre 1 c. à café + 75 g', 'Grand Marnier facultatif 4 c. à soupe'],
+    textes: [/Flambage facultatif : sans lui, passer cette étape/, /Hotte éteinte/, /environ 12 crêpes/, /servir sans flamber/],
+    sources: ['https://www.hachette-vins.com/cuisine-vins/860/crepes-suzette-flambees-au-grand-marnier/', 'https://www.meilleurduchef.com/fr/recette/crepe-suzette.html', 'https://www.zwilling.com/be-fr/culinary-world-recipes/crepes-suzette.html'],
+  },
+  {
+    id: 'bugnes-lyonnaises', nom: 'Bugnes lyonnaises', categorie: 'Pâtisserie française', tailles: [30, 15, 60], temps: '5 h 15 à 7 h',
+    quantites: {
+      'Farine T45 ou T55': ['500 g', '250 g', '1 kg'], Sucre: ['20 g', '10 g', '40 g'], 'Sel fin': ['10 g', '5 g', '17,5 g'], 'Levure boulangère fraîche': ['15 g', '7,5 g', '28,5 g'], 'Œufs moyens': ['4', '2', '8'], 'Beurre doux': ['100 g', '50 g', '200 g'], Lait: ['60 ml', '30 ml', '120 ml'],
+      'Eau de fleur d\'oranger': ['2 c. à soupe', '1 c. à soupe', '3 ½ c. à soupe'], 'Citron non traité': ['1', '½', '2'], 'Farine (plan)': ['un peu', 'un peu', 'un peu'], 'Huile de friture': ['1,5 à 2 l', '1,5 à 2 l', '1,5 à 2 l'], 'Sucre glace': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [['05:00'], ['05:00'], ['05:00'], ['1:00:00'], ['2:00:00', '10:00'], [], ['1:00:00'], ['02:00'], []], facultatifs: ['Citron non traité'], ou: /ou levure sèche, 5 g[^]*ou orange, 1/,
+    courses: ['Citrons facultatif 1', 'Beurre doux 100 g', 'Lait entier 60 ml', 'Œufs 4', 'Farine de blé T45 ou T55 500 g + un peu', 'Huile de friture 2 l', 'Sel 10 g', 'Sucre 20 g', 'Sucre glace un peu', 'Eau de fleur d\'oranger 2 c. à soupe', 'Levure boulangère fraîche 15 g'],
+    textes: [/Huile : 180 °C/, /à 3 ou 4 mm/, /4 à 6 bugnes à la fois/, /ne donnent pas de durée/],
+    sources: ['https://restaurant-legardetemps.fr/bugnes-moelleuses-lyonnaises-recette/', 'https://gateauetcuisinerachida.com/bugnes-lyonnaises/'],
+  },
+  {
+    id: 'beignets-carnaval', nom: 'Beignets de carnaval', categorie: 'Fêtes', tailles: [20, 10, 40], temps: '56 min à 1 h 11',
+    quantites: {
+      Lait: ['200 ml', '100 ml', '400 ml'], 'Levure boulangère fraîche': ['21 g', '10,5 g', '39,5 g'], Farine: ['500 g', '250 g', '1 kg'], 'Sel fin': ['1 c. à café', '½ c. à café', '1 ¾ c. à café'], Sucre: ['40 g', '20 g', '80 g'], 'Œuf entier': ['1', '1', '2'], Beurre: ['100 g', '50 g', '200 g'], Kirsch: ['1 c. à soupe', '½ c. à soupe', '2 c. à soupe'],
+      'Farine (plan)': ['un peu', 'un peu', 'un peu'], 'Huile de friture': ['1 l', '1 l', '1 l'], 'Sucre glace': ['un peu', 'un peu', 'un peu'],
+    },
+    etapes: [[], [], [], ['30:00'], [], []], facultatifs: ['Kirsch'],
+    courses: ['Beurre doux 100 g', 'Lait entier 200 ml', 'Œufs 1', 'Farine de blé T45 ou T55 500 g + un peu', 'Huile de friture 1 l', 'Sel 1 c. à café', 'Sucre 40 g', 'Sucre glace un peu', 'Levure boulangère fraîche 21 g', 'Kirsch facultatif 1 c. à soupe'],
+    textes: [/Huile : 170 °C/, /: 35 °C/, /Les 170 °C viennent de 750g/, /un demi-cube de 42 g/],
+    sources: ['https://jevaisvouscuisiner.com/beignets-de-carnaval-alsaciens-fasnachtskiechle/01/2020/', 'https://www.750g.com/beignets-de-carnaval-dalsace-les-fasenachtskiechle-r41886.htm'],
+  },
+  {
+    id: 'panna-cotta-agrumes', nom: 'Panna cotta aux agrumes', categorie: 'Pâtisserie italienne', tailles: [4, 2, 8], temps: '4 h 50',
+    quantites: {
+      'Crème liquide entière': ['500 ml', '250 ml', '1 l'], 'Lait entier': ['100 ml', '50 ml', '200 ml'], 'Sucre glace': ['120 g', '60 g', '240 g'], 'Gélatine en feuilles': ['8 g', '4 g', '16 g'], 'Gousse de vanille': ['1 gousse', '½ gousse', '2 gousses'],
+      Oranges: ['2', '1', '4'], 'Citrons verts': ['2', '1', '4'], Citrons: ['2', '1', '4'], 'Sucre de canne': ['150 g', '75 g', '300 g'], 'Menthe fraîche': ['quelques feuilles', 'quelques feuilles', 'quelques feuilles'],
+    },
+    etapes: [['1:00:00'], ['10:00'], [], ['3:00:00'], [], []], facultatifs: [],
+    courses: ['Citrons 2', 'Citrons verts 2', 'Menthe fraîche quelques feuilles', 'Oranges 2', 'Crème liquide entière 500 ml', 'Lait entier 100 ml', 'Cassonade (sucre roux) 150 g', 'Sucre glace 120 g', 'Gélatine 8 g', 'Vanille (gousse ou extrait) 1 gousse'],
+    textes: [/4 feuilles de 2 g/, /sans le blanc, qui est amer/, /ne dit pas combien de temps réduire la sauce/],
+    sources: ['https://www.parmalat.it/chef/ricette/panna-cotta-agli-agrumi', 'https://www.giallozafferano.it/creators/panna-cotta-agli-agrumi-ecco-il-dolce-fresco-e-veloce-dell-estate'],
+  },
+  {
+    id: 'souffle-grand-marnier', nom: 'Soufflé au Grand Marnier', categorie: 'Pâtisserie française', tailles: [6, 3, 12], temps: '35 min + refroidissement',
+    quantites: {
+      Lait: ['500 ml', '250 ml', '1 l'], 'Jaunes d\'œufs': ['5', '3', '10'], 'Fécule de pomme de terre': ['40 g', '20 g', '80 g'], Sucre: ['90 g', '45 g', '180 g'], 'Grand Marnier': ['60 ml', '30 ml', '105 ml'], 'Blancs d\'œufs': ['8', '4', '16'], 'Sucre (blancs)': ['50 g', '25 g', '100 g'],
+      Beurre: ['un peu', 'un peu', 'un peu'], 'Sucre (ramequins)': ['20 g', '10 g', '40 g'], 'Sucre glace': ['un peu', 'un peu', 'un peu'], 'Grand Marnier (service)': ['selon le goût', 'selon le goût', 'selon le goût'],
+    },
+    etapes: [[], ['02:00'], [], [], [], [], ['10:00']], facultatifs: ['Grand Marnier'],
+    courses: ['Beurre doux un peu', 'Lait entier 500 ml', 'Œufs pour 8 blancs et 5 jaunes 8', 'Fécule de pomme de terre 40 g', 'Sucre 160 g', 'Sucre glace un peu', 'Grand Marnier 60 ml + selon le goût'],
+    textes: [/Four : 190 °C/, /diamètre non donné par la source/, /sans ouvrir la porte/, /Le soufflé cuit ne se garde pas/],
+    sources: ['https://fr.gaultmillau.com/fr/news/109-la-recette-d-emeric-corbon-le-jas', 'https://www.cours-de-cuisine-paris.fr/recettes/souffle-grand-marnier-orange', 'https://www.meilleurduchef.com/fr/recette/souffle-grand-marnier.html'],
+  },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
 export const LAIT_ET_OEUFS = [
@@ -509,10 +597,12 @@ export const LAIT_ET_OEUFS = [
   ['Crème pâtissière à la vanille', ['Maïzena (fécule de maïs)', 'Vanille']],
   ['Clafoutis aux cerises', ['Cerises', 'Beurre']],
   ['Madeleines', ['Beurre', 'Levure chimique']],
+  ['Crêpes Suzette', ['Beurre', 'Oranges']], // Grand Marnier facultatif
   ['Sablés bretons', ['Beurre demi-sel', 'Levure chimique']],
   ['Fondant au chocolat', ['Chocolat noir', 'Beurre']],
   ['Quatre-quarts', ['Beurre', 'Levure chimique']],
   ['Tarte Tatin', ['Beurre', 'Pommes']],
+  ['Soufflé au Grand Marnier', ['Fécule de pomme de terre', 'Grand Marnier', 'Sucre glace']],
   ['Gâteau basque à la crème', ['Beurre', 'Levure chimique', 'Vanille']],
   ['Brioche aux pralines roses', ['Levure boulangère', 'Beurre', 'Pralines roses']],
   ['Crostata à la confiture', ['Beurre', 'Citrons', 'Confiture d\'abricots']],
@@ -524,10 +614,11 @@ export const LAIT_ET_OEUFS = [
   ['Tarte aux pommes', ['Beurre', 'Pommes', 'Citrons']],
   ['Mousse au citron', ['Citrons', 'Beurre', 'Gélatine']],
   ['Panna cotta à la vanille', ['Crème liquide entière', 'Gélatine', 'Vanille']],
-] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli, cookies, pastiera, fraisier, profiteroles, merveilles et bavarois (sans compter sa génoise facultative) : quatre manquants ou plus, au-delà de la limite affichée
+] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli, cookies, pastiera, fraisier, profiteroles, merveilles, tartes aux poires et au citron, bugnes, beignets, panna cotta aux agrumes et bavarois (sans compter sa génoise facultative) : quatre manquants ou plus, au-delà de la limite affichée
 /** Un seul produit coché : [identifiant, nom affiché, recettes]. */
 export const SEULS = [
-  ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']], ['Brownie aux noix', ['Beurre', 'Œufs entiers', 'Noix']], ['Bûche de Noël au chocolat', ['Œufs entiers', 'Beurre', 'Sucre glace']]]],
+  ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']], ['Orangettes au chocolat', ['Oranges', 'Beurre']], ['Brownie aux noix', ['Beurre', 'Œufs entiers', 'Noix']], ['Bûche de Noël au chocolat', ['Œufs entiers', 'Beurre', 'Sucre glace']]]],
+  ['oranges', 'Oranges', [['Orangettes au chocolat', ['Chocolat noir', 'Beurre']], ['Crêpes Suzette', ['Œufs entiers', 'Lait', 'Beurre']]]],
   ['fraises', 'Fraises', []], // tiramisu : quatre manquants ; fraisier : six
   ['noix', 'Noix', [['Brownie aux noix', ['Chocolat noir', 'Beurre', 'Œufs entiers']]]],
   ['cerises', 'Cerises', [['Clafoutis aux cerises', ['Œufs entiers', 'Lait', 'Beurre']]]],
@@ -546,4 +637,6 @@ export const SAISONS = {
   'tarte-aux-pommes': 'août à avril', 'crumble-aux-pommes': 'août à avril', 'tarte-tatin': 'août à avril',
   'mousse-au-citron': 'janvier et février', 'clafoutis-cerises': 'juin et juillet',
   fraisier: 'mai à juillet', 'tiramisu-fraises': 'mai à juillet', 'bavarois-fruits-rouges': 'juin à août',
+  'tarte-poires-amandes': 'août à mars', 'tarte-citron': 'janvier et février', 'orangettes-chocolat': 'janvier à mars', 'crepes-suzette': 'janvier à mars',
+  'bugnes-lyonnaises': 'janvier à mars', 'beignets-carnaval': 'janvier à mars', 'panna-cotta-agrumes': 'janvier et février', // bugnes et beignets : période du Carnaval
 }
