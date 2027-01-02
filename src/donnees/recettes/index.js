@@ -50,6 +50,7 @@ import bugnesLyonnaises from './bugnes-lyonnaises.js'
 import beignetsCarnaval from './beignets-carnaval.js'
 import pannaCottaAgrumes from './panna-cotta-agrumes.js'
 import souffleGrandMarnier from './souffle-grand-marnier.js'
+import papassini from './papassini.js'
 
 export const RECETTES = [
   cremePatissiere,
@@ -102,4 +103,5 @@ export const RECETTES = [
   beignetsCarnaval,
   pannaCottaAgrumes,
   souffleGrandMarnier,
+  papassini,
 ]

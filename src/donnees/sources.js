@@ -25,4 +25,9 @@ export const SOURCES = [
     url: 'https://fr.aleteia.org/2017/02/27/recette-bugnes-mardi-gras/',
     usage: 'Période du Carnaval, pour la saison des bugnes et des beignets.',
   },
+  {
+    titre: 'I dolci di Natale sardi (en italien)', auteur: 'L\'Unione Sarda',
+    url: 'https://www.unionesarda.it/bella-sardegna/ricette-sarde/i-dolci-di-natale-sardi-ecco-quelli-piu-famosi-e-gustosi-r3d21vzg',
+    usage: 'Papassini à Noël, pour leur saison. Leur fiche cite la source pour la Toussaint.',
+  },
 ]

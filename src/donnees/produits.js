@@ -70,6 +70,7 @@ export const PRODUITS = {
   'sucre-vanille': { nom: 'Sucre vanillé', rayon: 'aides', regle: 'arome' },
   'pate-amande': { nom: 'Pâte d\'amande', rayon: 'aides', allergenes: ['fruits-a-coque'] },
   'fleur-oranger': { nom: 'Eau de fleur d\'oranger', rayon: 'aides', regle: 'arome', synonymes: ['fleur d\'oranger'] },
+  'perles-sucre': { nom: 'Perles de sucre colorées', rayon: 'aides', allergenesPossibles: ['lait', 'soja'], synonymes: ['vermicelles colorés'] },
   'amande-amere': { nom: 'Arôme d\'amande amère', rayon: 'aides', regle: 'arome' },
 
   'poudre-amandes': { ...COQUE, nom: 'Poudre d\'amandes', synonymes: ['amandes en poudre'] },
@@ -80,6 +81,7 @@ export const PRODUITS = {
   'orange-confite': { nom: 'Écorces d\'orange confites', rayon: 'fruits-secs', allergenesPossibles: ['sulfites'], synonymes: ['orange confite'] },
   noisettes: { ...COQUE, nom: 'Noisettes' },
   noix: { ...COQUE, nom: 'Noix' },
+  'raisins-secs': { nom: 'Raisins secs', rayon: 'fruits-secs', allergenesPossibles: ['sulfites'], synonymes: ['raisins sultanines'] },
   pignons: { nom: 'Pignons de pin', rayon: 'fruits-secs' }, // hors de la liste réglementaire des fruits à coque
 
   pommes: { ...FRUIT, nom: 'Pommes' },
@@ -99,6 +101,7 @@ export const PRODUITS = {
   kirsch: { nom: 'Kirsch', rayon: 'boissons', regle: 'arome' },
   'grand-marnier': { nom: 'Grand Marnier', rayon: 'boissons', regle: 'arome', synonymes: ['liqueur d\'orange'] },
   'alcool-poire': { nom: 'Alcool de poire', rayon: 'boissons', regle: 'arome', synonymes: ['eau-de-vie de poire'] },
+  vernaccia: { nom: 'Vernaccia di Oristano ou autre vin de dessert', rayon: 'boissons', allergenes: ['sulfites'], synonymes: ['vernaccia', 'vin de dessert'] },
   marsala: { nom: 'Marsala', rayon: 'boissons', allergenes: ['sulfites'] },
   'glace-vanille': { nom: 'Glace à la vanille', rayon: 'surgeles', allergenes: ['lait'], allergenesPossibles: ['oeufs', 'soja', 'fruits-a-coque'] },
   feve: { nom: 'Fève', rayon: 'divers' },

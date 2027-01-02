@@ -587,6 +587,18 @@ export const ATTENDUS = [
     textes: [/Four : 190 °C/, /diamètre non donné par la source/, /sans ouvrir la porte/, /Le soufflé cuit ne se garde pas/],
     sources: ['https://fr.gaultmillau.com/fr/news/109-la-recette-d-emeric-corbon-le-jas', 'https://www.cours-de-cuisine-paris.fr/recettes/souffle-grand-marnier-orange', 'https://www.meilleurduchef.com/fr/recette/souffle-grand-marnier.html'],
   },
+  {
+    id: 'papassini', nom: 'Papassini', categorie: 'Pâtisserie italienne', tailles: [90, 30, 180], temps: '7 h 38 à 8 h 40 + refroidissement',
+    quantites: {
+      'Farine 00 ou T45': ['1 kg', '333 g', '2 kg'], Saindoux: ['300 g', '100 g', '600 g'], Sucre: ['250 g', '83 g', '500 g'], 'Levure chimique': ['20 g', '6,7 g', '38 g'], 'Sel fin': ['10 g', '3,3 g', '17,5 g'], 'Œufs entiers': ['5 à 6', '2', '10 à 12'], 'Orange non traitée': ['1', '½', '2'],
+      'Raisins secs': ['200 g', '67 g', '400 g'], 'Vernaccia di Oristano ou autre vin de dessert': ['20 g', '6,7 g', '40 g'], Amandes: ['200 g', '67 g', '400 g'], 'Cerneaux de noix': ['100 g', '33 g', '200 g'],
+      'Blanc d\'œuf pasteurisé': ['20 g', '6,7 g', '40 g'], 'Sucre glace': ['120 g', '40 g', '240 g'], 'Perles de sucre colorées': ['100 g', '33 g', '200 g'],
+    },
+    etapes: [['10:00'], [], [], [], ['13:00'], [], [], ['7:00:00']], facultatifs: [],
+    courses: ['Oranges 1', 'Œufs 6 + 20 g de blancs d\'œufs', 'Saindoux 300 g', 'Farine de blé T45 ou T55 1 kg', 'Sel 10 g', 'Sucre 250 g', 'Sucre glace 120 g', 'Levure chimique 20 g', 'Perles de sucre colorées 100 g', 'Amandes 200 g', 'Noix 100 g', 'Raisins secs 200 g', 'Vernaccia di Oristano ou autre vin de dessert 20 g'],
+    textes: [/Four, chaleur statique : 185 °C/, /à 1 cm d'épaisseur/, /losanges de 3 × 5 cm/, /régler le four à 175 °C/, /Une semaine en boîte en métal/, /ne dit pas comment griller les fruits secs/],
+    sources: ['https://www.scattidigusto.it/papassini-ricetta-tradizionale-del-dolce-della-sardegna', 'https://files.regione.sardegna.it/squidex/api/assets/redazionaleras/118166ef-15a1-4eba-969d-cf1c87123b8f/7.-schede-categoria-paste-fresche-e-prodotti-della-panetteria-della-pasticceria-della-biscotteria-e-della-confetteria.pdf', 'https://blog.giallozafferano.it/ilchiccodimais/papassini-o-pabassinos-ricetta-sarda/', 'https://blog.giallozafferano.it/cuochinprogress/ricetta-papassini-sardi/'],
+  },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
 export const LAIT_ET_OEUFS = [
@@ -614,7 +626,7 @@ export const LAIT_ET_OEUFS = [
   ['Tarte aux pommes', ['Beurre', 'Pommes', 'Citrons']],
   ['Mousse au citron', ['Citrons', 'Beurre', 'Gélatine']],
   ['Panna cotta à la vanille', ['Crème liquide entière', 'Gélatine', 'Vanille']],
-] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli, cookies, pastiera, fraisier, profiteroles, merveilles, tartes aux poires et au citron, bugnes, beignets, panna cotta aux agrumes et bavarois (sans compter sa génoise facultative) : quatre manquants ou plus, au-delà de la limite affichée
+] // choux à la crème, éclair, torta, galette, Paris-Brest, mille-feuille, religieuse, opéra, saint-honoré, cannoli, cookies, pastiera, fraisier, profiteroles, merveilles, tartes aux poires et au citron, bugnes, beignets, panna cotta aux agrumes, papassini et bavarois (sans compter sa génoise facultative) : quatre manquants ou plus, au-delà de la limite affichée
 /** Un seul produit coché : [identifiant, nom affiché, recettes]. */
 export const SEULS = [
   ['chocolat-noir', 'Chocolat noir', [['Fondant au chocolat', ['Beurre', 'Œufs entiers']], ['Orangettes au chocolat', ['Oranges', 'Beurre']], ['Brownie aux noix', ['Beurre', 'Œufs entiers', 'Noix']], ['Bûche de Noël au chocolat', ['Œufs entiers', 'Beurre', 'Sucre glace']]]],
@@ -639,4 +651,5 @@ export const SAISONS = {
   fraisier: 'mai à juillet', 'tiramisu-fraises': 'mai à juillet', 'bavarois-fruits-rouges': 'juin à août',
   'tarte-poires-amandes': 'août à mars', 'tarte-citron': 'janvier et février', 'orangettes-chocolat': 'janvier à mars', 'crepes-suzette': 'janvier à mars',
   'bugnes-lyonnaises': 'janvier à mars', 'beignets-carnaval': 'janvier à mars', 'panna-cotta-agrumes': 'janvier et février', // bugnes et beignets : période du Carnaval
+  papassini: 'novembre et décembre', // de la Toussaint à Noël
 }
