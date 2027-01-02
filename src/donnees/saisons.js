@@ -67,8 +67,9 @@ export const FRAIS = {
   'panna-cotta-agrumes': ['oranges', 'citrons'], // pas de mois du citron vert dans ce calendrier
   'souffle-grand-marnier': [],
   papassini: [], // voir MOIS_FETES
+  'mostaccioli-oristano': [], // zeste de citron ; voir MOIS_FETES
 }
 
 /** Pâtisseries d'une fête : saison de la tradition, non d'un produit. Carnaval : de l'Épiphanie au mercredi des Cendres, en février ou en mars. */
 const CARNAVAL = [1, 2, 3]
-export const MOIS_FETES = { 'bugnes-lyonnaises': CARNAVAL, 'beignets-carnaval': CARNAVAL, papassini: [11, 12] } // papassini : de la Toussaint à Noël
+export const MOIS_FETES = { 'bugnes-lyonnaises': CARNAVAL, 'beignets-carnaval': CARNAVAL, papassini: [11, 12], 'mostaccioli-oristano': [11, 12] } // biscuits sardes : de la Toussaint à Noël

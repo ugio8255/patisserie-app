@@ -64,6 +64,7 @@ export const PRODUITS = {
   'huile-neutre': { nom: 'Huile neutre', rayon: 'epicerie' },
   'huile-friture': { nom: 'Huile de friture', rayon: 'epicerie', regle: 'fixe' }, // un bain sert à plusieurs fournées
   'levure-chimique': { nom: 'Levure chimique', rayon: 'aides', regle: 'levure', allergenesPossibles: ['gluten'] },
+  bicarbonate: { nom: 'Bicarbonate de soude alimentaire', rayon: 'aides', regle: 'levure', synonymes: ['bicarbonate', 'bicarbonate de soude'] },
   'levure-boulangere': { nom: 'Levure boulangère', rayon: 'aides', regle: 'levure', achat: 'Levure boulangère fraîche', synonymes: ['levure de boulanger', 'levure fraîche'] },
   'praline-noisette': { nom: 'Pâte de praliné noisette', rayon: 'aides', allergenes: ['fruits-a-coque'], allergenesPossibles: ['lait', 'soja'], synonymes: ['praliné', 'pâte de praliné'] },
   gelatine: { nom: 'Gélatine', rayon: 'aides', regle: 'gelatine' },

@@ -599,6 +599,17 @@ export const ATTENDUS = [
     textes: [/Four : 180 °C/, /à 1 ou 2 cm d'épaisseur/, /contenance du verre non donnée/, /non chiffré dans la vidéo : quantité de la pâtisserie Tesi/, /Une semaine en boîte en métal/],
     sources: ['https://www.youtube.com/watch?v=-ofutBD2XhA', 'https://www.scattidigusto.it/papassini-ricetta-tradizionale-del-dolce-della-sardegna', 'https://files.regione.sardegna.it/squidex/api/assets/redazionaleras/118166ef-15a1-4eba-969d-cf1c87123b8f/7.-schede-categoria-paste-fresche-e-prodotti-della-panetteria-della-pasticceria-della-biscotteria-e-della-confetteria.pdf', 'https://blog.giallozafferano.it/ilchiccodimais/papassini-o-pabassinos-ricetta-sarda/'],
   },
+  {
+    id: 'mostaccioli-oristano', nom: 'Mostaccioli d\'Oristano', categorie: 'Pâtisserie italienne', tailles: [2, 1, 4], temps: '49 h + refroidissement + séchage du glaçage',
+    quantites: {
+      'Farine 00 ou T45': ['500 g', '250 g', '1 kg'], Sucre: ['500 g', '250 g', '1 kg'], 'Levure boulangère fraîche': ['20 g', '10 g', '38 g'], 'Eau tiède': ['quantité non donnée', 'quantité non donnée', 'quantité non donnée'], 'Citron non traité': ['1', '½', '2'],
+      'Bicarbonate de soude alimentaire': ['1 c. à café', '½ c. à café', '2 c. à café'], 'Cannelle en poudre': ['1 c. à café', '½ c. à café', '1 ¾ c. à café'], 'Farine (plan)': ['un peu', 'un peu', 'un peu'], 'Sucre glace': ['250 g', '125 g', '500 g'], Eau: ['40 ml', '20 ml', '80 ml'],
+    },
+    etapes: [[], [], ['48:00:00'], [], ['15:00'], [], [], []], facultatifs: [],
+    courses: ['Citrons 1', 'Cannelle 1 c. à café', 'Farine de blé T45 ou T55 500 g + un peu', 'Sucre 500 g', 'Sucre glace 250 g', 'Bicarbonate de soude alimentaire 1 c. à café', 'Levure boulangère fraîche 20 g'],
+    textes: [/Four : 180 °C/, /à un demi-centimètre d'épaisseur/, /linge humide/, /Pas de miel, d'amandes ni d'orange/, /boîte hermétique, à l'abri de l'humidité/],
+    sources: ['https://blog.cookaround.com/ilmondodiramyfood/ricetta-mostaccioli-oristanesi/', 'https://www.unionesarda.it/bella-sardegna/ricette-sarde/i-dolci-di-natale-sardi-ecco-quelli-piu-famosi-e-gustosi-r3d21vzg', 'https://files.regione.sardegna.it/squidex/api/assets/redazionaleras/118166ef-15a1-4eba-969d-cf1c87123b8f/7.-schede-categoria-paste-fresche-e-prodotti-della-panetteria-della-pasticceria-della-biscotteria-e-della-confetteria.pdf', 'https://saperesapori.substack.com/p/i-mostaccioli-di-oristano', 'https://oubliettemagazine.com/2026/02/23/mostaccioli-storia-curiosita-e-ricetta-degli-antichi-dolci-della-vendemmia/'],
+  },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
 export const LAIT_ET_OEUFS = [
@@ -651,5 +662,5 @@ export const SAISONS = {
   fraisier: 'mai à juillet', 'tiramisu-fraises': 'mai à juillet', 'bavarois-fruits-rouges': 'juin à août',
   'tarte-poires-amandes': 'août à mars', 'tarte-citron': 'janvier et février', 'orangettes-chocolat': 'janvier à mars', 'crepes-suzette': 'janvier à mars',
   'bugnes-lyonnaises': 'janvier à mars', 'beignets-carnaval': 'janvier à mars', 'panna-cotta-agrumes': 'janvier et février', // bugnes et beignets : période du Carnaval
-  papassini: 'novembre et décembre', // de la Toussaint à Noël
+  papassini: 'novembre et décembre', 'mostaccioli-oristano': 'novembre et décembre', // de la Toussaint à Noël
 }

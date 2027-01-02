@@ -78,7 +78,7 @@ export default function Aide({ etat, maj }) {
           <li>Farine, sucre, beurre, œufs, lait, chocolat, fruits secs et conserves ne comptent pas. Une recette sans ingrédient frais de saison est faisable toute l'année : le filtre la montre à part, après celles du mois.</li>
           <li>Un fruit qui parfume seulement ne compte pas non plus : zeste, cuillère de jus, décor facultatif.</li>
           <li>Fruits rouges : mois communs à la framboise, à la groseille et au cassis. Surgelés, ils se trouvent toute l'année.</li>
-          <li>Bugnes et beignets de carnaval suivent la tradition, non un produit : de janvier à mars, de l'Épiphanie au Carême. Papassini aussi : novembre et décembre, de la Toussaint à Noël.</li>
+          <li>Bugnes et beignets de carnaval suivent la tradition, non un produit : de janvier à mars, de l'Épiphanie au Carême. Papassini et mostaccioli aussi : novembre et décembre, de la Toussaint à Noël.</li>
           <li>Ce sont des repères : la récolte varie selon la région, la variété et l'année.</li>
         </ul>
       </section>

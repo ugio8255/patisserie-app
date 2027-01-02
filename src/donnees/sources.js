@@ -28,6 +28,6 @@ export const SOURCES = [
   {
     titre: 'I dolci di Natale sardi (en italien)', auteur: 'L\'Unione Sarda',
     url: 'https://www.unionesarda.it/bella-sardegna/ricette-sarde/i-dolci-di-natale-sardi-ecco-quelli-piu-famosi-e-gustosi-r3d21vzg',
-    usage: 'Papassini à Noël, pour leur saison. Leur fiche cite la source pour la Toussaint.',
+    usage: 'Papassini et mostaccioli à Noël, pour leur saison. La fiche des papassini cite la source pour la Toussaint.',
   },
 ]

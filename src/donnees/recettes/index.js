@@ -51,6 +51,7 @@ import beignetsCarnaval from './beignets-carnaval.js'
 import pannaCottaAgrumes from './panna-cotta-agrumes.js'
 import souffleGrandMarnier from './souffle-grand-marnier.js'
 import papassini from './papassini.js'
+import mostaccioliOristano from './mostaccioli-oristano.js'
 
 export const RECETTES = [
   cremePatissiere,
@@ -104,4 +105,5 @@ export const RECETTES = [
   pannaCottaAgrumes,
   souffleGrandMarnier,
   papassini,
+  mostaccioliOristano,
 ]
