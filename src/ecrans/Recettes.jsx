@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { CATEGORIES } from '../donnees/categories.js'
 import { ALLERGENES, DIFFICULTES, DUREES_FILTRE, REGIMES } from '../donnees/referentiels.js'
 import { Liste, Pastilles } from '../champs.jsx'
+import { useMois } from '../crochets.js'
 import { MENU } from '../menu.js'
 import { FILTRES, filtrer, plageTotale } from '../lib/recettes.js'
 import { fmtDuree, fmtPlage } from '../lib/format.js'
+import { nomMois, touteLAnnee } from '../lib/saisons.js'
 import { nomDe } from '../lib/texte.js'
 
 export function Etoile({ r, etat, maj }) {
@@ -34,12 +36,19 @@ const Cartes = ({ recettes, ...props }) => (
 
 export default function Recettes({ etat, maj }) {
   const [recherche, setRecherche] = useState('')
+  const mois = useMois()
   const f = CATEGORIES.some((c) => c.id === etat.filtres.categorie) ? etat.filtres : { ...etat.filtres, categorie: '' }
   const regler = (v) => maj({ filtres: { ...f, ...v } })
   const actifs = [f.temps, f.difficulte, f.favoris].filter(Boolean).length + f.regimes.length + f.sans.length
-  const resultats = filtrer(MENU, { ...f, recherche, favorisIds: etat.favoris })
-  const parcourir = !recherche.trim() && !actifs && !f.categorie
+  const resultats = filtrer(MENU, { ...f, recherche, favorisIds: etat.favoris, mois })
+  const parcourir = !recherche.trim() && !actifs && !f.categorie && !f.saison
   const vide = !MENU.length || (f.categorie && !MENU.some((r) => r.categories.includes(f.categorie)))
+
+  // Filtre de saison : d'abord les recettes aux produits du mois, puis celles faisables toute l'année.
+  const titre = f.categorie ? nomDe(CATEGORIES, f.categorie) : 'Résultats'
+  const groupes = f.saison ? [
+    [`De saison en ${nomMois(mois)}`, resultats.filter((r) => !touteLAnnee(r))], ['Toute l\'année', resultats.filter(touteLAnnee)],
+  ].filter(([, recettes]) => recettes.length) : [[titre, resultats]]
 
   return (
     <>
@@ -50,6 +59,7 @@ export default function Recettes({ etat, maj }) {
         </label>
         <Liste label="Catégorie" valeur={f.categorie} onChange={(categorie) => regler({ categorie })}
           options={[{ id: '', nom: 'Toutes les catégories' }, ...CATEGORIES]} />
+        <Pastilles legende={`Saison : ${nomMois(mois)}`} options={[{ id: 'saison', nom: 'De saison ce mois-ci' }]} valeurs={f.saison ? ['saison'] : []} onChange={(v) => regler({ saison: v.length > 0 })} />
         <details>
           <summary>Filtres{actifs > 0 && ` (${actifs})`}</summary>
           <div className="contenu">
@@ -63,7 +73,7 @@ export default function Recettes({ etat, maj }) {
             <p className="aide">Les filtres lisent les ingrédients déclarés. En cas d'allergie, vérifier aussi l'étiquette de chaque produit.</p>
           </div>
         </details>
-        {(actifs > 0 || f.categorie) && <button type="button" className="lien" onClick={() => maj({ filtres: { ...FILTRES } })}>Effacer les filtres</button>}
+        {(actifs > 0 || f.categorie || f.saison) && <button type="button" className="lien" onClick={() => maj({ filtres: { ...FILTRES } })}>Effacer les filtres</button>}
       </section>
 
       {parcourir ? CATEGORIES.map((c) => {
@@ -75,11 +85,10 @@ export default function Recettes({ etat, maj }) {
           </section>
         )
       }) : (
-        <section aria-live="polite">
-          <h2>{f.categorie ? nomDe(CATEGORIES, f.categorie) : 'Résultats'}</h2>
-          {resultats.length ? <Cartes recettes={resultats} etat={etat} maj={maj} />
-            : <p className="aide">{vide ? 'Recettes à venir' : 'Aucune recette ne correspond.'}</p>}
-        </section>
+        <div className="contenu" aria-live="polite">
+          {resultats.length ? groupes.map(([nom, recettes]) => <section key={nom}><h2>{nom}</h2><Cartes recettes={recettes} etat={etat} maj={maj} /></section>)
+            : <section><h2>{titre}</h2><p className="aide">{vide ? 'Recettes à venir' : 'Aucune recette ne correspond.'}</p></section>}
+        </div>
       )}
       <a className="lien" href="#/moules">Mes moules{etat.moules.length > 0 && ` (${etat.moules.length})`}</a>
     </>

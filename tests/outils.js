@@ -159,3 +159,37 @@ export async function verifierEcrans(page) {
     await page.getByRole('heading', { name: repere }).waitFor()
   }
 }
+
+/** Date du téléphone forcée : filtre de saison, recherche, catégorie, puis la ligne « Saison » de chaque fiche. */
+export async function verifierSaisons(navigateur, adresse, attendus, saisons) {
+  const contexte = await navigateur.newContext(MOBILE)
+  const page = await contexte.newPage()
+  page.setDefaultTimeout(10000)
+  const ids = () => page.locator('.cartes a').evaluateAll((l) => l.map((e) => e.getAttribute('href').split('/').at(-1)))
+  const duMois = { 1: ['tarte-aux-pommes', 'mousse-au-citron', 'crumble-aux-pommes', 'tarte-tatin'], 6: ['clafoutis-cerises', 'fraisier', 'bavarois-fruits-rouges', 'tiramisu-fraises'], 10: ['tarte-aux-pommes', 'crumble-aux-pommes', 'tarte-tatin'] }
+  const annee = attendus.map((a) => a.id).filter((id) => !saisons[id])
+  const filtre = page.getByRole('checkbox', { name: 'De saison ce mois-ci', exact: true })
+  for (const [mois, nom] of [[1, 'janvier'], [6, 'juin'], [10, 'octobre']]) {
+    await page.clock.setFixedTime(new Date(2027, mois - 1, 15, 12))
+    await page.goto('about:blank')
+    await page.goto(`${adresse}#/recettes`)
+    await page.getByText(`Saison : ${nom}`, { exact: true }).waitFor()
+    await filtre.check()
+    assert.deepEqual(await page.locator('main h2').allTextContents(), [`De saison en ${nom}`, 'Toute l\'année'])
+    assert.deepEqual(await ids(), [...duMois[mois], ...annee], nom)
+    assert.ok((await page.locator('.pastilles span', { hasText: 'De saison' }).boundingBox()).height >= 44)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0)
+  }
+  await page.getByRole('searchbox').fill('pommes')
+  assert.deepEqual(await ids(), duMois[10])
+  await page.getByLabel('Catégorie').selectOption('Fêtes')
+  await page.getByText('Aucune recette ne correspond.').waitFor()
+  await page.getByRole('button', { name: 'Effacer les filtres' }).click()
+  assert.equal(await filtre.isChecked(), false)
+  for (const { id } of attendus) {
+    await page.evaluate((x) => { location.hash = `#/recette/${x}` }, id)
+    await page.getByRole('heading', { level: 1, name: attendus.find((a) => a.id === id).nom, exact: true }).waitFor()
+    await page.getByText(`Saison : ${saisons[id] ?? 'Toute l\'année'}`, { exact: true }).waitFor()
+  }
+  await contexte.close()
+}

@@ -34,7 +34,8 @@ Chaque envoi sur `master` lance les tests, puis publie sur GitHub Pages.
 | Ingrédient utilisable, rayon, allergènes, règle de recalcul | `src/donnees/produits.js` |
 | Rayon, unité | `src/donnees/referentiels.js` |
 | Forme de moule | `FORMES` dans `src/lib/moules.js`, et `DIMS` dans `src/ecrans/Moules.jsx` |
-| Recette | `src/donnees/recettes/<identifiant>.js`, puis `RECETTES` dans `index.js` |
+| Recette | `src/donnees/recettes/<identifiant>.js`, puis `RECETTES` dans `index.js`, puis `FRAIS` dans `src/donnees/saisons.js` |
+| Mois de saison d'un produit | `MOIS_PRODUITS` dans `src/donnees/saisons.js` |
 
 Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au moins une source liée et si le contrôle ne trouve aucun défaut. Un défaut fait aussi échouer `npm test`, donc la publication. Chaque défaut est nommé.
 
@@ -63,6 +64,10 @@ Chaque recette a aussi ses valeurs attendues dans `tests/attendus.js`, recopiée
 | `notes` | limites de la recette |
 
 « Sans gluten » et « sans lactose » sont déduits des ingrédients, jamais déclarés.
+
+### Saison
+
+`FRAIS` donne les ingrédients frais principaux de chaque recette, `[]` pour « toute l'année » : une recette oubliée fait échouer `npm test`. La saison est faite des mois communs à ces ingrédients. Les mois viennent de l'ADEME ou du ministère de l'Agriculture, jamais d'une estimation. Zestes, cuillères de jus et décors facultatifs ne comptent pas.
 
 ### Ingrédient
 

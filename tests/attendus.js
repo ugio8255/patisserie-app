@@ -540,3 +540,10 @@ export const SEULS = [
   ['confiture-abricot', 'Confiture d\'abricots', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Citrons']]]],
   ['citrons', 'Citrons', [['Crostata à la confiture', ['Beurre', 'Œufs entiers', 'Confiture d\'abricots']], ['Tarte Tatin', ['Beurre', 'Œufs entiers', 'Pommes']], ['Tarte aux pommes', ['Beurre', 'Œufs entiers', 'Pommes']], ['Mousse au citron', ['Œufs entiers', 'Beurre', 'Gélatine']]]],
 ]
+
+/** Recettes saisonnières, d'après le calendrier de l'ADEME. Toutes les autres : « Toute l'année ». */
+export const SAISONS = {
+  'tarte-aux-pommes': 'août à avril', 'crumble-aux-pommes': 'août à avril', 'tarte-tatin': 'août à avril',
+  'mousse-au-citron': 'janvier et février', 'clafoutis-cerises': 'juin et juillet',
+  fraisier: 'mai à juillet', 'tiramisu-fraises': 'mai à juillet', 'bavarois-fruits-rouges': 'juin à août',
+}

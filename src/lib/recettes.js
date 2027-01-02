@@ -4,6 +4,7 @@ import { PRODUITS } from '../donnees/produits.js'
 import { ALLERGENES, DIFFICULTES, RAYONS, UNITES } from '../donnees/referentiels.js'
 import { METHODES, defautsMoule } from './moules.js'
 import { REGLES, recalculer } from './recalcul.js'
+import { deSaison } from './saisons.js'
 import { normaliser } from './texte.js'
 
 const texte = (x) => typeof x === 'string' && x.trim() !== ''
@@ -173,9 +174,10 @@ export const tempsTotal = (r) => (r.temps.attentes?.length ? Infinity : plageTot
 /** Quantité de référence : des portions, ou « rendement » (g de crème, fonds de tarte). */
 export const rendementDe = (r) => ({ nom: 'portion', pluriel: 'portions', pas: 1, max: 50, texte: `${r.portions} portions`, ...r.rendement })
 
-export const FILTRES = { categorie: '', temps: 0, difficulte: '', regimes: [], sans: [], favoris: false }
+export const FILTRES = { categorie: '', temps: 0, difficulte: '', regimes: [], sans: [], favoris: false, saison: false }
 
-export function filtrer(menu, { recherche = '', favorisIds = [], ...choix } = {}) {
+/** mois (1 à 12) : lu par le filtre de saison seulement. */
+export function filtrer(menu, { recherche = '', favorisIds = [], mois, ...choix } = {}) {
   const f = { ...FILTRES, ...choix }
   const cherches = normaliser(recherche).split(' ').filter(Boolean)
   return menu.filter((r) => {
@@ -188,5 +190,6 @@ export function filtrer(menu, { recherche = '', favorisIds = [], ...choix } = {}
       && f.regimes.every((k) => regimes(r)[k])
       && !f.sans.some((a) => presents.includes(a))
       && (!f.favoris || favorisIds.includes(r.id))
+      && (!f.saison || deSaison(r, mois))
   })
 }

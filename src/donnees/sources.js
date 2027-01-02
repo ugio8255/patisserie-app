@@ -10,4 +10,14 @@ export const SOURCES = [
     url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32011R1169',
     usage: 'Liste des 14 allergènes utilisée par les filtres.',
   },
+  {
+    titre: 'Fruits et légumes de saison', auteur: 'ADEME, Impact CO2',
+    url: 'https://impactco2.fr/outils/fruitsetlegumes',
+    usage: 'Mois de saison des fruits, affichés sur les fiches et lus par le filtre.',
+  },
+  {
+    titre: 'Panier de saison : les produits de l\'hiver', auteur: 'Ministère de l\'Agriculture',
+    url: 'https://agriculture.gouv.fr/panier-de-saison-les-produits-de-lhiver',
+    usage: 'Recoupement pour les agrumes.',
+  },
 ]

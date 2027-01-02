@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { CLE, depart, reparer } from './lib/etat.js'
+import { moisDe } from './lib/saisons.js'
 
 function charger() {
   try {
@@ -35,6 +36,14 @@ export function useRoute() {
   const [ecran = '', id = ''] = hash.replace(/^#\/?/, '').split('/')
   return { ecran: ecran || 'recettes', id }
 }
+
+// Une application installée reste ouverte des jours : le mois est relu à chaque retour au premier plan.
+const suivreRetour = (f) => {
+  document.addEventListener('visibilitychange', f)
+  return () => document.removeEventListener('visibilitychange', f)
+}
+/** Mois courant du téléphone, de 1 à 12. */
+export const useMois = () => useSyncExternalStore(suivreRetour, () => moisDe(new Date()))
 
 /** Heure courante, rafraîchie seulement quand c'est utile. */
 export function useMaintenant(actif) {

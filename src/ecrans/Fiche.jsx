@@ -5,6 +5,7 @@ import { fmtN, fmtPlage, fmtQuantite } from '../lib/format.js'
 import { LIMITES } from '../lib/moules.js'
 import { alternative, appliquerReglage, enPoids, recalculer, texteEtape } from '../lib/recalcul.js'
 import { allergenes, allergenesPossibles, regimes, rendementDe } from '../lib/recettes.js'
+import { ecrireMois, saisonDe } from '../lib/saisons.js'
 import { nomDe } from '../lib/texte.js'
 import { trouver } from '../menu.js'
 import { Etoile, ecrireTotal } from './Recettes.jsx'
@@ -94,6 +95,7 @@ export default function Fiche({ r, etat, maj }) {
           <p>{noms(CATEGORIES, r.categories)}</p>
           <Etoile r={r} etat={etat} maj={maj} />
         </div>
+        <p><b>Saison :</b> {ecrireMois(saisonDe(r))}</p>
         <Definitions paires={[
           ...[['Préparation', 'preparation'], ['Cuisson', 'cuisson'], ['Repos', 'repos']].map(([nom, k]) => [nom, r.temps[k] !== 0 && fmtPlage(r.temps[k])]),
           ['En plus', [...r.temps.plus ?? [], ...r.temps.attentes].join(', ')], ['Total', ecrireTotal(r)], ['Difficulté', nomDe(DIFFICULTES, r.difficulte)],

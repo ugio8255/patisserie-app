@@ -52,6 +52,7 @@ export function reparer(lu) {
       regimes: chaines(f.regimes).filter((id) => REGIMES.some((r) => r.id === id)),
       sans: chaines(f.sans).filter((id) => ALLERGENES.some((a) => a.id === id)),
       favoris: f.favoris === true,
+      saison: f.saison === true,
     },
   }
 }

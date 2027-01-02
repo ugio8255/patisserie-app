@@ -72,6 +72,16 @@ export default function Aide({ etat, maj }) {
         <p>Les filtres de temps ne comptent pas un refroidissement non chiffré. Une recette qui demande une nuit au froid n'apparaît dans aucun filtre de temps.</p>
       </section>
       <section>
+        <h2>Saison</h2>
+        <p>Les mois sont ceux des ingrédients frais principaux, en France métropolitaine. Le filtre « De saison ce mois-ci » suit la date du téléphone.</p>
+        <ul className="puces">
+          <li>Farine, sucre, beurre, œufs, lait, chocolat, fruits secs et conserves ne comptent pas. Une recette sans ingrédient frais de saison est faisable toute l'année : le filtre la montre à part, après celles du mois.</li>
+          <li>Un fruit qui parfume seulement ne compte pas non plus : zeste, cuillère de jus, décor facultatif.</li>
+          <li>Fruits rouges : mois communs à la framboise, à la groseille et au cassis. Surgelés, ils se trouvent toute l'année.</li>
+          <li>Ce sont des repères : la récolte varie selon la région, la variété et l'année.</li>
+        </ul>
+      </section>
+      <section>
         <h2>Changement de moule</h2>
         <p>Chaque recette indique sa méthode, selon le type de préparation.</p>
         <dl>
