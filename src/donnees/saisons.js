@@ -66,7 +66,7 @@ export const FRAIS = {
   'beignets-carnaval': [], // voir MOIS_FETES
   'panna-cotta-agrumes': ['oranges', 'citrons'], // pas de mois du citron vert dans ce calendrier
   'souffle-grand-marnier': [],
-  papassini: [], // zeste d'orange ; voir MOIS_FETES
+  papassini: [], // voir MOIS_FETES
 }
 
 /** Pâtisseries d'une fête : saison de la tradition, non d'un produit. Carnaval : de l'Épiphanie au mercredi des Cendres, en février ou en mars. */

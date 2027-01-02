@@ -115,7 +115,7 @@ test('aucune recette annoncée complète à tort : toutes les combinaisons de se
     'panna-cotta-agrumes': ['creme-liquide', 'lait', 'sucre-glace', 'gelatine', 'vanille', 'oranges', 'citrons-verts', 'citrons', 'cassonade', 'menthe'],
     'souffle-grand-marnier': ['lait', 'jaunes', 'fecule-pomme-de-terre', 'grand-marnier', 'blancs', 'sucre-glace'],
     // 1 kg de farine : plus que la réserve supposée du placard
-    papassini: ['farine', 'saindoux', 'levure-chimique', 'oeufs', 'oranges', 'raisins-secs', 'vernaccia', 'amandes', 'noix', 'blancs', 'sucre-glace', 'perles-sucre'],
+    papassini: ['farine', 'oeufs', 'saindoux', 'raisins-secs', 'noix', 'amandes', 'vin-blanc', 'liqueur-anis', 'graines-anis', 'levure-chimique', 'sucre-glace', 'sambuca', 'perles-sucre'],
   }
   assert.deepEqual(Object.keys(complets), MENU.map((r) => r.id))
   const tous = Object.keys(PRODUITS)
@@ -149,8 +149,8 @@ test('lot complet : courses communes, une ligne par ingrédient', { skip: LOT < 
   assert.equal(new Set(articles.map((x) => x.nom)).size, articles.length)
   const q = (nom) => propre(articles.find((x) => x.nom === nom).quantite)
   assert.equal(q('Lait entier'), '8,3 l + 7 c. à café')
-  assert.equal(q('Œufs'), '201 + 20 g de blancs d\'œufs') // 18, 24, 23, 29, 36, 27, 13 et 25 pour les huit premiers lots, puis 6
-  assert.equal(q('Sucre'), '6,82 kg + 1 c. à café + un peu')
+  assert.equal(q('Œufs'), '199') // 18, 24, 23, 29, 36, 27, 13 et 25 pour les huit premiers lots, puis 4
+  assert.equal(q('Sucre'), '6,97 kg + 1 c. à café + un peu')
   assert.equal(q('Farine de blé T45 ou T55'), '9,04 kg + un peu')
   assert.equal(q('Maïzena (fécule de maïs)'), '475 g')
   assert.equal(q('Citrons'), '21 + selon le goût') // 12 ½ pour les sept premiers lots, puis 1 + 4 + 1 + 2, arrondi au citron entier

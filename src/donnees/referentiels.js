@@ -61,4 +61,6 @@ export const UNITES = {
   feuille: { nom: 'feuille', pluriel: 'feuilles', pas: 0.5 },
   gousse: { nom: 'gousse', pluriel: 'gousses', pas: 0.5 },
   sachet: { nom: 'sachet', pluriel: 'sachets', pas: 0.25 },
+  verre: { nom: 'verre', pluriel: 'verres', pas: 0.25 }, // contenance laissée à la source : jamais converti
+  graine: { nom: 'graine', pluriel: 'graines', pas: 1 },
 }

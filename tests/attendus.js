@@ -588,16 +588,16 @@ export const ATTENDUS = [
     sources: ['https://fr.gaultmillau.com/fr/news/109-la-recette-d-emeric-corbon-le-jas', 'https://www.cours-de-cuisine-paris.fr/recettes/souffle-grand-marnier-orange', 'https://www.meilleurduchef.com/fr/recette/souffle-grand-marnier.html'],
   },
   {
-    id: 'papassini', nom: 'Papassini', categorie: 'Pâtisserie italienne', tailles: [90, 30, 180], temps: '7 h 38 à 8 h 40 + refroidissement',
+    id: 'papassini', nom: 'Papassini', categorie: 'Pâtisserie italienne', tailles: [2, 1, 4], temps: '3 h 35 + refroidissement',
     quantites: {
-      'Farine 00 ou T45': ['1 kg', '333 g', '2 kg'], Saindoux: ['300 g', '100 g', '600 g'], Sucre: ['250 g', '83 g', '500 g'], 'Levure chimique': ['20 g', '6,7 g', '38 g'], 'Sel fin': ['10 g', '3,3 g', '17,5 g'], 'Œufs entiers': ['5 à 6', '2', '10 à 12'], 'Orange non traitée': ['1', '½', '2'],
-      'Raisins secs': ['200 g', '67 g', '400 g'], 'Vernaccia di Oristano ou autre vin de dessert': ['20 g', '6,7 g', '40 g'], Amandes: ['200 g', '67 g', '400 g'], 'Cerneaux de noix': ['100 g', '33 g', '200 g'],
-      'Blanc d\'œuf pasteurisé': ['20 g', '6,7 g', '40 g'], 'Sucre glace': ['120 g', '40 g', '240 g'], 'Perles de sucre colorées': ['100 g', '33 g', '200 g'],
+      Farine: ['1 kg', '500 g', '2 kg'], 'Œufs entiers': ['4', '2', '8'], Sucre: ['400 g', '200 g', '800 g'], Saindoux: ['400 g', '200 g', '800 g'], 'Raisins secs sultanines': ['300 g', '150 g', '600 g'], Noix: ['300 g', '150 g', '600 g'], 'Amandes douces': ['300 g', '150 g', '600 g'],
+      'Vin blanc': ['1 verre', '½ verre', '2 verres'], 'Liqueur d\'anis': ['1 verre', '½ verre', '2 verres'], 'Graines d\'anis': ['25 graines', '13 graines', '44 graines'], 'Levure chimique': ['1 sachet', '½ sachet', '2 sachets'], 'Farine (plan)': ['un peu', 'un peu', 'un peu'],
+      'Sucre glace': ['120 g', '60 g', '240 g'], Sambuca: ['quantité non donnée', 'quantité non donnée', 'quantité non donnée'], 'Perles de sucre argentées ou colorées': ['100 g', '50 g', '200 g'],
     },
-    etapes: [['10:00'], [], [], [], ['13:00'], [], [], ['7:00:00']], facultatifs: [],
-    courses: ['Oranges 1', 'Œufs 6 + 20 g de blancs d\'œufs', 'Saindoux 300 g', 'Farine de blé T45 ou T55 1 kg', 'Sel 10 g', 'Sucre 250 g', 'Sucre glace 120 g', 'Levure chimique 20 g', 'Perles de sucre colorées 100 g', 'Amandes 200 g', 'Noix 100 g', 'Raisins secs 200 g', 'Vernaccia di Oristano ou autre vin de dessert 20 g'],
-    textes: [/Four, chaleur statique : 185 °C/, /à 1 cm d'épaisseur/, /losanges de 3 × 5 cm/, /régler le four à 175 °C/, /Une semaine en boîte en métal/, /ne dit pas comment griller les fruits secs/],
-    sources: ['https://www.scattidigusto.it/papassini-ricetta-tradizionale-del-dolce-della-sardegna', 'https://files.regione.sardegna.it/squidex/api/assets/redazionaleras/118166ef-15a1-4eba-969d-cf1c87123b8f/7.-schede-categoria-paste-fresche-e-prodotti-della-panetteria-della-pasticceria-della-biscotteria-e-della-confetteria.pdf', 'https://blog.giallozafferano.it/ilchiccodimais/papassini-o-pabassinos-ricetta-sarda/', 'https://blog.giallozafferano.it/cuochinprogress/ricetta-papassini-sardi/'],
+    etapes: [[], [], [], [], [], ['2:00:00'], [], ['20:00'], [], [], ['1:00:00']], facultatifs: [],
+    courses: ['Œufs 4', 'Saindoux 400 g', 'Farine de blé T45 ou T55 1 kg + un peu', 'Graines d\'anis 25 graines', 'Sucre 400 g', 'Sucre glace 120 g', 'Levure chimique 1 sachet', 'Perles de sucre colorées 100 g', 'Amandes 300 g', 'Noix 300 g', 'Raisins secs 300 g', 'Liqueur d\'anis 1 verre', 'Sambuca quantité non donnée', 'Vin blanc 1 verre'],
+    textes: [/Four : 180 °C/, /à 1 ou 2 cm d'épaisseur/, /contenance du verre non donnée/, /non chiffré dans la vidéo : quantité de la pâtisserie Tesi/, /Une semaine en boîte en métal/],
+    sources: ['https://www.youtube.com/watch?v=-ofutBD2XhA', 'https://www.scattidigusto.it/papassini-ricetta-tradizionale-del-dolce-della-sardegna', 'https://files.regione.sardegna.it/squidex/api/assets/redazionaleras/118166ef-15a1-4eba-969d-cf1c87123b8f/7.-schede-categoria-paste-fresche-e-prodotti-della-panetteria-della-pasticceria-della-biscotteria-e-della-confetteria.pdf', 'https://blog.giallozafferano.it/ilchiccodimais/papassini-o-pabassinos-ricetta-sarda/'],
   },
 ]
 /** Lait + œufs : recettes et manquants, dans l'ordre affiché. */
